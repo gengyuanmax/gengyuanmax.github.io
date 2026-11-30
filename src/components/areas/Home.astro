@@ -12,7 +12,7 @@ import {profile,pillars,news,projects,selectedProjects,selectedLines} from '../.
 // Emphasize the institutions inside the introduction without changing its wording.
 const introParts=(()=>{const re=new RegExp(`(${profile.affiliations.map(a=>a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')})`,'g');return profile.introduction.split(re);})();
 import {preferredResource,resourceEntries} from '../../data/catalog';
-const resourceLabel=(kind:string)=>({page:'Project',arxiv:'arXiv',github:'GitHub',demo:'Demo',article:'Article',dataset:'Dataset',model:'Model'} as Record<string,string>)[kind]||kind;
+const resourceLabel=(kind:string)=>({page:'Project',arxiv:'arXiv',poster:'Poster',github:'GitHub',demo:'Demo',article:'Article',dataset:'Dataset',model:'Model'} as Record<string,string>)[kind]||kind;
 const venueOf=(m:string)=>m.split(',')[0].trim();
 const yearOf=(m:string)=>(m.match(/\d{4}/)||[''])[0];
 import {screenScale} from '../../design/screen';
