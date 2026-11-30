@@ -223,9 +223,25 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .jump::after{content:"↘";font-size:12px}
 .rung:nth-child(2) .jump,.eg .jump{color:var(--pop)}
 /* colour bands linking blocks (desktop) */
-main{position:relative}
+main{position:relative;display:flex;flex-direction:column}.colL,.colR{display:contents}
+main>.stage{order:1}#episode{order:2}#toolbox{order:3}#surgwiki{order:4}#benchmark{order:5}
 .bands{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 .stage,.module{position:relative;z-index:1}
+.card,.module{container-type:inline-size}
+@container (max-width:700px){
+  .why{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.why>.zm{grid-column:1/-1;grid-row:1}
+  .cols,.stages{grid-template-columns:minmax(0,1fr)}
+  .swipe[data-dots]{grid-auto-columns:86%}.swipe[data-dots]+.dots{display:flex}.procs{--n:3.3}
+  .flow{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)}.flow .node.r{grid-column:1/-1}.flow .arw.sb{display:none}
+  .ep{grid-template-columns:minmax(0,1fr)}.mid{flex-direction:row;justify-content:center;gap:22px;padding:4px 0}
+  .v3,.tiles{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:minmax(0,1fr)}
+}
+/* very wide screens: the printed poster's three columns, bands run straight across */
+@media (min-width:1640px){
+  .wrap{max-width:2240px;padding-right:40px}
+  main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"l s r";column-gap:64px;align-items:start}
+  main>.stage{grid-area:s;margin:22px 0}.colL{grid-area:l}.colR{grid-area:r}.colL,.colR{display:flex!important;flex-direction:column}#benchmark{order:1}#episode{order:2}
+}
 footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-width:80ch;margin-top:8px}
 /* reveal */
 .js .pane>*{transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -240,7 +256,7 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   :root{--f3:15.5px}
   html{scroll-snap-type:y mandatory;scroll-padding-top:0}
   .pane{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding-block:52px 18px}
-  .wrap{padding-left:10px;padding-right:38px}
+  .wrap{padding-left:10px;padding-right:38px}main.wrap{padding-left:26px}
   .stage{margin:0;padding:4px 8px;border-radius:22px}
   .card,.module{padding-block:0}.card+.card{margin-top:8px}.module{margin:10px 0}
   .tag{align-self:flex-start}
@@ -274,7 +290,7 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   .drawer .links{margin-top:auto}.drawer .links a{color:var(--bg);font-size:15px;min-height:40px}.drawer .links a.soft{color:#fff}
   body.nav-open .drawer{transform:none}body.nav-open .scrim{opacity:1;pointer-events:auto}
 }
-@media (min-width:701px) and (max-width:999px){.wrap{padding-right:52px}}
+@media (min-width:701px) and (max-width:999px){.wrap{padding-right:52px}main.wrap{padding-left:34px}}
 @media (prefers-reduced-motion:reduce){.js .pane>*{transition:none}.js .pane:not(.in)>*{opacity:1;transform:none}.hint,.fade{animation:none}html{scroll-snap-type:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -359,24 +375,7 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   </div></section>
 </div>
 
-<section class="module" id="episode" style="border-color:var(--violet)"><div class="pane">
-  <span class="tag" style="background:var(--violet)">SurgAgentGym</span>
-  <h2>One real episode: agent ↔ environment</h2>
-  <p class="lead s">Qwen3-VL-8B rates the Critical View of Safety on Cholec80 video59. Reasoning is quoted from the log, shortened with “…”. Swipe or tap the steps.</p>
-  <div class="ep" id="ep" aria-live="polite">
-    <div class="lane a"><h3>Agent <span>reasons, then acts</span></h3><div id="th" class="th"></div><div id="ac" class="ac"></div></div>
-    <div class="mid" aria-hidden="true"><span id="m1">act →</span><span style="color:var(--muted);font-style:italic">← observe</span></div>
-    <div class="lane e"><h3>Environment <span>returns observations</span></h3><div id="ob" class="ob"></div></div>
-  </div>
-  <div class="ctrl">
-    <button id="prev" aria-label="Previous step">←</button>
-    <div class="prog" id="prog" role="group" aria-label="Steps"></div>
-    <button id="next" aria-label="Next step">→</button>
-    <button id="play" class="play">▶ Play</button>
-  </div>
-</div></section>
-
-<section class="module" id="toolbox" style="border-color:var(--blue)"><div class="pane">
+<div class="colL"><section class="module" id="toolbox" style="border-color:var(--blue)"><div class="pane">
   <span class="tag" style="background:var(--blue)">ToolBox</span>
   <h2>How do humans solve tasks that need unfamiliar expertise?</h2>
   <p class="lead">They look closer, and they look things up. Agentic tool calling gives an MLLM the same two moves.</p>
@@ -417,7 +416,7 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   <button class="zoombtn" data-zoom="assets/surgwiki_pipeline.webp" data-cap="Paper figure: SurgWiki pipeline">⤢ See the paper figure</button>
 </div></section>
 
-<section class="module" id="benchmark" style="border-color:var(--teal)"><div class="pane">
+</div><div class="colR"><section class="module" id="benchmark" style="border-color:var(--teal)"><div class="pane">
   <span class="tag" style="background:var(--teal)">Dataset &amp; Benchmarking</span>
   <h2><span style="color:var(--teal)">SurgKnowBench</span>: 11 datasets, 17 models</h2>
   <p class="sub">Test data <span>· samples per procedure</span></p>
@@ -445,6 +444,23 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
     <p class="dvg" id="dvn"></p>
   </div>
 </div></section>
+<section class="module" id="episode" style="border-color:var(--violet)"><div class="pane">
+  <span class="tag" style="background:var(--violet)">SurgAgentGym</span>
+  <h2>One real episode: agent ↔ environment</h2>
+  <p class="lead s">Qwen3-VL-8B rates the Critical View of Safety on Cholec80 video59. Reasoning is quoted from the log, shortened with “…”. Swipe or tap the steps.</p>
+  <div class="ep" id="ep" aria-live="polite">
+    <div class="lane a"><h3>Agent <span>reasons, then acts</span></h3><div id="th" class="th"></div><div id="ac" class="ac"></div></div>
+    <div class="mid" aria-hidden="true"><span id="m1">act →</span><span style="color:var(--muted);font-style:italic">← observe</span></div>
+    <div class="lane e"><h3>Environment <span>returns observations</span></h3><div id="ob" class="ob"></div></div>
+  </div>
+  <div class="ctrl">
+    <button id="prev" aria-label="Previous step">←</button>
+    <div class="prog" id="prog" role="group" aria-label="Steps"></div>
+    <button id="next" aria-label="Next step">→</button>
+    <button id="play" class="play">▶ Play</button>
+  </div>
+</div></section>
+</div>
 </main>
 
 <footer class="wrap">
@@ -655,15 +671,21 @@ const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "band
 const BANDS = [['#evaluation .tools a[href="#toolbox"]', "toolbox", "#3b7dd8"], ['#evaluation .tools a[href="#surgwiki"]', "surgwiki", "#e5603f"],
   ["#evaluation .stages .st:last-child .chain", "episode", "#7457d6"], ["#fams", "benchmark", "#16a58a"]];
 const drawBands = () => {
-  if (innerWidth < 1000) { svg.innerHTML = ""; return; }
-  const m = main.getBoundingClientRect(), padR = parseFloat(getComputedStyle(main).paddingRight), edge = m.width - padR;
+  const m = main.getBoundingClientRect(), cs = getComputedStyle(main), padL = parseFloat(cs.paddingLeft), padR = parseFloat(cs.paddingRight);
+  const wide = getComputedStyle(main).display === "grid", gutterR = innerWidth >= 1000 && !wide;
   svg.setAttribute("viewBox", `0 0 ${m.width} ${m.height}`);
   svg.innerHTML = BANDS.map(([sel, id, c], i) => { const src = document.querySelector(sel), tgt = $(id); if (!src || !tgt) return "";
-    const r = src.getBoundingClientRect(), t = tgt.getBoundingClientRect();
-    const sx = r.right - m.left, sy = r.top - m.top + r.height / 2, tx = t.right - m.left - 40, ty = t.top - m.top + 70;
-    const gx = edge + 28 + i * 18, hw = Math.min(Math.max(r.height / 4, 5), 9), k = 70;
+    const r = src.getBoundingClientRect(), t = tgt.getBoundingClientRect(), X = v => v - m.left, Y = v => v - m.top;
+    if (wide) { // zoom band straight across, from the mention to the top of its block, as on the printed poster
+      const left = t.right < r.left, x0 = left ? X(r.left) : X(r.right), x1 = left ? X(t.right) - 30 : X(t.left) + 30, mx = (x0 + x1) / 2;
+      const s1 = Y(r.top), s2 = Y(r.bottom), t1 = Y(t.top) + 30, t2 = Y(t.top) + Math.min(260, t.height * .35);
+      return `<path d="M${x0},${s1} C${mx},${s1} ${mx},${t1} ${x1},${t1} L${x1},${t2} C${mx},${t2} ${mx},${s2} ${x0},${s2} Z" fill="${c}" fill-opacity=".34"/>`; }
+    const k = gutterR ? 70 : 34;
+    const sx = gutterR ? X(r.right) : X(r.left), tx = gutterR ? X(t.right) - 40 : X(t.left) + 40, sy = Y(r.top) + r.height / 2, ty = Y(t.top) + 60;
+    const gx = gutterR ? m.width - padR + 28 + i * 18 : 4 + i * (padL - 8) / 3.2;
+    const hw = gutterR ? Math.min(Math.max(r.height / 4, 5), 9) : 2.2;
     const d = `M${sx},${sy} C${gx},${sy} ${gx},${sy} ${gx},${sy + k} L${gx},${ty - k} C${gx},${ty} ${gx},${ty} ${tx},${ty}`;
-    return `<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".14" stroke-width="${hw * 2 + 10}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-opacity=".42" stroke-width="${hw * 2}" stroke-linecap="round"/>`; }).join("");
+    return `<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".14" stroke-width="${hw * 2 + (gutterR ? 10 : 4)}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-opacity="${gutterR ? .42 : .7}" stroke-width="${hw * 2}" stroke-linecap="round"/>`; }).join("");
 };
 const bandRO = new ResizeObserver(drawBands); bandRO.observe(main);
 addEventListener("load", drawBands);
