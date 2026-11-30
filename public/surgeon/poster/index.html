@@ -155,7 +155,7 @@ a.tile::after{content:"↘";border:0;background:none;width:auto;height:auto;font
 #vans{display:grid;gap:6px;font-size:14px;line-height:1.4}
 .ai{background:#f6f8f8;border-radius:9px;padding:7px 10px;animation:fade .4s both;animation-delay:var(--dl,0s)}
 .ai .c{display:block;font:12px/1.45 var(--mono);color:var(--muted);overflow-wrap:anywhere}.ai .c b{color:var(--ink)}
-.ai.res{background:#fff;border:2.5px solid var(--pop)}
+.ai.res{background:#fff;border:2.5px solid var(--pop)}.ai.note{background:none;padding:0 2px;color:var(--muted);font-size:13px;font-weight:700}
 .ai.v{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 8px;background:#fff;border:1px solid #e6ecec}.ai.v i{grid-row:span 2;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}.ai.v small{color:var(--muted)}
 .ai.v.s1{border-left:4px solid var(--teal)}.ai.v.s2{border-left:4px solid var(--violet)}
 .big{display:block;font:700 21px var(--mono);margin:2px 0}
@@ -593,11 +593,11 @@ const frame = () => { vimg.src = "assets/teaser_frame.webp"; vimg.alt = "Laparos
 const cvs = () => { vimg.src = "assets/framesA.webp"; vimg.alt = "Four laparoscopic frames, Cholec80 video59"; vq.textContent = QCVS; };
 const CASES = {
   spatial: () => { frame(); ov.innerHTML = `<span class="tag2" style="--dl:.1s">tools: grasper, clipper</span>` + box(.156, .042, .43, .272, "grasper", "#16a58a", "bl", .4) + box(.459, .45, .196, .234, "⟨clipper, clip, cystic duct⟩", "#16a58a", "bl br", .8);
-    va.innerHTML = verd("find", .3) + verd("miss", .6) + verd("perc", .9); },
+    va.innerHTML = item("ground truth", "note", .2) + item("<b>tools</b>: grasper, clipper", "", .3) + item("<b>triplet</b>: ⟨clipper, clip, cystic duct⟩", "", .8); },
   temporal: () => { frame(); ov.innerHTML = `<span class="tag2" style="background:#7457d6;--dl:.4s;left:50%;right:auto;top:auto;bottom:8px;transform:translateX(-50%)">phase: clipping &amp; cutting</span>`;
     tl.hidden = false; tl.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(i => `<i class="${i === 3 ? "on" : ""}">P${i}</i>`).join("");
-    va.innerHTML = verd("miss", .3) + verd("comp", .6); },
-  workflow: () => { cvs(); va.innerHTML = item(`ground truth<span class="big">{1, 0, 0}</span>`, "res", .2) + verd("short", .5) + verd("judg", .8); },
+    va.innerHTML = item("ground truth", "note", .2) + item("<b>phase</b>: P3 · clipping &amp; cutting", "", .5); },
+  workflow: () => { cvs(); va.innerHTML = item(`ground truth<span class="big">{1, 0, 0}</span>`, "res", .2); },
   stage1: () => { cvs(); va.innerHTML = item(`MLLM → CVS scores<span class="big nope">{2, 2, 2}</span><span class="nope">✗</span> Qwen3-VL-8B`, "res", .3) + item("ground truth <b>{1, 0, 0}</b>", "", .6); },
   stage2: () => play(), agent: () => play(),
 };
