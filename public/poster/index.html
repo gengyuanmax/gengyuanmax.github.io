@@ -205,19 +205,25 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .lbx .vp img{max-width:96vw;max-height:84vh}
 .lbx.z .vp{place-items:start}.lbx.z .vp img{max-width:none;max-height:none;width:max(240vw,1600px)}
 /* phone side nav */
-.rail,.menu,.drawer,.scrim,.kick,.hint,.side{display:none}
-.side{position:fixed;inset:0 auto 0 0;width:236px;z-index:6;flex-direction:column;gap:2px;padding:22px 14px 18px;background:rgba(10,32,31,.92);border-right:1px solid #24504c;overflow-y:auto}
-.side .brand{display:block;text-decoration:none;color:var(--bgt);font-size:13.5px;line-height:1.3;margin:0 8px 18px}.side .brand b{display:block;color:#fff;font-size:17px;margin-bottom:2px}.side .brand em{font-style:normal;color:var(--pop)}
-.side a.s{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 10px;border-radius:10px;color:var(--bgt);text-decoration:none;font-weight:700;font-size:15px}
-.side a.s i{width:10px;height:10px;border-radius:3px;flex:none;opacity:.6}
-.side a.s.sub{min-height:30px;padding-left:30px;font-size:14px;font-weight:400}
-.side a.s:hover{color:#fff}.side a.s.on{background:#163b39;color:#fff}.side a.s.on i{opacity:1}
-.side .links{margin-top:auto;flex-direction:column;align-items:flex-start}.side .links a{min-height:34px;font-size:14px}
-@media (min-width:1000px){.side{display:flex}body{padding-left:236px}.wrap{max-width:1120px;padding-right:110px}}
+.rail,.kick,.hint{display:none}
+@media (min-width:1000px){.wrap{max-width:1120px;padding-right:110px}}
+/* floating section menu: a small pop-over that leaves the page visible */
+.fab{position:fixed;top:12px;right:12px;z-index:13;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px 0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(15,43,42,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.fab i{display:block;width:10px;height:10px;border-radius:3px;background:var(--pop)}
+.fab[aria-expanded=true]{background:rgba(15,43,42,.92)}
+.pop{position:fixed;top:62px;right:12px;z-index:13;width:min(282px,calc(100vw - 24px));max-height:min(70vh,560px);overflow-y:auto;padding:10px;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:rgba(12,36,35,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 44px rgba(0,0,0,.42);transform-origin:top right;transition:opacity .18s,transform .18s}
+.pop[hidden]{display:block;opacity:0;transform:scale(.94) translateY(-6px);pointer-events:none;visibility:hidden}
+.pop h4{margin:8px 10px 4px;font-size:12.5px;font-weight:700;color:var(--bgt);letter-spacing:.02em}
+.pop h4:first-child{margin-top:2px}
+.pop a.s{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 10px;border-radius:10px;color:#e6efed;text-decoration:none;font-weight:700;font-size:15px}
+.pop a.s i{width:9px;height:9px;border-radius:3px;flex:none}
+.pop a.s.sub{min-height:32px;padding-left:29px;font-weight:400;font-size:14px;color:var(--bgt)}
+.pop a.s:hover{background:rgba(255,255,255,.06)}.pop a.s.on{background:rgba(242,179,61,.16);color:#fff}
+.pop hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:8px 4px}
+.pop .links{margin:4px 2px 2px;gap:6px}.pop .links a{min-height:34px;font-size:13.5px;padding:0 12px}
 .back{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:12;display:flex;gap:2px;background:var(--pop);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:fade .3s ease both}
 .back[hidden]{display:none}
 .back button{border:0;background:none;color:var(--bg);font-weight:700;font-size:15px;min-height:42px;padding:0 6px 0 16px}.back button+button{padding:0 14px 0 6px;opacity:.7}
-@media (min-width:1000px){.back{left:calc(50% + 118px)}}
 /* jump links between blocks */
 .jump{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--brand);text-decoration:none;border-bottom:1.5px dotted currentColor;line-height:1.25}
 .jump::after{content:"↘";font-size:12px}
@@ -236,11 +242,6 @@ main>.stage{order:1}#episode{order:2}#toolbox{order:3}#surgwiki{order:4}#benchma
   .ep{grid-template-columns:minmax(0,1fr)}.mid{flex-direction:row;justify-content:center;gap:22px;padding:4px 0}
   .v3,.tiles{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:minmax(0,1fr)}
 }
-/* very wide screens: the printed poster's three columns, bands run straight across */
-@media (min-width:1640px){
-  .wrap{max-width:2240px;padding-right:40px}
-  main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"l s r";column-gap:64px;align-items:start}
-  main>.stage{grid-area:s;margin:22px 0}.colL{grid-area:l}.colR{grid-area:r}.colL,.colR{display:flex!important;flex-direction:column}#benchmark{order:1}#episode{order:2}
 }
 footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-width:80ch;margin-top:8px}
 /* reveal */
@@ -281,14 +282,6 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   .rail a{display:grid;place-items:center;width:30px;height:28px}
   .rail a i{width:7px;height:7px;border-radius:50%;background:#a9c7c2;opacity:.55;transition:all .25s}
   .rail a.on i{opacity:1;background:var(--pop);height:18px;border-radius:4px}
-  .menu{display:grid;place-items:center;position:fixed;top:8px;right:6px;z-index:9;width:42px;height:42px;border-radius:13px;border:0;background:rgba(15,43,42,.8);color:#fff;font-size:20px;backdrop-filter:blur(8px)}
-  .scrim{display:block;position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}
-  .drawer{display:flex;flex-direction:column;position:fixed;inset:0 0 0 auto;z-index:11;width:min(78vw,300px);padding:20px 16px;gap:2px;background:var(--bg);border-left:1px solid #24504c;transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.7,.2,1);overflow-y:auto}
-  .drawer b{color:var(--bgt);font-size:13.5px;margin-bottom:8px}
-  .drawer a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;font-size:17px}
-  .drawer a i{width:11px;height:11px;border-radius:3px;flex:none}.drawer a.on{background:#163b39}
-  .drawer .links{margin-top:auto}.drawer .links a{color:var(--bg);font-size:15px;min-height:40px}.drawer .links a.soft{color:#fff}
-  body.nav-open .drawer{transform:none}body.nav-open .scrim{opacity:1;pointer-events:auto}
 }
 @media (min-width:701px) and (max-width:999px){.wrap{padding-right:52px}main.wrap{padding-left:34px}}
 @media (prefers-reduced-motion:reduce){.js .pane>*{transition:none}.js .pane:not(.in)>*{opacity:1;transform:none}.hint,.fade{animation:none}html{scroll-snap-type:none}}
@@ -308,12 +301,10 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   <div class="links" id="links"></div>
   <p class="hint" aria-hidden="true">Swipe up ↓</p>
 </header>
-<nav class="side" aria-label="Sections"><a class="brand" href="#top"><b>How to “<em>train</em>” a surgeon?</b>NeurIPS 2026 · e-poster</a><div id="slist"></div><div class="links" id="links4"></div></nav>
+<button class="fab" id="fab" aria-expanded="false" aria-controls="pop"><i></i><span id="fabl">Sections</span></button>
+<nav class="pop" id="pop" aria-label="Sections" hidden><div id="slist"></div><hr><div class="links" id="links4"></div></nav>
 <div class="back" id="back" hidden><button id="backb"></button><button id="backx" aria-label="Dismiss">✕</button></div>
-<button class="menu" id="menu" aria-label="Open section menu" aria-expanded="false" aria-controls="drawer">☰</button>
 <nav class="rail" id="rail" aria-label="Sections"></nav>
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Section menu"><b>Sections</b><div id="dlist"></div><div class="links" id="links3"></div></aside>
 
 <main class="wrap">
 <div class="stage">
@@ -488,7 +479,7 @@ const UPDATED = "30 November 2026";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const links = LINKS.filter(l => l.url).map(l => `<a href="${esc(l.url)}" class="${l.soft ? "soft" : ""}">${esc(l.label)} ↗</a>`).join("");
-$("links").innerHTML = links; $("links2").innerHTML = links; $("links3").innerHTML = links; $("links4").innerHTML = links;
+$("links").innerHTML = links; $("links2").innerHTML = links; $("links4").innerHTML = links;
 $("upd").textContent = "Last updated " + UPDATED + ".";
 
 // ToolBox: when
@@ -631,26 +622,27 @@ $("ep").addEventListener("touchend", e => { if (sx === null) return; const dx = 
 $("episode").addEventListener("keydown", e => { if (e.key === "ArrowRight") { stop(); show(cur + 1); } if (e.key === "ArrowLeft") { stop(); show(cur - 1); } });
 show(0);
 
-// navigation: top tabs (wide), dot rail + drawer (phones), all lit by the section in view
+// navigation: a floating pop-over menu (all sizes) in two groups, plus a dot rail on phones; all lit by the section in view
 const SECS = [["top", "Title", "#f2b33d"], ["motivation", "Motivation", "#f2b33d"], ["evaluation", "Evaluation", "#f2b33d"], ["takeaway", "Takeaway", "#f2b33d"],
   ["episode", "One real episode", "#7457d6"], ["toolbox", "ToolBox", "#3b7dd8"], ["surgwiki", "SurgWiki", "#e5603f"], ["benchmark", "Benchmarking", "#16a58a"]];
-const rail = $("rail"), dlist = $("dlist"), menuB = $("menu");
-rail.innerHTML = SECS.map(([id, n]) => `<a href="#${id}" aria-label="${n}"><i></i></a>`).join("");
-dlist.innerHTML = SECS.map(([id, n, c]) => `<a href="#${id}"><i style="background:${c}"></i>${n}</a>`).join("");
-const setNav = open => { document.body.classList.toggle("nav-open", open); menuB.setAttribute("aria-expanded", open); if (open) dlist.querySelector("a")?.focus(); };
-menuB.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
-$("scrim").addEventListener("click", () => setNav(false));
-$("drawer").addEventListener("click", e => { if (e.target.closest("a")) setNav(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") { setNav(false); if (lbx.classList.contains("open")) closeL(); } });
-// desktop sidebar: same sections, Benchmarking split into its three screens
+const GROUPS = [["About the paper", ["motivation", "evaluation", "takeaway"]], ["Visualizations", ["episode", "toolbox", "surgwiki", "benchmark"]]];
 const SUBS = { benchmark: [["stage1", "Stage I"], ["stage2", "Stage II"], ["stage2-chart", "Per model and task"]] };
-$("slist").innerHTML = SECS.filter(([id]) => id !== "top").map(([id, n, c]) => `<a class="s" href="#${id}"><i style="background:${c}"></i>${n}</a>` +
-  (SUBS[id] || []).map(([sid, sn]) => `<a class="s sub" href="#${sid}">${sn}</a>`).join("")).join("");
-const navA = [...rail.children, ...dlist.children, ...$("slist").children];
+const rail = $("rail"), fab = $("fab"), pop = $("pop");
+rail.innerHTML = SECS.map(([id, n]) => `<a href="#${id}" aria-label="${n}"><i></i></a>`).join("");
+const sec = id => SECS.find(([x]) => x === id);
+$("slist").innerHTML = GROUPS.map(([g, ids]) => `<h4>${g}</h4>` + ids.map(id => { const [, n, c] = sec(id);
+  return `<a class="s" href="#${id}"><i style="background:${c}"></i>${n}</a>` + (SUBS[id] || []).map(([sid, sn]) => `<a class="s sub" href="#${sid}">${sn}</a>`).join(""); }).join("")).join("");
+const setPop = open => { pop.hidden = !open; fab.setAttribute("aria-expanded", open); if (open) pop.querySelector("a.on, a.s")?.focus({ preventScroll: true }); };
+fab.addEventListener("click", e => { e.stopPropagation(); setPop(pop.hidden); });
+pop.addEventListener("click", e => { if (e.target.closest("a")) setPop(false); });
+document.addEventListener("click", e => { if (!pop.hidden && !pop.contains(e.target) && e.target !== fab) setPop(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!pop.hidden) { setPop(false); fab.focus(); } if (lbx.classList.contains("open")) closeL(); } });
+const navA = [...rail.children, ...$("slist").querySelectorAll("a")];
 const watch = [...SECS.map(([id]) => id), ...SUBS.benchmark.map(([id]) => id)];
 const secObs = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; const id = en.target.id;
   const parent = SUBS.benchmark.some(([x]) => x === id) ? "benchmark" : id;
-  navA.forEach(a => { const h = a.getAttribute("href").slice(1); a.classList.toggle("on", h === id || (h === parent && !a.classList.contains("sub"))); }); }), { rootMargin: "-45% 0px -50% 0px" });
+  navA.forEach(a => { const h = a.getAttribute("href").slice(1); a.classList.toggle("on", h === id || (h === parent && !a.classList.contains("sub"))); });
+  const hit = sec(parent); $("fabl").textContent = hit && parent !== "top" ? hit[1] : "Sections"; fab.querySelector("i").style.background = hit ? hit[2] : "var(--pop)"; }), { rootMargin: "-45% 0px -50% 0px" });
 watch.forEach(id => { const t = $(id); if (t) secObs.observe(t); });
 
 // jump links: go to the related block, remember where you came from, offer a way back
