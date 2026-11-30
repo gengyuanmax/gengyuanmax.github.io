@@ -120,7 +120,7 @@ a.tile::after{content:"↘";border:0;background:none;width:auto;height:auto;font
 .hn b{display:block;font-size:17px}.hn .mono{display:block;font-size:12.5px;margin-top:2px}
 .hn.agent{background:var(--bg);color:#fff;border:0}
 .hn.gymb{background:#fff;border:2.5px solid var(--bg)}.envl{display:block;color:var(--muted);font-size:13.5px;margin-bottom:8px}
-.hn.ans{background:#fff;border:3px solid var(--pop)}
+.hn.ans{background:#fff;border:3px solid var(--pop);display:grid;align-content:center}
 .tiles2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tile{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 8px;align-items:center;text-align:left;background:#fff;border:2.5px solid var(--c);border-radius:10px;padding:7px 10px;font-size:13.5px;color:var(--muted);transition:box-shadow .25s,transform .25s}
 .tile img{width:20px;grid-row:span 2}.tile code{font-weight:700;font-size:14px;color:var(--c)}
@@ -162,6 +162,9 @@ a.tile::after{content:"↘";border:0;background:none;width:auto;height:auto;font
 .yes{color:var(--ok);font-weight:700}.nope{color:var(--no);font-weight:700}
 .ai img{border-radius:6px;margin-top:5px;max-width:160px}
 @container (max-width:760px){
+  .s3{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:14px}.s3::before,.s3::after{display:none}
+  .num{position:absolute;left:0;top:0;width:28px;height:28px;font-size:15px}.s3t{margin:3px 0 8px 36px}
+  .card,.module{padding-inline:12px!important}.stage{padding:4px 4px}
   .opts.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.op{padding:6px 8px 8px;font-size:12.5px}.op b{font-size:15px}.op>i{font-size:12px}
   .tiles2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.op::after{right:6px;top:auto;bottom:6px}.tile::after{right:5px}.tile{padding-right:24px!important}.op{padding-right:24px!important}.tile{grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 8px;font-size:12.5px}.tile img{grid-row:auto;width:18px}.tile code{font-size:13px}.hx{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"agent bud" "call call" "gym gym" "sub sub" "ans ans";gap:0 8px}.hx>.budget2{margin-top:0;flex-direction:column;align-items:flex-start;gap:3px;font-size:13px;padding:8px 10px}.hl2{flex-direction:row;justify-content:center;gap:18px;padding:6px 0}.hl2 i{display:none}
   .hl2 span:first-child::after{content:" ↓"}.hl2 span:last-child:not(:first-child)::before{content:"↑ "}
@@ -346,7 +349,7 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   html{scroll-padding-top:58px}
   .pane{display:flex;flex-direction:column;padding-block:18px 14px}.hero{padding-top:64px;padding-bottom:8px}
   main .pane:first-child{padding-top:22px}
-  .wrap{padding-left:10px;padding-right:38px}main.wrap{padding-left:26px}
+  .wrap{padding-left:8px;padding-right:8px}main.wrap{padding-left:8px}
   .stage{margin:6px 0 0;padding:4px 8px;border-radius:22px}.hint{display:none!important}
   .card,.module{padding-block:0}.card+.card{margin-top:8px}.module{margin:10px 0}
   .tag{align-self:flex-start}
@@ -367,12 +370,12 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   .ep{grid-template-columns:minmax(0,1fr)}.mid{flex-direction:row;justify-content:center;gap:22px;padding:4px 0}.ob .zm img{max-height:22svh;object-fit:contain}
 }
 @media (max-width:999px){
-  .rail{display:flex;position:fixed;right:3px;top:50%;transform:translateY(-50%);z-index:8;flex-direction:column;gap:1px;padding:5px 1px;border-radius:999px;background:rgba(15,43,42,.6);backdrop-filter:blur(8px)}
+  .rail{display:flex;position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:8;flex-direction:column;gap:0;padding:6px 2px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(15,43,42,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
   .rail a{display:grid;place-items:center;width:30px;height:28px}
   .rail a i{width:7px;height:7px;border-radius:50%;background:#a9c7c2;opacity:.55;transition:all .25s}
   .rail a.on i{opacity:1;background:var(--pop);height:18px;border-radius:4px}
 }
-@media (min-width:701px) and (max-width:999px){.wrap{padding-right:52px}main.wrap{padding-left:34px}}
+@media (min-width:701px) and (max-width:999px){.wrap{padding-right:16px}main.wrap{padding-left:16px}}
 @media (prefers-reduced-motion:reduce){.js .pane>*{transition:none}.js .pane:not(.in)>*{opacity:1;transform:none}.hint,.fade{animation:none}html{scroll-snap-type:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -427,7 +430,7 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
         <div class="hx" id="hx">
           <button class="hn agent" data-case="agent" data-part="agent"><b>Agent</b>MLLM backbone<span class="mono">reasoning → call</span></button>
           <div class="hl2" aria-hidden="true"><span>call</span><i></i><i class="bk"></i><span>observation</span></div>
-          <div class="hn gymb" data-part="gym"><b>SurgAgentGym</b><span class="envl">validate call · run perceive / retrieve · log the step</span>
+          <div class="hn gymb" data-part="gym"><b>SurgAgentGym</b>
             <div class="tiles2">
               <a class="tile" id="f-tool" href="#toolbox" data-jump data-part="tool" style="--c:var(--blue)"><img src="assets/ic_eye_blue.png" alt=""><code>perceive</code>SAM 2 region proposals</a>
               <a class="tile" id="f-wiki" href="#surgwiki" data-jump data-part="wiki" style="--c:var(--coral)"><img src="assets/ic_book_coral.png" alt=""><code>retrieve</code>SurgWiki knowledge base</a>
@@ -436,7 +439,7 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
 <div class="budget2" data-part="budget"><b>Budget per episode</b>
           <span><code style="color:var(--blue)">perceive</code> <i class="dot" style="background:var(--blue)"></i><i class="dot" style="background:var(--blue)"></i></span>
           <span><code style="color:var(--coral)">retrieve</code> <i class="dot" style="background:var(--coral)"></i><i class="dot" style="background:var(--coral)"></i> per source</span></div>
-          <button class="hn ans" data-case="agent" data-part="ans"><b>Answer</b>typed per task<span class="mono">{"c1": 2, "c2": 1, "c3": 2}</span>scored against ground truth</button>
+          <button class="hn ans" data-case="agent" data-part="ans"><b>Answer</b></button>
         </div>
 
       </div></li>
@@ -597,13 +600,13 @@ const CASES = {
     tl.hidden = false; tl.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(i => `<i class="${i === 3 ? "on" : ""}">P${i}</i>`).join("");
     va.innerHTML = verd("miss", .3) + verd("comp", .6); },
   workflow: () => { cvs(); va.innerHTML = item(`ground truth<span class="big">{1, 0, 0}</span>`, "res", .2) + verd("short", .5) + verd("judg", .8); },
-  stage1: () => { cvs(); va.innerHTML = item(`MLLM → CVS scores<span class="big nope">{2, 2, 2}</span><span class="nope">✗</span> Qwen3-VL-8B`, "res", .3) + item("ground truth <b>{1, 0, 0}</b>", "", .6) + verd("short", .9); },
+  stage1: () => { cvs(); va.innerHTML = item(`MLLM → CVS scores<span class="big nope">{2, 2, 2}</span><span class="nope">✗</span> Qwen3-VL-8B`, "res", .3) + item("ground truth <b>{1, 0, 0}</b>", "", .6); },
   stage2: () => play(), agent: () => play(),
 };
 function play() {
   rp.hidden = false; vimg.src = "assets/frameA0.webp"; vimg.alt = "Frame 0, Cholec80 video59"; vq.textContent = QCVS; ov.innerHTML = "";
   const tk = $("ticker"); tk.innerHTML = "";
-  va.innerHTML = `<div class="ai res" id="s2ans">Tool-mediated Generalist Agent → CVS scores<span class="big" style="color:#b5bfc0">…</span>Qwen3-VL-8B</div>` + item("ground truth <b>{1, 0, 0}</b>", "", .2) + verd("judg", .4);
+  va.innerHTML = `<div class="ai res" id="s2ans">Tool-mediated Generalist Agent → CVS scores<span class="big" style="color:#b5bfc0">…</span>Qwen3-VL-8B</div>` + item("ground truth <b>{1, 0, 0}</b>", "", .2);
   const live = (...ps) => { hx.querySelectorAll(".live").forEach(n => n.classList.remove("live")); ps.forEach(p => hx.querySelector(`[data-part="${p}"]`)?.classList.add("live")); };
   const regions = ks => ks.map(k => { const [x, y, w, h, c] = SOM[k]; return box(x, y, w, h, k, c, "in"); }).join("");
   const say = (th, call, obs) => { const kids = [...tk.children].filter(n => !n.classList.contains("gone"));
@@ -829,7 +832,7 @@ const drawBands = () => {
       return `<path d="M${x0},${s1} C${mx},${s1} ${mx},${t1} ${x1},${t1} L${x1},${t2} C${mx},${t2} ${mx},${s2} ${x0},${s2} Z" fill="${c}" fill-opacity=".34"/>`; }
     const k = gutterR ? 70 : 34;
     const sx = gutterR ? X(r.right) : X(r.left), tx = gutterR ? X(t.right) - 40 : X(t.left) + 40, sy = Y(r.top) + r.height / 2, ty = Y(t.top) + 60;
-    const gx = gutterR ? m.width - padR + 28 + i * 18 : 4 + i * (padL - 8) / 3.2;
+    const gx = gutterR ? m.width - padR + 28 + i * 18 : Math.max(2, padL / 2) + i * 1.5;
     const hw = gutterR ? Math.min(Math.max(r.height / 4, 5), 9) : 2.2;
     const d = `M${sx},${sy} C${gx},${sy} ${gx},${sy} ${gx},${sy + k} L${gx},${ty - k} C${gx},${ty} ${gx},${ty} ${tx},${ty}`;
     return `<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".14" stroke-width="${hw * 2 + (gutterR ? 10 : 4)}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-opacity="${gutterR ? .42 : .7}" stroke-width="${hw * 2}" stroke-linecap="round"/>`; }).join("");
