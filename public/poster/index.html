@@ -167,6 +167,19 @@ nav.toc a.on{color:#fff;border-color:var(--pop)}
 .dvr .t i{position:absolute;top:0;bottom:0;border-radius:2px}
 .dvr .t span{position:absolute;top:0;font-size:12.5px;font-weight:700;line-height:16px;padding:0 4px;white-space:nowrap}
 .dvg{font-size:12.5px;color:var(--muted);font-style:italic;margin-top:6px}
+.seg{display:inline-flex;background:#fff;border:2px solid var(--violet);border-radius:12px;padding:2px;margin-bottom:10px}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--violet);font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--violet);color:#fff}
+.hmw{overflow-x:auto;background:#fff;border-radius:12px;padding:6px 8px 8px;overscroll-behavior-x:contain}
+.hm{border-collapse:separate;border-spacing:2px;width:100%;min-width:540px;font-size:13.5px}
+.hm th{font-size:12.5px;line-height:1.15;padding:2px 2px 4px;vertical-align:bottom;font-weight:700}
+.hm th button{border:0;background:none;padding:2px;font:inherit;color:inherit;text-decoration:underline dotted #b5bfc0;text-underline-offset:3px;cursor:pointer}
+.hm th small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.hm td{text-align:center;padding:4px 2px;border-radius:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm td.m{position:sticky;left:0;z-index:1;background:#fff;text-align:left;font-weight:700;padding:4px 8px 4px 0;max-width:10.5em;overflow:hidden;text-overflow:ellipsis}
+.hm tr.g td{background:#fff;text-align:left;font-size:12.5px;font-weight:400;color:var(--muted);font-style:italic;padding:6px 0 0}
+.swh{display:none}.legend{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-top:8px;max-width:360px}
+.legend i{flex:1;height:8px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,#d93a46,#fff)}.legend i.r{border-radius:0 4px 4px 0;background:linear-gradient(90deg,#fff,#0e6b65)}
 /* episode */
 .ep{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:stretch;touch-action:pan-y}
 .lane{border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
@@ -228,7 +241,8 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   .comp{grid-template-columns:110px minmax(0,1fr);gap:12px}.donut{width:110px}.donut::before{inset:18px}.donut b{font-size:17px}
   .src{padding:6px 9px;font-size:14px}.src em{display:none}
   .v3{grid-template-columns:minmax(0,1fr)}
-  .lbr,.dvr{grid-template-columns:minmax(0,8.6em) minmax(0,1fr);font-size:13.5px}
+  .lbr,.dvr{grid-template-columns:minmax(0,8.6em) minmax(0,1fr);font-size:13.5px}.hm{font-size:12.5px;min-width:500px}.swh{display:inline;font-weight:700;font-style:normal}.hm td.m{max-width:8.4em}
+  .flow{grid-template-columns:minmax(0,1fr);gap:6px}.flow .node{padding:8px 12px}.arw{flex-direction:row;justify-content:center;gap:20px}.arw .ar{display:none}.arw span:first-child::after{content:" ↓"}.arw span:last-child:not(:first-child)::before{content:"↑ "}
   .ep{grid-template-columns:minmax(0,1fr)}.mid{flex-direction:row;justify-content:center;gap:22px;padding:4px 0}.ob .zm img{max-height:22svh;object-fit:contain}
   .rail{display:flex;position:fixed;right:3px;top:50%;transform:translateY(-50%);z-index:8;flex-direction:column;gap:1px;padding:5px 1px;border-radius:999px;background:rgba(15,43,42,.6);backdrop-filter:blur(8px)}
   .rail a{display:grid;place-items:center;width:30px;height:28px}
@@ -396,10 +410,20 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   <div class="verd" style="background:#e2f3ef"><h3><span style="color:var(--teal);margin-right:6px">Stage I</span>MLLMs see objects, not surgery</h3><div class="v3" id="s1"></div></div>
   </div><div class="pane"><p class="kick">Benchmarking · Stage II</p>
   <div class="verd" style="background:#efebfc;margin-top:0"><h3><span style="color:var(--violet);margin-right:6px">Stage II</span>Tools help agents see, not judge</h3><div class="v3" id="s2"></div>
-    <p class="sub">Change with tools, per task <span>· Stage I direct answer → Stage II agent</span></p>
+  </div>
+  </div><div class="pane"><p class="kick">Benchmarking · Stage II, per model and task</p>
+  <p class="sub" style="margin-top:0">What changes with tools <span>· Stage I direct answer → Stage II agent, paper Tab. 3</span></p>
+  <div class="seg" role="group" aria-label="Chart view"><button data-v="hm" aria-pressed="true">All tasks</button><button data-v="bar" aria-pressed="false">One task</button></div>
+  <div id="vhm">
+    <div class="hmw"><table class="hm" id="hm"></table></div>
+    <div class="legend"><span>−20</span><i></i><span>0</span><i class="r"></i><span>+28</span></div>
+    <p class="dvg">Points of F1, F1@0.5 and accuracy; κ × 100. “—” not reported. Tap a task to see it as a ranked chart.<span class="swh"> Swipe the table for all 7 tasks →</span></p>
+  </div>
+  <div id="vbar" hidden>
     <div class="chips v" id="tchips" role="group" aria-label="Choose task"></div>
     <div class="dv" id="dv"></div>
-    <p class="dvg" id="dvn"></p></div>
+    <p class="dvg" id="dvn"></p>
+  </div>
 </div></section>
 </main>
 
@@ -487,6 +511,7 @@ let task = 4;
 $("tchips").innerHTML = TASKS.map(([n], i) => `<button data-i="${i}" aria-pressed="${i === task}">${n}</button>`).join("");
 const drawDV = () => {
   for (const b of $("tchips").children) b.setAttribute("aria-pressed", +b.dataset.i === task);
+  const on = $("tchips").children[task]; if (on) $("tchips").scrollLeft = on.offsetLeft - $("tchips").offsetLeft - 8;
   const rows = D2.filter(r => r[2][task] !== N).sort((a, b) => b[2][task] - a[2][task]);
   $("dv").innerHTML = rows.map(([n, g, vs]) => { const v = vs[task], l = Math.min(pos(v), Z), w = Math.abs(pos(v) - Z), c = v >= 0 ? "var(--brand)" : "var(--no)";
     const lab = (v > 0 ? "+" : "") + v.toFixed(1), at = v >= 0 ? `left:${l + w}%` : `right:${100 - l}%`;
@@ -496,6 +521,17 @@ const drawDV = () => {
 };
 $("tchips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { task = +b.dataset.i; drawDV(); } });
 drawDV();
+const SHORT = ["Tool det.", "Triplet", "Tool loc.", "Phase", "Action", "CVS", "Skill"];
+const GRP = [["Proprietary", 0, 2], ["Open-source, under 10B", 2, 6], ["Open-source, 10–30B", 6, 10], ["Open-source, over 30B", 10, 14], ["Medical", 14, 16]];
+const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+const cell = v => { if (v === N) return `<td style="background:#eef1f1;color:#93a1a4">—</td>`;
+  const t = v >= 0 ? Math.min(v / HI, 1) : Math.min(-v / -LO, 1), c = v >= 0 ? mix([255, 255, 255], [14, 107, 101], t) : mix([255, 255, 255], [217, 58, 70], t);
+  return `<td style="background:rgb(${c});color:${t > .55 ? "#fff" : "#1c2426"}">${v > 0 ? "+" : ""}${v.toFixed(1)}</td>`; };
+$("hm").innerHTML = `<thead><tr><th></th>${TASKS.map(([n, m], i) => `<th scope="col"><button data-i="${i}" aria-label="Show ${n} as a ranked chart">${SHORT[i]}<small>${m}</small></button></th>`).join("")}</tr></thead><tbody>` +
+  GRP.map(([g, a, b]) => `<tr class="g"><td colspan="8">${g}</td></tr>` + D2.slice(a, b).map(([n, , vs]) => `<tr><td class="m" title="${n}">${n}</td>${vs.map(cell).join("")}</tr>`).join("")).join("") + "</tbody>";
+const view = v => { for (const b of document.querySelectorAll(".seg button")) b.setAttribute("aria-pressed", b.dataset.v === v); $("vhm").hidden = v !== "hm"; $("vbar").hidden = v !== "bar"; };
+document.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) view(b.dataset.v); });
+$("hm").addEventListener("click", e => { const b = e.target.closest("th button"); if (b) { task = +b.dataset.i; drawDV(); view("bar"); } });
 
 // carousels: dots follow the scroll; dots and arrow keys move it
 document.querySelectorAll(".swipe[data-dots]").forEach(sw => {
