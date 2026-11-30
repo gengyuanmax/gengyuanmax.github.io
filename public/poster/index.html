@@ -321,7 +321,7 @@ a.tile::after{content:"↘";border:0;background:none;width:auto;height:auto;font
 .rung:nth-child(2) .jump,.eg .jump{color:var(--pop)}
 /* colour bands linking blocks (desktop) */
 main{position:relative;display:flex;flex-direction:column}.colL,.colR{display:contents}
-main>.stage{order:1}#episode{order:2}#toolbox{order:3}#surgwiki{order:4}#benchmark{order:5}
+main>.stage{order:1}#benchmark{order:2}#episode{order:3}#toolbox{order:4}#surgwiki{order:5}
 .bands{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 .stage,.module{position:relative;z-index:1}
 .card,.module{container-type:inline-size}
@@ -780,8 +780,8 @@ show(0);
 
 // navigation: a floating pop-over menu (all sizes) in two groups, plus a dot rail on phones; all lit by the section in view
 const SECS = [["top", "Title", "#f2b33d"], ["motivation", "Motivation", "#f2b33d"], ["evaluation", "Evaluation", "#f2b33d"], ["takeaway", "Takeaway", "#f2b33d"],
-  ["episode", "One real episode", "#7457d6"], ["toolbox", "ToolBox", "#3b7dd8"], ["surgwiki", "SurgWiki", "#e5603f"], ["benchmark", "Benchmarking", "#16a58a"]];
-const GROUPS = [["About the paper", ["motivation", "evaluation", "takeaway"]], ["Visualizations", ["episode", "toolbox", "surgwiki", "benchmark"]]];
+  ["benchmark", "Benchmarking", "#16a58a"], ["episode", "One real episode", "#7457d6"], ["toolbox", "ToolBox", "#3b7dd8"], ["surgwiki", "SurgWiki", "#e5603f"]];
+const GROUPS = [["About the paper", ["motivation", "evaluation", "takeaway"]], ["Visualizations", ["benchmark", "episode", "toolbox", "surgwiki"]]];
 const SUBS = { benchmark: [["stage1", "Stage I"], ["stage2", "Stage II"], ["stage2-chart", "Per model and task"]] };
 const rail = $("rail"), fab = $("fab"), pop = $("pop");
 rail.innerHTML = SECS.map(([id, n]) => `<a href="#${id}" aria-label="${n}"><i></i></a>`).join("");
