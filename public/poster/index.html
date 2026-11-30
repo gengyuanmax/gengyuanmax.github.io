@@ -8,208 +8,242 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE   the printed NeurIPS poster, carried to a screen: confident, dense, never decorative for its own sake
-   IDEA    a conference poster you can step into: the centre column sits on a glass stage, side modules orbit it
-   PICTURE the real agent episode, played step by step (agent lane ↔ environment lane)
+/* VOICE   the printed NeurIPS poster, re-set for a screen: same colours and cards, reading-size type, nothing decorative
+   IDEA    a poster you can hold: each block is one screen on a phone, figures become native, swipeable, zoomable parts
+   PICTURE the real agent episode, stepped by swipe (agent lane ↔ environment lane)
    COLOUR  deep surgical teal ground, gold for the core message; blue = perceive, coral = retrieve, teal = benchmark, violet = agent episode
-   TYPE    Carlito (metric twin of the poster's Calibri) + JetBrains Mono for tool calls
-   LAYOUT  header → glass stage (Motivation, Evaluation, Takeaway) → episode → three modules → links; one column on phones */
-:root{color-scheme:dark;--bg:#0f2b2a;--bg2:#163b39;--ink:#1c2426;--muted:#5f6b6e;--paper:#fffcf4;--side:#edf2f1;--pop:#f2b33d;--hi:#fce1a0;
-  --blue:#3b7dd8;--coral:#e5603f;--teal:#16a58a;--violet:#7457d6;--bgt:#a9c7c2;--ok:#1e9e6a;--no:#c9473a;--mix:#c48a10;
-  --mono:"JetBrains Mono",Consolas,monospace;--r:22px}
+   TYPE    Carlito (metric twin of the poster's Calibri) + JetBrains Mono for tool calls; four sizes
+   LAYOUT  hero → glass stage (Motivation, Evaluation, Takeaway) → episode → ToolBox → SurgWiki → Benchmarking; carousels on phones, grids on desktop */
+:root{color-scheme:dark;--bg:#0f2b2a;--ink:#1c2426;--muted:#5f6b6e;--paper:#fffcf4;--side:#edf2f1;--pop:#f2b33d;--hi:#fce1a0;--sand:#f7f1e2;--sand2:#f1e8d0;
+  --blue:#3b7dd8;--coral:#e5603f;--teal:#16a58a;--violet:#7457d6;--bgt:#a9c7c2;--ok:#1e9e6a;--no:#c9473a;--mix:#c48a10;--brand:#0e6b65;
+  --mono:"JetBrains Mono",Consolas,monospace;--f1:clamp(26px,3.6vw,46px);--f2:clamp(19px,1.9vw,25px);--f3:16px;--f4:13.5px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:#fff;font:17px/1.5 Carlito,Calibri,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:#fff;font:var(--f3)/1.5 Carlito,Calibri,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
-.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:var(--f2)}h3{font-size:17px}
+p{margin:0}
 code,.mono{font-family:var(--mono)}
-/* header */
-header{padding:28px 0 8px}
-.logos{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-bottom:22px}
-.logos img{height:34px;width:auto;opacity:.95}.logos .neurips{height:46px;padding-right:22px;border-right:1px solid #4e6e6a}
-h1{font-size:clamp(32px,4.6vw,60px);font-weight:700}
-h1 em{font-style:normal;color:var(--pop)}
-.authors{font-size:clamp(16px,1.6vw,21px);margin:14px 0 4px}
-.affil{color:var(--bgt);font-size:15px}
-sup{font-size:.62em}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
-.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--bg);font-weight:700;text-decoration:none}
+small,.s{font-size:var(--f4)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(3.5vw,14px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+mark{background:var(--hi);color:inherit;padding:0 .1em;border-radius:3px}
+/* hero */
+header{padding:22px 0 8px}
+.logos{display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:18px}
+.logos img{height:26px;width:auto;flex:none}.logos .neurips{height:36px;padding-right:16px;border-right:1px solid #4e6e6a}.logos .mcml{height:13px}
+h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
+.authors{font-size:15px;margin:12px 0 2px}.affil{color:var(--bgt);font-size:var(--f4)}sup{font-size:.62em}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;color:var(--bg);font-weight:700;text-decoration:none;font-size:15px}
 .links a.soft{background:transparent;color:#fff;border:1.5px solid #4e6e6a}
-.links a:focus-visible,button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
-nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #24504c}
-nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.toc a{flex:none;padding:14px 12px;color:var(--bgt);text-decoration:none;font-weight:700;font-size:15px;border-bottom:3px solid transparent}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(15,43,42,.9);backdrop-filter:blur(10px);border-bottom:1px solid #24504c}
+nav.toc .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;padding:12px 11px;color:var(--bgt);text-decoration:none;font-weight:700;font-size:14.5px;border-bottom:3px solid transparent}
 nav.toc a.on{color:#fff;border-color:var(--pop)}
-/* stickers */
-.sticker{display:inline-block;position:relative;top:-18px;margin-bottom:-6px;padding:6px 18px;border-radius:14px;font-weight:700;font-size:20px;color:#fff;transform:rotate(-3deg);box-shadow:0 4px 0 rgba(0,0,0,.18)}
-/* glass stage */
-.stage{position:relative;margin:34px 0;padding:34px clamp(14px,2.4vw,30px) 30px;border-radius:34px;
-  background:linear-gradient(160deg,rgba(191,227,220,.16),rgba(191,227,220,.06) 40%,rgba(191,227,220,.11));
-  border:1.5px solid rgba(255,255,255,.35);box-shadow:inset 0 0 0 6px rgba(255,255,255,.04),0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
-.stage::before{content:"";position:absolute;left:4%;right:4%;top:10px;height:16px;border-radius:12px;background:rgba(255,255,255,.14)}
-.card{position:relative;background:var(--paper);color:var(--ink);border:5px solid var(--pop);border-radius:var(--r);padding:8px clamp(16px,2.4vw,32px) 26px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.card+.card{margin-top:46px}
-.card .sticker{background:var(--pop);color:var(--bg)}
-.hl{font-size:clamp(22px,2.6vw,34px);font-weight:700;color:var(--bg);margin:0 0 22px}
-mark{background:var(--hi);color:inherit;padding:0 .12em;border-radius:3px}
+/* stage + cards */
+.stage{margin:26px 0;padding:22px clamp(10px,2vw,24px);border-radius:28px;background:linear-gradient(160deg,rgba(191,227,220,.15),rgba(191,227,220,.05) 45%,rgba(191,227,220,.1));border:1.5px solid rgba(255,255,255,.32);box-shadow:inset 0 0 0 5px rgba(255,255,255,.04),0 20px 50px rgba(0,0,0,.35)}
+.card,.module{position:relative;color:var(--ink);border-radius:20px;padding:18px clamp(14px,2.2vw,26px) 20px}
+.card{background:var(--paper);border:4px solid var(--pop);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.card+.card{margin-top:18px}
+.module{background:var(--side);border:3px solid;margin:22px 0}
+.tag{display:inline-block;padding:3px 12px;border-radius:9px;font-weight:700;font-size:14px;color:#fff;transform:rotate(-2deg);margin-bottom:10px}
+.card .tag{background:var(--pop);color:var(--bg)}
+.hl{font-size:var(--f2);font-weight:700;color:var(--bg);margin-bottom:14px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:72ch}
+.sub{font-weight:700;margin:16px 0 8px;font-size:15px}.sub span{font-weight:400;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;background:var(--bg);color:#fff;font-weight:700;font-size:13.5px;margin-right:8px}
 /* ladder */
-.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:end}
-.rung{border-radius:16px;padding:16px 18px;min-height:190px;display:flex;flex-direction:column;gap:8px}
-.rung:nth-child(1){background:#f1e8d0}.rung:nth-child(2){background:var(--bg);color:#fff;min-height:220px}.rung:nth-child(3){background:#fff;border:2.5px dashed var(--muted);color:var(--muted);min-height:250px}
-.rung .top{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
-.rung .n{font-size:44px;line-height:1}.rung:nth-child(2) .n{color:var(--pop)}
-.lvl{display:flex;align-items:flex-end;gap:4px;height:28px}.lvl i{width:9px;background:currentColor;opacity:.25;border-radius:1px}.lvl i.on{opacity:1}
-.rung:nth-child(2) .lvl i.on{background:var(--pop)}
-.rung q{quotes:none;font-weight:700;font-size:21px;line-height:1.2;flex:1}
-.gap{align-self:stretch;text-align:center;border-radius:999px;background:var(--pop);color:var(--bg);font-weight:700;font-size:15px;padding:5px 10px}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.rung{border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.rung:nth-child(1){background:var(--sand2)}.rung:nth-child(2){background:var(--bg);color:#fff;padding-top:22px}.rung:nth-child(3){background:#fff;border:2px dashed var(--muted);color:var(--muted);padding-top:32px}
+.rung .t{display:flex;align-items:center;gap:8px;font-weight:700}.rung .n{font-size:28px;line-height:1}.rung:nth-child(2) .n{color:var(--pop)}
+.rung q{quotes:none;font-weight:700;font-size:17px;line-height:1.2}
+.gap{justify-self:start;border-radius:999px;background:var(--pop);color:var(--bg);font-weight:700;font-size:13.5px;padding:2px 10px}
 .rung:nth-child(3) .gap{background:#fff;border:1.5px dashed var(--muted);color:var(--muted)}
 /* evaluation */
-.env{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,3fr);gap:16px;background:#f7f1e2;border:1.5px solid #e3d6b4;border-radius:16px;padding:16px}
-.pill{display:inline-block;padding:2px 14px;border-radius:999px;background:var(--bg);color:#fff;font-weight:700;font-size:15px;margin-right:10px}
-.subhead{grid-column:1/-1;font-size:20px}
-.tabs{display:grid;gap:14px}
-.tab{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:4px solid;border-radius:16px;padding:14px 16px}
-.tab b{display:block;font-size:26px;color:var(--bg)}.tab code{font-weight:700}.tab small{display:block;color:var(--muted);font-style:italic}
-.tab img{width:44px}
-.teaser{background:#fff;border-radius:10px;padding:6px}
-.harness{margin-top:16px;background:#f7f1e2;border:1.5px solid #e3d6b4;border-radius:16px;padding:16px}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1.15fr) 70px minmax(0,1fr) minmax(0,1.5fr);gap:10px;align-items:stretch;margin-top:12px}
-.node{border-radius:14px;padding:12px 14px;font-size:15px}.node b{display:block;font-size:21px}
-.node.agent{background:var(--bg);color:#fff}.node.envn{background:#fff;border:2.5px solid var(--bg)}.node.ans{background:#fff;border:3.5px solid var(--pop)}.node.bud{background:#fff}
-.arrows{display:flex;flex-direction:column;justify-content:center;gap:16px;font-size:13px;font-weight:700;text-align:center}
-.ar{height:0;border-top:4px solid var(--bg);position:relative}.ar::after{content:"";position:absolute;right:-2px;top:-9px;border:7px solid transparent;border-left:11px solid var(--bg)}
-.ar.back{border-top-style:dashed}.ar.back::after{right:auto;left:-2px;border-left-color:transparent;border-right:11px solid var(--bg)}
-.dots i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:3px;vertical-align:-1px}
+.stages{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px}
+.st{background:var(--sand);border:1.5px solid #e3d6b4;border-radius:14px;padding:12px 14px}
+.st h3 span{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:14.5px}
+.chain b{background:#fff;border:2px solid var(--bg);border-radius:9px;padding:3px 9px}
+.chain b.dk{background:var(--bg);color:#fff}.chain b.an{border-color:var(--pop)}
+.chain i{font-style:normal;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tools a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#fff;border:2.5px solid;border-radius:10px;padding:3px 10px;font:700 13.5px var(--mono)}
+.tools img{width:18px}
+.fams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fam{background:#fff;border-radius:12px;padding:10px 12px;font-size:14.5px;border-top:4px solid}
+.fam b{display:block;margin-bottom:2px}
+.zoombtn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--bg);background:#fff;color:var(--bg);font-weight:700;font-size:14.5px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1.1fr) 58px minmax(0,1fr);gap:8px;align-items:stretch}
+.node{border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.35}.node b{display:block;font-size:17px;margin-bottom:2px}
+.node.a{background:var(--bg);color:#fff}.node.e{background:#fff;border:2px solid var(--bg)}.node.r{background:#fff;border:3px solid var(--pop)}
+.arw{display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:12.5px;font-weight:700;text-align:center}
+.ar{height:0;border-top:3px solid var(--bg);position:relative}.ar::after{content:"";position:absolute;right:-2px;top:-8px;border:6px solid transparent;border-left:9px solid var(--bg)}
+.ar.bk{border-top-style:dashed}.ar.bk::after{right:auto;left:-2px;border-left-color:transparent;border-right:9px solid var(--bg)}
+.budget{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;background:#fff;border-radius:12px;padding:10px 12px}
+.budget b{color:var(--bg)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:2px}
 /* takeaway */
-.gaps{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,3fr);gap:12px;align-items:stretch}
-.kg{background:#f1e8d0;border-radius:16px;padding:16px}.eg{background:var(--bg);color:#fff;border-radius:16px;padding:14px}
-.badge{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bg);color:#fff;font-weight:700;margin-right:8px}
+.gaps{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,2.6fr);gap:10px;align-items:stretch}
+.kg{background:var(--sand2);border-radius:14px;padding:12px 14px}.eg{background:var(--bg);color:#fff;border-radius:14px;padding:12px}
+.badge{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bg);color:#fff;font-weight:700;font-size:14px;margin-right:8px;flex:none}
 .eg .badge{background:var(--pop);color:var(--bg)}
-.gt{font-weight:700;font-size:21px;display:flex;align-items:center}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
-.tiles div{background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;font-size:15px}.tiles b{display:block;font-size:20px;color:var(--bg)}
-.bigarrow{align-self:center;justify-self:center;width:0;height:0;border:22px solid transparent;border-left:30px solid var(--pop);margin-left:14px}
-/* modules */
-.module{position:relative;background:var(--side);color:var(--ink);border:4px solid;border-radius:30px;padding:8px clamp(16px,2.4vw,30px) 26px;margin:44px 0}
-.module h2{font-size:clamp(24px,2.4vw,32px);margin:0 0 6px}
-.module .lead{color:var(--muted);margin:0 0 16px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
-.block{background:#e6effb;border-radius:16px;padding:14px 16px;margin-top:14px}
-.block h3{font-size:21px;margin-bottom:10px}.block h3 span{color:var(--blue);margin-right:8px}
-.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:center}
-.bub{background:#fff;border:3px solid;border-radius:14px;padding:10px 12px;font-weight:700}
-.bub img{width:30px;display:inline;vertical-align:-7px;margin-right:6px}.bub code{display:block;margin-top:6px;text-align:center}
-.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.how>div{background:#fff;border-radius:12px;padding:12px}
-.call{border:2.5px solid;border-radius:10px;padding:8px 10px;font:13px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.gt{display:flex;align-items:center;font-weight:700;font-size:17px;margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles div{background:#fff;color:var(--ink);border-radius:10px;padding:8px 10px;font-size:14.5px;line-height:1.35}.tiles b{display:block;font-size:16px;color:var(--bg)}
+.tri{align-self:center;justify-self:center;border:13px solid transparent;border-left:18px solid var(--pop);margin-left:8px}
+/* carousel: swipe on phones, grid when wide */
+.swipe{display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% / var(--n) - 12px + 12px / var(--n));gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.swipe::-webkit-scrollbar{display:none}
+.swipe>*{scroll-snap-align:start}
+.dots{display:none;justify-content:center;gap:6px;margin-top:10px}
+.dots button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots button i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.35;transition:all .2s}
+.dots button.on i{opacity:1;width:18px;border-radius:4px;background:var(--ink)}
+/* toolbox */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:10px;align-items:center}
+.bub{background:#fff;border:2.5px solid;border-radius:12px;padding:8px 10px;font-weight:700;font-size:15px;line-height:1.25}
+.bub img{width:22px;display:inline;vertical-align:-4px;margin-right:5px}.bub code{display:block;margin-top:5px;font-size:13.5px}
+.hc{background:#fff;border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start}
+.call{border:2px solid;border-radius:9px;padding:7px 9px;font:12.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .call .k{color:var(--muted)}
-.how figure{margin:10px 0 0}.how figcaption{font-size:14.5px;margin-top:6px}
-.bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:2px 10px;align-items:center;font-size:15px}.bar>span:first-child{grid-column:1/-1}
-.bar .t{height:16px;background:#fff;border-radius:4px;overflow:hidden}.bar .t i{display:block;height:100%;border-radius:4px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cap{font-size:14px;line-height:1.35}
+.zm{position:relative;border-radius:8px;overflow:hidden;cursor:zoom-in;border:0;padding:0;background:none;display:block;width:100%}
+.zm img{width:100%}
+.zm::after{content:"⤢";position:absolute;right:5px;bottom:5px;width:24px;height:24px;display:grid;place-items:center;border-radius:6px;background:rgba(15,43,42,.7);color:#fff;font-size:14px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 2.8em;gap:1px 8px;align-items:center;font-size:14.5px}.bar>span:first-child{grid-column:1/-1}
+.bar .t{height:12px;background:#fff;border-radius:3px;overflow:hidden}.bar .t i{display:block;height:100%}
 .bar b{text-align:right}
-.note{font-size:14px;color:var(--muted);font-style:italic;margin:0 0 8px}
+.note{font-size:var(--f4);color:var(--muted);font-style:italic;margin-bottom:6px}
+/* surgwiki */
+.comp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.donut{width:150px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative}
+.donut::before{content:"";position:absolute;inset:24px;border-radius:50%;background:var(--side)}
+.donut span{position:relative;text-align:center;font-size:13.5px;color:var(--muted);line-height:1.15}.donut b{display:block;font-size:22px;color:var(--ink)}
+.srcs{display:grid;gap:6px}
+.src{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;background:#fff;border-radius:10px;padding:7px 10px;font-size:14.5px}
+.src i{width:12px;height:12px;border-radius:3px;align-self:center}
+.src em{grid-column:2/-1;font-size:13.5px;color:var(--muted);font-style:normal}
+.kind{font-size:12.5px;border:1.5px solid;border-radius:5px;padding:0 5px;margin-left:6px;font-weight:700}
+.step{background:#fff;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.4;border-top:4px solid #c9d3d3}
+.step.on{border-top-color:var(--coral)}
+.step small{display:block;color:var(--muted);font-weight:700;margin-bottom:2px}
+.step>b{display:block;font-size:16px;margin-bottom:6px}
+.step p+p{margin-top:6px}
 /* benchmarking */
-.procs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.procs{--n:7}
 .procs figure{margin:0;background:#fff;border-radius:12px;overflow:hidden}
-.procs img{aspect-ratio:1;object-fit:cover;width:100%}
-.procs figcaption{padding:6px 8px;font-size:14px;line-height:1.2}.procs figcaption b{display:block;font-size:15px}
-.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin:14px 0}
-.stats div{font-size:15px;color:var(--muted)}.stats b{display:block;font-size:30px;color:var(--teal);line-height:1}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--ink);font:700 15px Carlito,Calibri,sans-serif;cursor:pointer}
+.procs img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.procs figcaption{padding:6px 8px 8px;font-size:14px;line-height:1.2}.procs figcaption b{display:block}
+.procs .m{height:5px;background:#e2f3ef;border-radius:3px;margin-top:5px;overflow:hidden}.procs .m i{display:block;height:100%;background:var(--teal)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 0}
+.stats div{font-size:14px;color:var(--muted)}.stats b{display:block;font-size:24px;color:var(--teal);line-height:1.05}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:10px}
+.chips button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--ink);font-weight:700;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--teal);color:#fff}
-.lb{display:grid;gap:5px}
-.lbr{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px;transition:opacity .25s}
-.lbr .t{position:relative;height:20px}.lbr .t i{position:absolute;inset:0 auto 0 0;border-radius:3px}
-.lbr .t span{position:absolute;top:0;font-size:13.5px;font-weight:700;line-height:20px;padding-left:6px}
-.lbr.dim{opacity:.18}
-.verd{border-radius:16px;padding:14px 16px;margin-top:16px}
-.verd h3{font-size:21px;margin-bottom:10px}
-.v3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.v3 div{background:#fff;border-radius:12px;padding:10px 12px;font-size:15px;color:var(--muted)}
-.v3 b{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:17px;margin-bottom:4px}
-.v3 i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-style:normal}
-.hm{overflow-x:auto;margin-top:12px;background:#fff;border-radius:12px;padding:10px}
-.hm table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
-.hm th{font-weight:700;font-size:13px;padding:4px;vertical-align:bottom;line-height:1.15}
-.hm td{text-align:center;padding:6px 4px;border:1px solid #fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hm td.m{text-align:right;padding-right:10px;font-weight:700;white-space:nowrap}
-.hm tr.g td{background:#f3f6f6;text-align:left;font-size:12.5px;color:var(--muted);font-style:italic;padding:3px 8px}
+.chips.v button{border-color:var(--violet)}.chips.v button[aria-pressed=true]{background:var(--violet)}
+.lb{display:grid;gap:3px}
+.lbr{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px;transition:opacity .25s}
+.lbr>span:first-child,.dvr>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbr .t{position:relative;height:16px}.lbr .t i{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.lbr .t span{position:absolute;top:0;font-size:12.5px;font-weight:700;line-height:16px;padding-left:5px}
+.lbr.dim{opacity:.16}
+.verd{border-radius:16px;padding:14px;margin-top:14px}
+.v3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.v3 div{background:#fff;border-radius:12px;padding:9px 11px;font-size:14px;color:var(--muted);line-height:1.35}
+.v3 b{display:flex;gap:7px;align-items:center;color:var(--ink);font-size:15.5px;margin-bottom:3px}
+.v3 i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-size:13px}
+.dv{display:grid;gap:3px;background:#fff;border-radius:12px;padding:10px 12px}
+.dvr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.dvr .t{position:relative;height:16px}
+.dvr .t::before{content:"";position:absolute;left:41.67%;top:-2px;bottom:-2px;border-left:1px solid #b5bfc0}
+.dvr .t i{position:absolute;top:0;bottom:0;border-radius:2px}
+.dvr .t span{position:absolute;top:0;font-size:12.5px;font-weight:700;line-height:16px;padding:0 4px;white-space:nowrap}
+.dvg{font-size:12.5px;color:var(--muted);font-style:italic;margin-top:6px}
 /* episode */
-.ep{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);gap:0;align-items:stretch;margin-top:12px}
-.lane{border-radius:16px;padding:14px;min-height:330px;display:flex;flex-direction:column;gap:10px}
+.ep{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:stretch;touch-action:pan-y}
+.lane{border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .lane.a{background:#efebfc}.lane.e{background:#f7f9f9;border:1.5px solid #c9d3d3}
-.lane h3{font-size:19px}.lane h3 span{font-weight:400;font-style:italic;color:var(--muted);font-size:15px}
-.thought{background:#fff;border:1.5px dashed #b5bfc0;border-radius:12px;padding:10px 12px;font-style:italic;color:#3d4a4c}
-.act{background:#fff;border:2.5px solid var(--bg);border-radius:12px;padding:10px 12px;font:14px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
-.obs{background:#fff;border-radius:12px;padding:10px 12px;flex:1}
-.obs img{border-radius:6px;margin-bottom:8px}
-.mid{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:0 8px;font-size:13px;font-weight:700;text-align:center}
-.src{font-size:14px;font-weight:700;color:var(--coral)}
-.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
-.ctrl button{min-height:44px;min-width:44px;padding:0 16px;border-radius:12px;border:2px solid var(--violet);background:#fff;color:var(--violet);font:700 16px Carlito,Calibri,sans-serif;cursor:pointer}
-.ctrl button.play{background:var(--violet);color:#fff}
-.steps{display:flex;gap:6px;flex-wrap:wrap}
-.steps button{min-width:44px;padding:0;border-radius:50%;border-color:#c9c0ef;color:var(--muted)}
-.steps button[aria-current=true]{background:var(--bg);border-color:var(--bg);color:#fff}
-.result{font-family:var(--mono);font-size:15px;line-height:1.7}
-.result .y{color:var(--ok);font-weight:700}.result .x{color:var(--no);font-weight:700}
-.fade{animation:fade .45s ease both}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-/* ---- one screen per pane on phones; reveal motion; side navigation ---- */
-.kick,.hint{display:none}
-.rail,.menu,.drawer,.scrim{display:none}
-.js .pane>*{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .pane:not(.in)>*{opacity:0;transform:translateY(34px) scale(.975)}
-.js .pane>:nth-child(2){transition-delay:.06s}.js .pane>:nth-child(3){transition-delay:.12s}.js .pane>:nth-child(n+4){transition-delay:.18s}
+.lane h3{font-size:15px}.lane h3 span{font-weight:400;font-style:italic;color:var(--muted);font-size:13.5px}
+.th{background:#fff;border:1.5px dashed #b5bfc0;border-radius:10px;padding:8px 10px;font-style:italic;color:#3d4a4c;font-size:15px;line-height:1.35}
+.ac{background:#fff;border:2px solid var(--bg);border-radius:10px;padding:8px 10px;font:12.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.ob{background:#fff;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.4;flex:1}
+.ob .zm{margin-bottom:6px}
+.mid{display:flex;flex-direction:column;justify-content:center;gap:24px;font-size:12.5px;font-weight:700;text-align:center}
+.srcl{font-size:13.5px;font-weight:700;color:var(--coral)}
+.res{font:13.5px/1.75 var(--mono)}.res .y{color:var(--ok);font-weight:700}.res .x{color:var(--no);font-weight:700}
+.ctrl{display:flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.ctrl>button{min-height:40px;min-width:40px;padding:0 12px;border-radius:10px;border:2px solid var(--violet);background:#fff;color:var(--violet);font-weight:700}
+.ctrl>button.play{background:var(--violet);color:#fff;margin-left:auto}
+.prog{display:flex;gap:4px;flex:1;min-width:120px}
+.prog button{flex:1;height:30px;border:0;background:none;padding:0;display:grid;align-items:center}
+.prog button i{height:5px;border-radius:3px;background:#d6cff3}.prog button.done i{background:var(--violet)}.prog button[aria-current=true] i{background:var(--bg);height:7px}
+.fade{animation:fade .4s ease both}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* lightbox */
+.lbx{position:fixed;inset:0;z-index:20;background:rgba(6,18,18,.94);display:none;flex-direction:column}
+.lbx.open{display:flex}
+.lbx header{display:flex;align-items:center;gap:8px;padding:10px 12px;color:#fff;font-size:14.5px}
+.lbx header span{flex:1}
+.lbx header button{min-height:40px;min-width:40px;border-radius:10px;border:1.5px solid #4e6e6a;background:none;color:#fff;font-weight:700;padding:0 12px}
+.lbx .vp{flex:1;overflow:auto;display:grid;place-items:center;touch-action:pan-x pan-y pinch-zoom}
+.lbx .vp img{max-width:96vw;max-height:84vh}
+.lbx.z .vp{place-items:start}.lbx.z .vp img{max-width:none;max-height:none;width:max(240vw,1600px)}
+/* phone side nav */
+.rail,.menu,.drawer,.scrim,.kick,.hint{display:none}
+footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-width:80ch;margin-top:8px}
+/* reveal */
+.js .pane>*{transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .pane:not(.in)>*{opacity:0;transform:translateY(26px) scale(.98)}
+.js .pane>:nth-child(2){transition-delay:.05s}.js .pane>:nth-child(3){transition-delay:.1s}.js .pane>:nth-child(n+4){transition-delay:.15s}
+@media (max-width:900px){
+  .flow{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)}.flow .node.r{grid-column:1/-1}.flow .arw.sb{display:none}
+  .stages,.cols{grid-template-columns:minmax(0,1fr)}
+  .procs{--n:3.4}
+}
 @media (max-width:700px){
+  :root{--f3:15.5px}
   html{scroll-snap-type:y mandatory;scroll-padding-top:0}
-  .pane{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding-block:54px 22px}
-  .wrap{padding-left:12px;padding-right:40px}
-  .how>.pane{padding:54px 12px 22px;background:#fff;border-radius:12px;margin-block:8px}
-  .block.pane{padding:54px 14px 22px}
-  .verd.pane{padding:54px 14px 22px}
-  .kick{display:block;margin:0 0 10px;font-weight:700;font-size:15px;color:var(--muted)}
-  .hero{justify-content:center}.hint{display:block;color:var(--bgt);margin-top:26px;font-weight:700;animation:nudge 1.8s ease-in-out infinite}
-  @keyframes nudge{50%{transform:translateY(6px)}}
+  .pane{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding-block:52px 18px}
+  .wrap{padding-left:10px;padding-right:38px}
   nav.toc{display:none}
-  .stage{margin:0;padding:6px 10px;border-radius:24px}.stage::before{display:none}
-  .card{padding:0 14px}.card+.card{margin-top:12px}.module{margin:16px 0;padding:0 14px}
-  .sticker{top:0;margin:0 0 14px;align-self:flex-start}
-  .hl{font-size:24px}
-  .rung{padding:12px 14px;gap:6px}.rung q{font-size:18px}.rung .n{font-size:34px}.ladder{gap:10px}
-  .teaser{max-height:38svh;object-fit:contain}
-  .ep{gap:6px;margin-top:6px}.lane{padding:10px;gap:6px}.lane h3{font-size:16px}.obs{padding:8px 10px;font-size:15px}.obs img{max-height:19svh;width:auto;margin-inline:auto}.thought{padding:8px 10px;font-size:15px}.act{font-size:12.5px;padding:8px 10px}
-  #episode .lead{font-size:14px;margin-bottom:4px}#episode h2{font-size:22px}.mid{padding:2px 0;gap:18px}.ctrl{margin-top:8px;gap:6px}.steps button{min-width:38px;height:38px;min-height:38px}
-  .procs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.procs img{aspect-ratio:4/3}.procs figcaption{font-size:13px;padding:4px 6px}.procs figcaption b{font-size:13px}.stats{margin:10px 0 0}.stats b{font-size:24px}
-  .rail{display:flex;position:fixed;right:4px;top:50%;transform:translateY(-50%);z-index:8;flex-direction:column;gap:2px;padding:6px 2px;border-radius:999px;background:rgba(15,43,42,.55);backdrop-filter:blur(8px)}
-  .rail a{display:grid;place-items:center;width:30px;height:30px}
-  .rail a i{width:8px;height:8px;border-radius:50%;background:#a9c7c2;opacity:.55;transition:all .25s}
-  .rail a.on i{opacity:1;background:var(--pop);height:20px;border-radius:5px}
-  .menu{display:grid;place-items:center;position:fixed;top:10px;right:8px;z-index:9;width:44px;height:44px;border-radius:14px;border:0;background:rgba(15,43,42,.78);color:#fff;font-size:22px;backdrop-filter:blur(8px)}
+  .stage{margin:0;padding:4px 8px;border-radius:22px}
+  .card,.module{padding-block:0}.card+.card{margin-top:8px}.module{margin:10px 0}
+  .tag{align-self:flex-start}
+  .kick{display:block;margin:0 0 8px;font-weight:700;font-size:13.5px;color:var(--muted)}
+  .hero{justify-content:center}.hint{display:block;color:var(--bgt);margin-top:22px;font-weight:700;font-size:14px;animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateY(5px)}}
+  .ladder{grid-template-columns:minmax(0,1fr);gap:8px}.rung{padding:10px 12px!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 10px}
+  .rung .t{grid-row:span 2;flex-direction:column;gap:0;font-size:13px}.rung q{font-size:15.5px}
+  .fams{grid-template-columns:minmax(0,1fr)}.fam{padding:7px 10px;font-size:14px}.fam b{display:inline;margin-right:6px}
+  .gaps{grid-template-columns:minmax(0,1fr)}.tri{transform:rotate(90deg);margin:0}.tiles{grid-template-columns:minmax(0,1fr)}
+  .why{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.why>.zm{grid-column:1/-1;grid-row:1}
+  .swipe:not(.procs){grid-auto-columns:88%}.procs{--n:2.3}.dots{display:flex}
+  .comp{grid-template-columns:110px minmax(0,1fr);gap:12px}.donut{width:110px}.donut::before{inset:18px}.donut b{font-size:17px}
+  .src{padding:6px 9px;font-size:14px}.src em{display:none}
+  .v3{grid-template-columns:minmax(0,1fr)}
+  .lbr,.dvr{grid-template-columns:minmax(0,8.6em) minmax(0,1fr);font-size:13.5px}
+  .ep{grid-template-columns:minmax(0,1fr)}.mid{flex-direction:row;justify-content:center;gap:22px;padding:4px 0}.ob .zm img{max-height:22svh;object-fit:contain}
+  .rail{display:flex;position:fixed;right:3px;top:50%;transform:translateY(-50%);z-index:8;flex-direction:column;gap:1px;padding:5px 1px;border-radius:999px;background:rgba(15,43,42,.6);backdrop-filter:blur(8px)}
+  .rail a{display:grid;place-items:center;width:30px;height:28px}
+  .rail a i{width:7px;height:7px;border-radius:50%;background:#a9c7c2;opacity:.55;transition:all .25s}
+  .rail a.on i{opacity:1;background:var(--pop);height:18px;border-radius:4px}
+  .menu{display:grid;place-items:center;position:fixed;top:8px;right:6px;z-index:9;width:42px;height:42px;border-radius:13px;border:0;background:rgba(15,43,42,.8);color:#fff;font-size:20px;backdrop-filter:blur(8px)}
   .scrim{display:block;position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}
-  .drawer{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;right:0;z-index:11;width:min(78vw,300px);padding:22px 18px;gap:4px;background:var(--bg);border-left:1px solid #24504c;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.7,.2,1);overflow-y:auto}
-  .drawer b{color:var(--bgt);font-size:14px;margin:0 0 10px}
-  .drawer a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;font-size:18px}
-  .drawer a i{width:12px;height:12px;border-radius:4px;flex:none}
-  .drawer a.on{background:#163b39}
-  .drawer .links{margin-top:auto}.drawer .links a{color:var(--bg);font-size:16px}.drawer .links a.soft{color:#fff}
+  .drawer{display:flex;flex-direction:column;position:fixed;inset:0 0 0 auto;z-index:11;width:min(78vw,300px);padding:20px 16px;gap:2px;background:var(--bg);border-left:1px solid #24504c;transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.7,.2,1);overflow-y:auto}
+  .drawer b{color:var(--bgt);font-size:13.5px;margin-bottom:8px}
+  .drawer a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+  .drawer a i{width:11px;height:11px;border-radius:3px;flex:none}.drawer a.on{background:#163b39}
+  .drawer .links{margin-top:auto}.drawer .links a{color:var(--bg);font-size:15px;min-height:40px}.drawer .links a.soft{color:#fff}
   body.nav-open .drawer{transform:none}body.nav-open .scrim{opacity:1;pointer-events:auto}
 }
-@media (prefers-reduced-motion:reduce){.js .pane>*{transition:none}.js .pane:not(.in)>*{opacity:1;transform:none}.hint{animation:none}html{scroll-snap-type:none}}
-footer{padding:30px 0 60px;color:var(--bgt);font-size:14px}
-footer p{max-width:80ch}
-@media (prefers-reduced-motion:reduce){.fade{animation:none}html{scroll-behavior:auto}}
-@media (max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.arrows{flex-direction:row;justify-content:center;gap:22px}.arrows .ar{display:none}.arrows span:first-child::after{content:" ↓"}.arrows span:last-child:not(:first-child)::before{content:"↑ "}
-  .grid2{grid-template-columns:minmax(0,1fr)}.env{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){body{font-size:16px}.logos img{height:26px}.logos .neurips{height:36px}
-  .ladder{grid-template-columns:minmax(0,1fr)}.rung{min-height:0!important}
-  .gaps{grid-template-columns:minmax(0,1fr)}.bigarrow{transform:rotate(90deg);margin:0}.tiles,.v3,.how,.why{grid-template-columns:minmax(0,1fr)}
-  .ep{grid-template-columns:minmax(0,1fr)}.mid{flex-direction:row;justify-content:center;padding:8px 0}.lane{min-height:0}
-  .lbr{grid-template-columns:minmax(0,9.5em) minmax(0,1fr);font-size:14px}.tabs{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.js .pane>*{transition:none}.js .pane:not(.in)>*{opacity:1;transform:none}.hint,.fade{animation:none}html{scroll-snap-type:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -217,154 +251,156 @@ footer p{max-width:80ch}
 <header class="wrap pane hero" id="top">
   <div class="logos" aria-label="Venue and institutions">
     <img class="neurips" src="assets/logo_neurips.png" alt="NeurIPS">
-    <img src="assets/logo_lmu.png" alt="LMU Munich"><img src="assets/logo_tum.png" alt="TU Munich"><img src="assets/logo_mcml.png" alt="MCML" style="height:18px">
+    <img src="assets/logo_lmu.png" alt="LMU Munich"><img src="assets/logo_tum.png" alt="TU Munich"><img class="mcml" src="assets/logo_mcml.png" alt="MCML">
     <img src="assets/logo_oxford.png" alt="University of Oxford"><img src="assets/logo_zeiss.png" alt="ZEISS"><img src="assets/logo_stuttgart.png" alt="University of Stuttgart"><img src="assets/logo_relai.png" alt="relAI">
   </div>
   <h1>How to “<em>train</em>” a surgeon? Benchmarking generalist agents in surgical scene understanding</h1>
   <p class="authors">Gengyuan Zhang<sup>1 2</sup> · Xiao Han<sup>1</sup> · Shijie Zhou<sup>3</sup> · Abdullah Koukash<sup>1</sup> · Jingpei Wu<sup>1 7</sup> · Jindong Gu<sup>4</sup> · Yuqicheng Zhu<sup>6</sup> · Nassir Navab<sup>2 3</sup> · Ghazal Ghazaei<sup>5</sup> · Volker Tresp<sup>1 2</sup></p>
-  <p class="affil"><sup>1</sup>LMU Munich &nbsp; <sup>2</sup>MCML &nbsp; <sup>3</sup>TU Munich &nbsp; <sup>4</sup>University of Oxford &nbsp; <sup>5</sup>ZEISS &nbsp; <sup>6</sup>University of Stuttgart &nbsp; <sup>7</sup>relAI</p>
+  <p class="affil"><sup>1</sup>LMU Munich · <sup>2</sup>MCML · <sup>3</sup>TU Munich · <sup>4</sup>University of Oxford · <sup>5</sup>ZEISS · <sup>6</sup>University of Stuttgart · <sup>7</sup>relAI</p>
   <div class="links" id="links"></div>
   <p class="hint" aria-hidden="true">Swipe up ↓</p>
 </header>
 <nav class="toc" aria-label="Sections"><div class="wrap">
-  <a href="#motivation">Motivation</a><a href="#evaluation">Evaluation</a><a href="#episode">Episode</a><a href="#takeaway">Takeaway</a><a href="#toolbox">ToolBox</a><a href="#surgwiki">SurgWiki</a><a href="#benchmark">Benchmarking</a>
+  <a href="#motivation">Motivation</a><a href="#evaluation">Evaluation</a><a href="#takeaway">Takeaway</a><a href="#episode">Episode</a><a href="#toolbox">ToolBox</a><a href="#surgwiki">SurgWiki</a><a href="#benchmark">Benchmarking</a>
 </div></nav>
-
 <button class="menu" id="menu" aria-label="Open section menu" aria-expanded="false" aria-controls="drawer">☰</button>
 <nav class="rail" id="rail" aria-label="Sections"></nav>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Section menu"><b>Sections</b><div id="dlist"></div><div class="links" id="links3"></div></aside>
+
 <main class="wrap">
 <div class="stage">
   <section class="card" id="motivation"><div class="pane">
-    <span class="sticker">Motivation</span>
+    <span class="tag">Motivation</span>
     <h2 class="hl">Generalist agents can prove the Riemann hypothesis (soon). But can they <mark>understand expert surgical tasks</mark> in the real world?</h2>
     <div class="ladder">
-      <div class="rung"><div class="top"><span class="lvl"><i class="on" style="height:9px"></i><i style="height:15px"></i><i style="height:21px"></i></span><span class="n">1</span>Understand</div><q>What does an MLLM know about surgery?</q><span class="gap">knowledge gap</span></div>
-      <div class="rung"><div class="top"><span class="lvl"><i class="on" style="height:9px"></i><i class="on" style="height:15px"></i><i style="height:21px"></i></span><span class="n">2</span>Solve</div><q>Do MLLM agents know how to solve it?</q><span class="gap">epistemic gap</span></div>
-      <div class="rung"><div class="top"><span class="lvl"><i class="on" style="height:9px"></i><i class="on" style="height:15px"></i><i class="on" style="height:21px"></i></span><span class="n">3</span>Evolve</div><q>Can MLLM agents improve themselves to solve it?</q><span class="gap">work in progress</span></div>
+      <div class="rung"><span class="t"><span class="n">1</span>Understand</span><q>What does an MLLM know about surgery?</q><span class="gap">knowledge gap</span></div>
+      <div class="rung"><span class="t"><span class="n">2</span>Solve</span><q>Do MLLM agents know how to solve it?</q><span class="gap">epistemic gap</span></div>
+      <div class="rung"><span class="t"><span class="n">3</span>Evolve</span><q>Can MLLM agents improve themselves to solve it?</q><span class="gap">work in progress</span></div>
     </div>
   </div></section>
 
   <section class="card" id="evaluation"><div class="pane">
-    <span class="sticker">Evaluation</span>
+    <span class="tag">Evaluation</span>
     <h2 class="hl">Evaluating Generalist Agents on Surgical Tasks with an <mark>Agentic Benchmark</mark></h2>
-    <div class="env">
-      <div class="subhead"><span class="pill">env</span><b>SurgAgentGym</b>: a bounded, auditable agent environment</div>
-      <div class="tabs">
-        <a class="tab" href="#toolbox" style="border-color:var(--blue);text-decoration:none;color:inherit"><span><b>Tool</b><code style="color:var(--blue)">perceive()</code><small>to see</small></span><img src="assets/ic_eye_blue.png" alt=""></a>
-        <a class="tab" href="#surgwiki" style="border-color:var(--coral);text-decoration:none;color:inherit"><span><b>SurgWiki</b><code style="color:var(--coral)">retrieve()</code><small>to search</small></span><img src="assets/ic_book_coral.png" alt=""></a>
-      </div>
-      <img class="teaser" src="assets/teaser.webp" alt="Two-stage evaluation. SurgKnowBench covers spatial, temporal and workflow tasks across seven procedures. Stage I asks an MLLM directly; Stage II gives a tool-mediated generalist agent perceive and retrieve calls inside SurgAgentGym." loading="lazy">
+    <div class="stages">
+      <div class="st"><h3>Stage I <span>direct inference</span></h3>
+        <div class="chain"><b>frames + question</b><i>→</i><b class="dk">MLLM</b><i>→</i><b class="an">answer</b></div>
+        <p class="s" style="margin-top:8px;color:var(--muted)">17 MLLMs on SurgKnowBench: what does the model already know?</p></div>
+      <div class="st"><h3>Stage II <span>tool-mediated agent in SurgAgentGym</span></h3>
+        <div class="chain"><b>frames + question</b><i>→</i><b class="dk">agent</b><i>⇄</i><b>environment</b><i>→</i><b class="an">answer</b></div>
+        <div class="tools"><a href="#toolbox" style="border-color:var(--blue);color:var(--blue)"><img src="assets/ic_eye_blue.png" alt="">perceive() to see</a><a href="#surgwiki" style="border-color:var(--coral);color:var(--coral)"><img src="assets/ic_book_coral.png" alt="">retrieve() to search</a></div>
+        <p class="s" style="margin-top:8px;color:var(--muted)">On SurgKnowBench-Hard: can the agent close the gap at inference time?</p></div>
     </div>
+    <p class="sub">SurgKnowBench <span>· 7 tasks in 3 families, 7 procedures</span></p>
+    <div class="fams">
+      <div class="fam" style="border-color:var(--blue)"><b>Spatial</b>tool detection · triplet detection · tool localization</div>
+      <div class="fam" style="border-color:var(--violet)"><b>Temporal</b>phase recognition · action recognition</div>
+      <div class="fam" style="border-color:var(--coral)"><b>Workflow</b>CVS assessment · skill assessment</div>
+    </div>
+    <button class="zoombtn" data-zoom="assets/teaser.webp" data-cap="Paper figure: two-stage evaluation">⤢ See the paper figure</button>
     </div><div class="pane"><p class="kick">Evaluation · the harness</p>
-    <div class="harness">
-      <div><span class="pill">agent</span><b style="font-size:20px">SurgAgent harness</b></div>
-      <div class="flow">
-        <div class="node agent"><b>Agent</b>MLLM backbone<br><span class="mono" style="font-size:13px">reasoning → call</span></div>
-        <div class="arrows"><span>action</span><div class="ar"></div><div class="ar back"></div><span style="color:var(--muted);font-style:italic">observation</span></div>
-        <div class="node envn"><b>Environment</b>validate call<br>run perceive / retrieve<br>log the step</div>
-        <div class="arrows sub"><span class="mono">submit</span><div class="ar"></div></div>
-        <div class="node ans"><b>Answer</b><span style="color:var(--muted)">typed per task</span><br><span class="mono" style="font-size:13px">{"c1": 2, "c2": 1, "c3": 2}</span><br>scored against ground truth</div>
-        <div class="node bud"><b style="font-size:18px">Budget per episode</b>
-          <div class="dots"><code style="color:var(--blue);font-weight:700">perceive</code> <i style="background:var(--blue)"></i><i style="background:var(--blue)"></i> +1 for multi-frame</div>
-          <div class="dots"><code style="color:var(--coral);font-weight:700">retrieve</code> <i style="background:var(--coral)"></i><i style="background:var(--coral)"></i> per source × 4 sources</div>
-          <div>✗ near-duplicate query rejected (cos ≥ 0.95)</div><div>last 2 steps: <code>submit</code> only</div></div>
-      </div>
+    <p class="sub" style="margin-top:0"><span class="pill">agent</span>SurgAgent harness <span>· one action per turn, every step logged</span></p>
+    <div class="flow">
+      <div class="node a"><b>Agent</b>MLLM backbone<br><span class="mono" style="font-size:12.5px">reasoning → call</span></div>
+      <div class="arw"><span>action</span><div class="ar"></div><div class="ar bk"></div><span style="color:var(--muted);font-style:italic">observation</span></div>
+      <div class="node e"><b>Environment</b>validates the call, runs perceive / retrieve, logs the step</div>
+      <div class="arw sb"><span class="mono">submit</span><div class="ar"></div></div>
+      <div class="node r"><b>Answer</b>typed per task, scored against ground truth<br><span class="mono" style="font-size:12.5px">{"c1": 2, "c2": 1, "c3": 2}</span></div>
     </div>
+    <div class="budget"><b>Budget per episode</b>
+      <span><code style="color:var(--blue);font-weight:700">perceive</code> <i class="dot" style="background:var(--blue)"></i><i class="dot" style="background:var(--blue)"></i> +1 for multi-frame</span>
+      <span><code style="color:var(--coral);font-weight:700">retrieve</code> <i class="dot" style="background:var(--coral)"></i><i class="dot" style="background:var(--coral)"></i> per source × 4</span>
+      <span>✗ near-duplicate query (cos ≥ 0.95)</span><span>last 2 steps: <code>submit</code> only</span></div>
   </div></section>
 
   <section class="card" id="takeaway"><div class="pane">
-    <span class="sticker">Takeaway</span>
+    <span class="tag">Takeaway</span>
     <h2 class="hl">Generalist agents shouldn’t only know <mark>what is lacking</mark> (knowledge gap), but also <mark>how to bridge the gap</mark> (epistemic gap).</h2>
     <div class="gaps">
-      <div class="kg"><div class="gt"><span class="badge">1</span>Knowledge gap</div><p style="margin:10px 0 0">✓ agents do go looking for missing knowledge</p></div>
-      <span class="bigarrow" aria-hidden="true"></span>
-      <div class="eg"><div class="gt"><span class="badge">2</span>Epistemic gap <span style="font-weight:400;font-style:italic;font-size:16px;color:var(--bgt);margin-left:10px">how to bridge it</span></div>
+      <div class="kg"><div class="gt"><span class="badge">1</span>Knowledge gap</div><p>✓ Agents do go looking for missing knowledge.</p></div>
+      <span class="tri" aria-hidden="true"></span>
+      <div class="eg"><div class="gt"><span class="badge">2</span>Epistemic gap: how to bridge it</div>
         <div class="tiles"><div><b>Ask</b>query the right source, e.g. a visual case, not a textbook “golden answer”</div><div><b>Doubt</b>withstand noisy evidence that overrides correct perception</div><div><b>Ground</b>use the evidence it retrieved instead of ignoring it</div></div></div>
     </div>
   </div></section>
 </div>
 
 <section class="module" id="episode" style="border-color:var(--violet)"><div class="pane">
-  <span class="sticker" style="background:var(--violet);transform:rotate(3deg)">SurgAgentGym</span>
+  <span class="tag" style="background:var(--violet)">SurgAgentGym</span>
   <h2>One real episode: agent ↔ environment</h2>
-  <p class="lead">Qwen3-VL-8B · Critical View of Safety assessment · Cholec80 video59, 327–342 s. Reasoning is quoted from the episode log, shortened with “…”.</p>
-  <div class="ep" aria-live="polite">
-    <div class="lane a"><h3>Agent <span>reasons, then acts</span></h3><div id="th" class="thought"></div><div id="ac" class="act"></div></div>
-    <div class="mid" aria-hidden="true"><span id="m1">act →</span><span id="m2" style="color:var(--muted);font-style:italic">← observe</span></div>
-    <div class="lane e"><h3>Environment <span>returns observations</span></h3><div id="ob" class="obs"></div></div>
+  <p class="lead s">Qwen3-VL-8B rates the Critical View of Safety on Cholec80 video59. Reasoning is quoted from the log, shortened with “…”. Swipe or tap the steps.</p>
+  <div class="ep" id="ep" aria-live="polite">
+    <div class="lane a"><h3>Agent <span>reasons, then acts</span></h3><div id="th" class="th"></div><div id="ac" class="ac"></div></div>
+    <div class="mid" aria-hidden="true"><span id="m1">act →</span><span style="color:var(--muted);font-style:italic">← observe</span></div>
+    <div class="lane e"><h3>Environment <span>returns observations</span></h3><div id="ob" class="ob"></div></div>
   </div>
   <div class="ctrl">
     <button id="prev" aria-label="Previous step">←</button>
-    <div class="steps" id="steps" role="group" aria-label="Steps"></div>
+    <div class="prog" id="prog" role="group" aria-label="Steps"></div>
     <button id="next" aria-label="Next step">→</button>
-    <button id="play" class="play">▶ Play episode</button>
+    <button id="play" class="play">▶ Play</button>
   </div>
 </div></section>
 
-<div class="grid2">
 <section class="module" id="toolbox" style="border-color:var(--blue)"><div class="pane">
-  <span class="sticker" style="background:var(--blue)">ToolBox</span>
+  <span class="tag" style="background:var(--blue)">ToolBox</span>
   <h2>How do humans solve tasks that need unfamiliar expertise?</h2>
-  <p class="lead">They look closer, and they look things up. Agentic tool calling gives an MLLM the same two moves for surgical understanding.</p>
-  <div class="block"><h3><span>Why</span>Some answers need a location, others need knowledge</h3>
-    <div class="why">
-      <div class="bub" style="border-color:var(--blue)"><img src="assets/ic_eye_blue.png" alt="">Where exactly is it?<code style="color:var(--blue)">perceive()</code></div>
-      <img src="assets/frameA0.webp" alt="Laparoscopic frame, Cholec80 video59" style="border-radius:8px" loading="lazy">
-      <div class="bub" style="border-color:var(--coral)"><img src="assets/ic_book_coral.png" alt="">What should it look like?<code style="color:var(--coral)">retrieve()</code></div>
-    </div></div></div>
-  <div class="block"><h3><span>How</span>The agent writes a call; the environment returns an observation</h3>
-    <div class="how">
-      <div class="pane"><p class="kick">ToolBox · How: the agent writes a call, the environment returns an observation</p><div class="call" style="border-color:var(--blue)"><b style="color:var(--blue)">perceive</b>(
-  <span class="k">frame=</span>0,
-  <span class="k">granularity=</span>"coarse")</div>
-        <figure><img src="assets/somA_coarse.webp" alt="3 region proposals on frame 0" loading="lazy"><figcaption>Returns <b>3 region proposals</b> on frame 0</figcaption></figure>
-        <figure><img src="assets/somA_fine.webp" alt="5 region proposals on frame 0" loading="lazy"><figcaption>Called again with granularity="fine": <b>5 proposals</b></figcaption></figure></div>
-      <div class="pane"><p class="kick">ToolBox · How, continued: looking things up</p><div class="call" style="border-color:var(--coral)"><b style="color:var(--coral)">retrieve</b>(
-  <span class="k">source=</span>"tutorial_video",
-  <span class="k">query=</span>"What does a properly achieved
-    Critical View of Safety look like?")</div>
-        <figure><img src="assets/tutorial_frames.webp" alt="Four frames from a tutorial video" loading="lazy"><figcaption>Returns 4 frames from a tutorial video with its narration: <i>“two structures … entering the gallbladder”</i></figcaption></figure></div>
-    </div></div>
-  <div class="block pane"><h3><span>When</span>Agents call each tool where the task needs it</h3>
-    <div class="grid2" style="gap:0 20px">
-      <div><p class="note">Share of episodes that call perceive()</p><div class="bars" id="b1"></div></div>
-      <div><p class="note">Share of calls / of retrievals by source</p><div class="bars" id="b2"></div></div>
-    </div></div>
-</section>
+  <p class="lead">They look closer, and they look things up. Agentic tool calling gives an MLLM the same two moves.</p>
+  <div class="why">
+    <div class="bub" style="border-color:var(--blue)"><img src="assets/ic_eye_blue.png" alt="">Where exactly is it?<code style="color:var(--blue)">perceive()</code></div>
+    <button class="zm" data-zoom="assets/frameA0.webp" data-cap="Cholec80 video59, frame at 327 s"><img src="assets/frameA0.webp" alt="Laparoscopic frame" loading="lazy"></button>
+    <div class="bub" style="border-color:var(--coral)"><img src="assets/ic_book_coral.png" alt="">What should it look like?<code style="color:var(--coral)">retrieve()</code></div>
+  </div>
+  </div><div class="pane"><p class="kick">ToolBox · how a call works</p>
+  <p class="sub" style="margin-top:0">How <span>· the agent writes a call; the environment returns an observation</span></p>
+  <div class="swipe" style="--n:2" data-dots="d1">
+    <div class="hc"><div class="call" style="border-color:var(--blue)"><b style="color:var(--blue)">perceive</b>(<span class="k">frame=</span>0, <span class="k">granularity=</span>"coarse")</div>
+      <div class="duo"><button class="zm" data-zoom="assets/somA_coarse.webp" data-cap="Coarse: 3 region proposals"><img src="assets/somA_coarse.webp" alt="3 region proposals" loading="lazy"></button><button class="zm" data-zoom="assets/somA_fine.webp" data-cap="Fine: 5 region proposals"><img src="assets/somA_fine.webp" alt="5 region proposals" loading="lazy"></button></div>
+      <p class="cap">Returns <b>3 region proposals</b> on frame 0; called again with granularity="fine", <b>5</b>.</p></div>
+    <div class="hc"><div class="call" style="border-color:var(--coral)"><b style="color:var(--coral)">retrieve</b>(<span class="k">source=</span>"tutorial_video", <span class="k">query=</span>"What does a properly achieved Critical View of Safety look like?")</div>
+      <button class="zm" data-zoom="assets/tutorial_frames.webp" data-cap="4 frames from a tutorial video"><img src="assets/tutorial_frames.webp" alt="Four tutorial video frames" loading="lazy"></button>
+      <p class="cap">Returns 4 frames from a tutorial video with its narration: <i>“two structures … entering the gallbladder”</i>.</p></div>
+  </div><div class="dots" id="d1"></div>
+  <p class="sub">When <span>· agents call each tool where the task needs it</span></p>
+  <div class="cols">
+    <div><p class="note">Share of episodes that call perceive()</p><div class="bars" id="b1"></div></div>
+    <div><p class="note">Share of calls / of retrievals by source</p><div class="bars" id="b2"></div></div>
+  </div>
+</div></section>
 
 <section class="module" id="surgwiki" style="border-color:var(--coral)"><div class="pane">
-  <span class="sticker" style="background:var(--coral);transform:rotate(3deg)">SurgWiki</span>
+  <span class="tag" style="background:var(--coral);transform:rotate(2deg)">SurgWiki</span>
   <h2>How do resident surgeons acquire surgical competence?</h2>
-  <p class="lead">From textbooks, guidelines, tutorial videos and case records. SurgWiki is a regulated, <b style="color:var(--coral)">multimodal</b> surgical knowledge base built from the same sources, checked by 3 surgeons.</p>
-  <img src="assets/surgwiki_composition.webp" alt="SurgWiki composition: 74,315 chunks; surgical textbooks 46.0%, clinical guidelines 4.7%, tutorial videos 48.4%, case records 0.9%" style="background:#fff;border-radius:12px;padding:8px" loading="lazy">
-  </div><div class="pane"><p class="kick">SurgWiki · how it is built</p>
-  <img src="assets/surgwiki_pipeline.webp" alt="SurgWiki pipeline: collect, parse and link, chunk and filter, encode and index offline; hybrid retrieval with reranking and citation online" style="background:#fff;border-radius:12px;padding:8px;margin-top:14px" loading="lazy">
-</div></section>
-</div>
-
-<section class="module" id="benchmark" style="border-color:var(--teal)">
-  <div class="grid2">
-    <div class="pane">
-      <span class="sticker" style="background:var(--teal)">Dataset &amp; Benchmarking</span>
-  <h2><span style="color:var(--teal)">SurgKnowBench</span>: 11 datasets, 17 models</h2>
-      <p class="note">Test data: 11 datasets, 7 procedures · samples per procedure</p>
-      <div class="procs" id="procs"></div>
-      <div class="stats"><div><b>376,602</b>samples</div><div><b>952</b>hard episodes every model fails</div><div><b>7</b>tasks · 3 families</div></div>
-    </div>
-    <div class="pane sub">
-      <p class="note">Stage I leaderboard · mean rank over 7 tasks, lower is better</p>
-      <div class="chips" id="chips" role="group" aria-label="Filter models"></div>
-      <div class="lb" id="lb"></div>
-    </div>
+  <p class="lead">From textbooks, guidelines, tutorial videos and case records. SurgWiki is a regulated, <b style="color:var(--coral)">multimodal</b> knowledge base built from the same sources, checked by 3 surgeons.</p>
+  <div class="comp">
+    <div class="donut" style="background:conic-gradient(#9fcf7f 0 46%,#b9d3ea 46% 50.7%,#6c9ed3 50.7% 99.1%,#e9a37f 99.1% 100%)"><span><b>74,315</b>chunks</span></div>
+    <div class="srcs" id="srcs"></div>
   </div>
-  
-  <div class="verd pane" style="background:#e2f3ef"><h3><span style="color:var(--teal);margin-right:8px">Stage I</span>MLLMs see objects, not surgery</h3><div class="v3" id="s1"></div></div>
-  <div class="verd pane" style="background:#efebfc"><h3><span style="color:var(--violet);margin-right:8px">Stage II</span>Tools help agents see, not judge</h3><div class="v3" id="s2"></div>
-    <p class="note" style="margin-top:14px">Change from Stage I (direct answer) to Stage II (agent with tools), per model and task. F1, F1@0.5 and accuracy in points; κ × 100. “—” = not reported.</p>
-    <div class="hm"><table id="hm"></table></div></div>
-</section>
+  </div><div class="pane"><p class="kick">SurgWiki · how it is built</p>
+  <p class="sub" style="margin-top:0">Pipeline <span>· offline construction (a–d), online per call (e)</span></p>
+  <div class="swipe" style="--n:5" data-dots="d2" id="pipe"></div><div class="dots" id="d2"></div>
+  <button class="zoombtn" data-zoom="assets/surgwiki_pipeline.webp" data-cap="Paper figure: SurgWiki pipeline">⤢ See the paper figure</button>
+</div></section>
+
+<section class="module" id="benchmark" style="border-color:var(--teal)"><div class="pane">
+  <span class="tag" style="background:var(--teal)">Dataset &amp; Benchmarking</span>
+  <h2><span style="color:var(--teal)">SurgKnowBench</span>: 11 datasets, 17 models</h2>
+  <p class="sub">Test data <span>· samples per procedure</span></p>
+  <div class="swipe procs" id="procs"></div>
+  <div class="stats"><div><b>376,602</b>samples</div><div><b>952</b>hard episodes every model fails</div><div><b>7</b>tasks in 3 families</div></div>
+  </div><div class="pane"><p class="kick">Benchmarking · Stage I</p>
+  <p class="sub" style="margin-top:0">Stage I leaderboard <span>· mean rank over 7 tasks, lower is better</span></p>
+  <div class="chips" id="chips" role="group" aria-label="Filter models"></div>
+  <div class="lb" id="lb"></div>
+  <div class="verd" style="background:#e2f3ef"><h3><span style="color:var(--teal);margin-right:6px">Stage I</span>MLLMs see objects, not surgery</h3><div class="v3" id="s1"></div></div>
+  </div><div class="pane"><p class="kick">Benchmarking · Stage II</p>
+  <div class="verd" style="background:#efebfc;margin-top:0"><h3><span style="color:var(--violet);margin-right:6px">Stage II</span>Tools help agents see, not judge</h3><div class="v3" id="s2"></div>
+    <p class="sub">Change with tools, per task <span>· Stage I direct answer → Stage II agent</span></p>
+    <div class="chips v" id="tchips" role="group" aria-label="Choose task"></div>
+    <div class="dv" id="dv"></div>
+    <p class="dvg" id="dvn"></p></div>
+</div></section>
 </main>
 
 <footer class="wrap">
@@ -373,9 +409,14 @@ footer p{max-width:80ch}
   <p id="upd"></p>
 </footer>
 
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <header><span id="lcap"></span><button id="lz">Zoom</button><button id="lc" aria-label="Close">✕</button></header>
+  <div class="vp" id="lvp"><img id="limg" alt=""></div>
+</div>
+
 <script>
 {
-// ===== edit here: links appear in the header and footer; leave url empty to hide an entry =====
+// ===== edit here: links appear in the header, footer and phone menu; leave url empty to hide an entry =====
 const LINKS = [
   { label: "Paper", url: "" },
   { label: "Code", url: "" },
@@ -384,22 +425,34 @@ const LINKS = [
 ];
 const UPDATED = "30 November 2026";
 
+const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const links = LINKS.filter(l => l.url).map(l => `<a href="${esc(l.url)}" class="${l.soft ? "soft" : ""}">${esc(l.label)} ↗</a>`).join("");
-document.getElementById("links").innerHTML = links; document.getElementById("links2").innerHTML = links;
-document.getElementById("upd").textContent = "Last updated " + UPDATED + ".";
+$("links").innerHTML = links; $("links2").innerHTML = links; $("links3").innerHTML = links;
+$("upd").textContent = "Last updated " + UPDATED + ".";
 
 // ToolBox: when
-const bars = (id, c, rows) => document.getElementById(id).innerHTML = rows.map(([l, v]) =>
-  `<div class="bar"><span>${l}</span><span class="t"><i style="width:${v}%;background:${c}"></i></span><b style="color:${c}">${v}%</b></div>`).join("");
+const bars = (id, c, rows) => $(id).innerHTML = rows.map(([l, v]) => `<div class="bar"><span>${l}</span><span class="t"><i style="width:${v}%;background:${c}"></i></span><b style="color:${c}">${v}%</b></div>`).join("");
 bars("b1", "var(--blue)", [["Triplet recognition", 95], ["Tool detection", 78], ["Tool localization", 76]]);
-bars("b2", "var(--coral)", [["Phase: retrieve called", 73], ["Action: from video", 80], ["CVS: from text", 81]]);
+bars("b2", "var(--coral)", [["Phase: retrieve called", 73], ["Action: answered from video", 80], ["CVS: answered from text", 81]]);
+
+// SurgWiki composition (paper figure, rebuilt)
+const SRC = [["#9fcf7f", "Surgical textbooks", "Declarative", "34,207", "46.0%", "StatPearls, Open Manual of Surgery, reference textbooks"],
+  ["#b9d3ea", "Clinical guidelines", "Procedural", "3,465", "4.7%", "SAGES, WSES, Tokyo Guidelines 2018"],
+  ["#6c9ed3", "Tutorial videos", "Procedural", "35,951", "48.4%", "SurgLaVi: 1,401 videos across 169 procedures"],
+  ["#e9a37f", "Case records", "Conditional", "692", "0.9%", "CholecT50, GraSP, PitVis, CATARACTS, HeiChole and more"]];
+$("srcs").innerHTML = SRC.map(([c, n, k, v, p, d]) => `<div class="src"><i style="background:${c}"></i><span><b>${n}</b><span class="kind" style="border-color:${c}">${k}</span></span><span>${v} · <b>${p}</b></span><em>${d}</em></div>`).join("");
+const PIPE = [["a", "Collect", [["Sources", "textbooks (anatomy), guidelines (safety), videos (procedure), cases (exemplars)"], ["Curation", "provenance and licence kept per item"]]],
+  ["b", "Parse & link", [["Layout parsing", "typed text, figure, table and equation blocks"], ["Context linking", "captions and mentions give visuals their context"]]],
+  ["c", "Chunk & filter", [["Chunking", "section-aligned units, one topic per unit"], ["Filtering", "drop duplicates, low-signal text and PII"]]],
+  ["d", "Encode & index", [["Multimodal encoding", "text and figures in one shared space"], ["Dual indexing", "dense for semantic recall, sparse for exact terms"]]],
+  ["e", "Retrieve", [["Hybrid recall", "lexical and semantic candidates, fused"], ["Rerank & cite", "top-k multimodal evidence, each with its source"]]]];
+$("pipe").innerHTML = PIPE.map(([k, t, ps]) => `<div class="step${k === "e" ? " on" : ""}"><small>(${k}) ${k === "e" ? "online, per call" : "offline, once"}</small><b>${t}</b>${ps.map(([h, d]) => `<p><b>${h}:</b> ${d}</p>`).join("")}</div>`).join("");
 
 // procedures
 const P = [["bypass", "Gastric bypass", 171633], ["chole", "Cholecystectomy", 95053], ["prostate", "Prostatectomy", 44022], ["cataract", "Cataract", 31036],
   ["hyster", "Hysterectomy", 28491], ["colorectal", "Colorectal", 4057], ["pituitary", "Pituitary", 2310]];
-document.getElementById("procs").innerHTML = P.map(([k, n, v]) =>
-  `<figure><img src="assets/strip_${k}.webp" alt="${n} frame" loading="lazy"><figcaption><b>${n}</b>${v.toLocaleString("en-US")}</figcaption></figure>`).join("");
+$("procs").innerHTML = P.map(([k, n, v]) => `<figure><img src="assets/strip_${k}.webp" alt="${n} frame" loading="lazy"><figcaption><b>${n}</b>${v.toLocaleString("en-US")}<div class="m"><i style="width:${Math.max(2, v / 171633 * 100)}%"></i></div></figcaption></figure>`).join("");
 
 // leaderboard
 const LB = [["Qwen3-VL-32B", 3.6, "o"], ["Qwen3-VL-8B-Thinking", 6.3, "o"], ["InternVL2.5-78B", 7.0, "o"], ["HuatuoGPT-Vision-34B", 7.6, "m"], ["GPT-4o-mini", 7.7, "p"],
@@ -407,95 +460,121 @@ const LB = [["Qwen3-VL-32B", 3.6, "o"], ["Qwen3-VL-8B-Thinking", 6.3, "o"], ["In
   ["InternVL3-14B", 9.7, "o"], ["Gemma-3-27B", 10.0, "o"], ["Pixtral-12B", 10.7, "o"], ["Qwen2.5-VL-32B", 10.9, "o"], ["Qwen2.5-VL-7B", 11.6, "o"],
   ["InternVL2.5-8B", 11.7, "o"], ["InternVL2.5-26B", 12.6, "o"]];
 const GC = { o: "#0e6b65", p: "#37474a", m: "#8fd3c2" }, GN = { all: "All 17", o: "Open-source", p: "Proprietary", m: "Medical" };
-const lbEl = document.getElementById("lb"), chips = document.getElementById("chips");
-lbEl.innerHTML = LB.map(([n, v, g]) => `<div class="lbr" data-g="${g}"><span>${n}</span><span class="t"><i style="width:${v / 14 * 100}%;background:${GC[g]}"></i><span style="left:${v / 14 * 100}%">${v.toFixed(1)}</span></span></div>`).join("");
-chips.innerHTML = Object.entries(GN).map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === "all"}">${k !== "all" ? `<span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${GC[k]};margin-right:6px"></span>` : ""}${n}</button>`).join("");
+$("lb").innerHTML = LB.map(([n, v, g]) => `<div class="lbr" data-g="${g}"><span>${n}</span><span class="t"><i style="width:${v / 14 * 100}%;background:${GC[g]}"></i><span style="left:${v / 14 * 100}%">${v.toFixed(1)}</span></span></div>`).join("");
+$("chips").innerHTML = Object.entries(GN).map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === "all"}">${k !== "all" ? `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${GC[k]};margin-right:5px"></span>` : ""}${n}</button>`).join("");
 let filt = "all";
 try { filt = localStorage.getItem("lbFilter") || "all"; } catch (e) {}
-const applyF = () => { for (const b of chips.children) b.setAttribute("aria-pressed", b.dataset.k === filt);
-  for (const r of lbEl.children) r.classList.toggle("dim", filt !== "all" && r.dataset.g !== filt); };
-chips.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filt = b.dataset.k; try { localStorage.setItem("lbFilter", filt); } catch (er) {} applyF(); });
+const applyF = () => { for (const b of $("chips").children) b.setAttribute("aria-pressed", b.dataset.k === filt);
+  for (const r of $("lb").children) r.classList.toggle("dim", filt !== "all" && r.dataset.g !== filt); };
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filt = b.dataset.k; try { localStorage.setItem("lbFilter", filt); } catch (er) {} applyF(); });
 applyF();
 
 // verdicts
-const V = (id, rows) => document.getElementById(id).innerHTML = rows.map(([s, c, t, d]) => `<div><b><i style="background:${c}">${s}</i>${t}</b>${d}</div>`).join("");
+const V = (id, rows) => $(id).innerHTML = rows.map(([s, c, t, d]) => `<div><b><i style="background:${c}">${s}</i>${t}</b>${d}</div>`).join("");
 V("s1", [["✓", "var(--ok)", "Find instruments", "best tool detection 26.1 F1 (majority 13.5)"], ["✗", "var(--no)", "Miss relations & procedure", "&lt; 5 F1 on triplets; phase below majority"], ["✗", "var(--no)", "Assess by shortcut", "high CVS accuracy, κ near zero"]]);
 V("s2", [["↑", "var(--ok)", "Perception improves", "tool detection 15 / 16 agents; action all 14 open models"], ["✗", "var(--no)", "Not yet competent", "best action 27.6 F1, below majority 30.0"], ["≈", "var(--mix)", "Judgment unchanged", "CVS and skill ratings move both ways"]]);
 
-// Stage II heatmap (paper Tab. 3, panel A)
-const N = null, COLS = ["Tool detection ΔF1", "Triplet detection ΔF1", "Tool localization ΔF1@0.5", "Phase recognition ΔAcc.", "Action recognition ΔF1", "CVS assessment Δκ", "Skill assessment Δκ"];
-const HM = [["Proprietary", [["GPT-4o-mini", [3.7, N, 5.7, 0, -17.7, -1.9, 1.2]], ["Claude-Haiku-4.5", [1.7, N, 0, 0.8, -7.6, 7.0, -4.7]]]],
-  ["Open-source, under 10B", [["InternVL2.5-8B", [6.9, 0.3, -10.6, 0.9, 18.0, -4.8, 13.0]], ["Qwen2.5-VL-7B", [3.9, N, -0.9, 3.1, 3.0, -4.3, -12.7]], ["Qwen3-VL-8B", [6.2, N, 1.6, 3.7, 27.3, -1.8, -2.1]], ["Qwen3-VL-8B-Thinking", [-5.1, N, -5.8, 1.7, 13.5, -3.5, 7.5]]]],
-  ["Open-source, 10–30B", [["Pixtral-12B", [13.5, N, 4.9, 2.6, 27.6, -1.6, 6.5]], ["InternVL3-14B", [8.3, 2.1, 2.4, 2.3, 4.2, 1.0, 0.8]], ["InternVL2.5-26B", [2.4, 1.5, -9.7, 1.4, 4.4, 1.4, -0.9]], ["Gemma-3-27B", [1.6, 2.1, 5.7, 3.1, 12.8, -1.5, -4.4]]]],
-  ["Open-source, over 30B", [["Qwen2.5-VL-32B", [9.2, 7.7, 0, 7.4, 25.1, 3.7, -4.6]], ["Qwen3-VL-32B", [4.9, N, 3.2, 5.1, 26.5, -0.5, -15.1]], ["Qwen2.5-VL-72B", [5.3, N, 0, 4.9, 25.6, 7.5, -2.8]], ["InternVL2.5-78B", [1.1, 3.8, -19.5, 1.4, 9.2, -2.3, -6.4]]]],
-  ["Medical", [["Lingshu-32B", [14.8, N, 4.9, 4.9, 26.7, 1.3, -2.5]], ["MedGemma-27B", [9.2, 1.0, 4.0, 3.1, 24.0, -4.2, -10.5]]]]];
-const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
-const cell = v => { if (v === N) return `<td style="background:#eef1f1;color:#93a1a4">—</td>`;
-  const t = v >= 0 ? Math.min(v / 28, 1) : Math.min(-v / 20, 1), c = v >= 0 ? mix([255, 255, 255], [14, 107, 101], t) : mix([255, 255, 255], [217, 58, 70], t);
-  return `<td style="background:rgb(${c});color:${t > .6 ? "#fff" : "#1c2426"}" title="${v > 0 ? "+" : ""}${v.toFixed(1)}">${v > 0 ? "+" : ""}${v.toFixed(1)}</td>`; };
-document.getElementById("hm").innerHTML = `<thead><tr><th></th>${COLS.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>` +
-  HM.map(([g, rs]) => `<tr class="g"><td colspan="8">${g}</td></tr>` + rs.map(([n, vs]) => `<tr><td class="m">${n}</td>${vs.map(cell).join("")}</tr>`).join("")).join("") + "</tbody>";
+// Stage II: per-task diverging bars (paper Tab. 3, panel A)
+const N = null;
+const TASKS = [["Tool detection", "ΔF1"], ["Triplet detection", "ΔF1"], ["Tool localization", "ΔF1@0.5"], ["Phase recognition", "ΔAcc."], ["Action recognition", "ΔF1"], ["CVS assessment", "Δκ ×100"], ["Skill assessment", "Δκ ×100"]];
+const D2 = [["GPT-4o-mini", "p", [3.7, N, 5.7, 0, -17.7, -1.9, 1.2]], ["Claude-Haiku-4.5", "p", [1.7, N, 0, 0.8, -7.6, 7.0, -4.7]],
+  ["InternVL2.5-8B", "o", [6.9, 0.3, -10.6, 0.9, 18.0, -4.8, 13.0]], ["Qwen2.5-VL-7B", "o", [3.9, N, -0.9, 3.1, 3.0, -4.3, -12.7]], ["Qwen3-VL-8B", "o", [6.2, N, 1.6, 3.7, 27.3, -1.8, -2.1]], ["Qwen3-VL-8B-Thinking", "o", [-5.1, N, -5.8, 1.7, 13.5, -3.5, 7.5]],
+  ["Pixtral-12B", "o", [13.5, N, 4.9, 2.6, 27.6, -1.6, 6.5]], ["InternVL3-14B", "o", [8.3, 2.1, 2.4, 2.3, 4.2, 1.0, 0.8]], ["InternVL2.5-26B", "o", [2.4, 1.5, -9.7, 1.4, 4.4, 1.4, -0.9]], ["Gemma-3-27B", "o", [1.6, 2.1, 5.7, 3.1, 12.8, -1.5, -4.4]],
+  ["Qwen2.5-VL-32B", "o", [9.2, 7.7, 0, 7.4, 25.1, 3.7, -4.6]], ["Qwen3-VL-32B", "o", [4.9, N, 3.2, 5.1, 26.5, -0.5, -15.1]], ["Qwen2.5-VL-72B", "o", [5.3, N, 0, 4.9, 25.6, 7.5, -2.8]], ["InternVL2.5-78B", "o", [1.1, 3.8, -19.5, 1.4, 9.2, -2.3, -6.4]],
+  ["Lingshu-32B", "m", [14.8, N, 4.9, 4.9, 26.7, 1.3, -2.5]], ["MedGemma-27B", "m", [9.2, 1.0, 4.0, 3.1, 24.0, -4.2, -10.5]]];
+const LO = -20, HI = 28, pos = v => (v - LO) / (HI - LO) * 100, Z = pos(0);
+let task = 4;
+$("tchips").innerHTML = TASKS.map(([n], i) => `<button data-i="${i}" aria-pressed="${i === task}">${n}</button>`).join("");
+const drawDV = () => {
+  for (const b of $("tchips").children) b.setAttribute("aria-pressed", +b.dataset.i === task);
+  const rows = D2.filter(r => r[2][task] !== N).sort((a, b) => b[2][task] - a[2][task]);
+  $("dv").innerHTML = rows.map(([n, g, vs]) => { const v = vs[task], l = Math.min(pos(v), Z), w = Math.abs(pos(v) - Z), c = v >= 0 ? "var(--brand)" : "var(--no)";
+    const lab = (v > 0 ? "+" : "") + v.toFixed(1), at = v >= 0 ? `left:${l + w}%` : `right:${100 - l}%`;
+    return `<div class="dvr"><span>${n}${g === "p" ? " ·P" : g === "m" ? " ·M" : ""}</span><span class="t"><i style="left:${l}%;width:${Math.max(w, .4)}%;background:${c}"></i><span style="${at};color:${c}">${lab}</span></span></div>`; }).join("");
+  const miss = D2.length - rows.length;
+  $("dvn").textContent = `${TASKS[task][0]}, ${TASKS[task][1]}. ·P proprietary, ·M medical.` + (miss ? ` ${miss} models not reported for this task.` : "");
+};
+$("tchips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { task = +b.dataset.i; drawDV(); } });
+drawDV();
+
+// carousels: dots follow the scroll; dots and arrow keys move it
+document.querySelectorAll(".swipe[data-dots]").forEach(sw => {
+  const d = $(sw.dataset.dots), n = sw.children.length;
+  d.innerHTML = [...sw.children].map((_, i) => `<button aria-label="Card ${i + 1} of ${n}"><i></i></button>`).join("");
+  const go = i => sw.scrollTo({ left: sw.children[i].offsetLeft - sw.offsetLeft, behavior: "smooth" });
+  d.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go([...d.children].indexOf(b)); });
+  const mark = () => { const i = Math.round(sw.scrollLeft / (sw.children[0].offsetWidth + 12)); [...d.children].forEach((b, k) => b.classList.toggle("on", k === i)); };
+  sw.addEventListener("scroll", mark, { passive: true }); mark();
+  sw.tabIndex = 0; sw.addEventListener("keydown", e => { const i = [...d.children].findIndex(b => b.classList.contains("on"));
+    if (e.key === "ArrowRight") go(Math.min(n - 1, i + 1)); if (e.key === "ArrowLeft") go(Math.max(0, i - 1)); });
+});
+
+// lightbox: tap to open, Zoom for a pannable enlargement, pinch works too
+const lbx = $("lbx"), limg = $("limg");
+let lastFocus = null;
+document.addEventListener("click", e => { const t = e.target.closest("[data-zoom]"); if (!t) return;
+  lastFocus = t; limg.src = t.dataset.zoom; limg.alt = t.dataset.cap || ""; $("lcap").textContent = t.dataset.cap || ""; lbx.classList.remove("z"); $("lz").textContent = "Zoom"; lbx.classList.add("open"); $("lc").focus(); });
+const closeL = () => { lbx.classList.remove("open"); lastFocus?.focus(); };
+$("lc").addEventListener("click", closeL);
+$("lz").addEventListener("click", () => { const z = lbx.classList.toggle("z"); $("lz").textContent = z ? "Fit" : "Zoom"; });
+limg.addEventListener("dblclick", () => $("lz").click());
 
 // episode
 const B = "var(--blue)", C = "var(--coral)";
 const EP = [
   { th: "I don't have specialized surgical knowledge … I must use the available tools to gather evidence.", ac: null,
-    ob: `<img src="assets/framesA.webp" alt="Four laparoscopic frames, 327 to 342 s"><b>Task:</b> rate the Critical View of Safety, criteria c1–c3, 0–2 each.` },
-  { th: "I will start by using the perceive tool … ‘coarse’ granularity to get a broad overview first.", ac: [B, "perceive", '(frame=0,\n  granularity="coarse")'],
-    ob: `<img src="assets/somA_coarse.webp" alt="3 region proposals"><b>3 region proposals</b> on frame 0` },
-  { th: "To better understand the anatomical structures … perceive again with ‘fine’ granularity.", ac: [B, "perceive", '(frame=0,\n  granularity="fine")'],
-    ob: `<img src="assets/somA_fine.webp" alt="5 region proposals"><b>5 region proposals</b> on frame 0` },
-  { th: "I still lack a clear understanding of the structures required for CVS … consult a surgical textbook.", ac: [C, "retrieve", '(source="textbook",\n  query="Define the structures for CVS c1, c2, c3 …")'],
-    ob: `<div class="src">Textbook passage · relevance 0.68</div><i>“…revealing only the cystic duct and cystic artery for ligation.”</i>` },
-  { th: "It does not explicitly define c2 or c3 … get the specific criteria from a clinical guideline.", ac: [C, "retrieve", '(source="guideline",\n  query="Specific criteria for c2 and c3 in CVS …")'],
-    ob: `<div class="src">Guideline passage · relevance 0.48 (off target)</div><i>“Should the CVS … be used to mitigate the risk of BDI …?”</i>` },
-  { th: "The guideline excerpt does not provide specific criteria … get a visual example of a properly achieved CVS.", ac: [C, "retrieve", '(source="tutorial_video",\n  query="What does a properly achieved CVS look like? …")'],
-    ob: `<div class="src">Tutorial video, 261–271 s · relevance 0.61</div><img src="assets/tutorial_frames.webp" alt="Four tutorial video frames"><i>“two structures … entering the gallbladder”</i>` },
+    ob: `<button class="zm" data-zoom="assets/framesA.webp" data-cap="Four frames, 327 to 342 s"><img src="assets/framesA.webp" alt="Four laparoscopic frames"></button><b>Task:</b> rate the Critical View of Safety, criteria c1–c3, 0–2 each.` },
+  { th: "I will start by using the perceive tool … ‘coarse’ granularity to get a broad overview first.", ac: [B, "perceive", '(frame=0, granularity="coarse")'],
+    ob: `<button class="zm" data-zoom="assets/somA_coarse.webp" data-cap="3 region proposals"><img src="assets/somA_coarse.webp" alt="3 region proposals"></button><b>3 region proposals</b> on frame 0` },
+  { th: "To better understand the anatomical structures … perceive again with ‘fine’ granularity.", ac: [B, "perceive", '(frame=0, granularity="fine")'],
+    ob: `<button class="zm" data-zoom="assets/somA_fine.webp" data-cap="5 region proposals"><img src="assets/somA_fine.webp" alt="5 region proposals"></button><b>5 region proposals</b> on frame 0` },
+  { th: "I still lack a clear understanding of the structures required for CVS … consult a surgical textbook.", ac: [C, "retrieve", '(source="textbook", query="Define the structures for CVS c1, c2, c3 …")'],
+    ob: `<div class="srcl">Textbook passage · relevance 0.68</div><i>“…revealing only the cystic duct and cystic artery for ligation.”</i>` },
+  { th: "It does not explicitly define c2 or c3 … get the specific criteria from a clinical guideline.", ac: [C, "retrieve", '(source="guideline", query="Specific criteria for c2 and c3 in CVS …")'],
+    ob: `<div class="srcl">Guideline passage · relevance 0.48 (off target)</div><i>“Should the CVS … be used to mitigate the risk of BDI …?”</i>` },
+  { th: "The guideline excerpt does not provide specific criteria … get a visual example of a properly achieved CVS.", ac: [C, "retrieve", '(source="tutorial_video", query="What does a properly achieved CVS look like? …")'],
+    ob: `<div class="srcl">Tutorial video, 261–271 s · relevance 0.61</div><button class="zm" data-zoom="assets/tutorial_frames.webp" data-cap="Tutorial video frames"><img src="assets/tutorial_frames.webp" alt="Four tutorial video frames"></button><i>“two structures … entering the gallbladder”</i>` },
   { th: "The view is obstructed by instruments and tissue … if visibility is insufficient, I should use the lower score.", ac: ["var(--bg)", "submit", '(answer={"c1": 1, "c2": 0, "c3": 0})'],
-    ob: `<div class="result">ground truth {1, 0, 0}<br><span class="y">✓ agent</span> {1, 0, 0} exact<br><span class="x">✗ same model, no tools</span> {2, 2, 2}</div>` },
+    ob: `<div class="res">ground truth {1, 0, 0}<br><span class="y">✓ agent</span> {1, 0, 0} exact<br><span class="x">✗ same model, no tools</span> {2, 2, 2}</div>` },
 ];
-const th = document.getElementById("th"), ac = document.getElementById("ac"), ob = document.getElementById("ob"), stepsEl = document.getElementById("steps"), playB = document.getElementById("play");
-stepsEl.innerHTML = EP.map((_, i) => `<button data-i="${i}" aria-label="Step ${i}">${i}</button>`).join("");
+const th = $("th"), ac = $("ac"), ob = $("ob"), prog = $("prog"), playB = $("play");
+prog.innerHTML = EP.map((_, i) => `<button data-i="${i}" aria-label="${i ? "Step " + i : "Task"}"><i></i></button>`).join("");
 let cur = 0, timer = null;
-const show = i => { cur = (i + EP.length) % EP.length; const s = EP[cur];
+const show = i => { cur = Math.max(0, Math.min(EP.length - 1, i)); const s = EP[cur];
   th.textContent = "“" + s.th + "”";
   if (s.ac) { ac.style.display = ""; ac.innerHTML = `<b style="color:${s.ac[0]}">${s.ac[1]}</b>${esc(s.ac[2])}`; } else ac.style.display = "none";
-  ob.innerHTML = s.ob;
-  document.getElementById("m1").style.visibility = s.ac ? "visible" : "hidden";
+  ob.innerHTML = s.ob; $("m1").style.visibility = s.ac ? "visible" : "hidden";
   for (const el of [th, ac, ob]) { el.classList.remove("fade"); void el.offsetWidth; el.classList.add("fade"); }
-  for (const b of stepsEl.children) b.setAttribute("aria-current", +b.dataset.i === cur); };
-const stop = () => { clearInterval(timer); timer = null; playB.textContent = "▶ Play episode"; };
-playB.addEventListener("click", () => { if (timer) return stop(); playB.textContent = "❚❚ Pause";
-  if (cur === EP.length - 1) show(0); timer = setInterval(() => { if (cur === EP.length - 1) return stop(); show(cur + 1); }, 3200); });
-document.getElementById("prev").addEventListener("click", () => { stop(); show(cur - 1); });
-document.getElementById("next").addEventListener("click", () => { stop(); show(cur + 1); });
-stepsEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { stop(); show(+b.dataset.i); } });
-document.getElementById("episode").addEventListener("keydown", e => { if (e.key === "ArrowRight") { stop(); show(cur + 1); } if (e.key === "ArrowLeft") { stop(); show(cur - 1); } });
+  [...prog.children].forEach((b, k) => { b.setAttribute("aria-current", k === cur); b.classList.toggle("done", k < cur); }); };
+const stop = () => { clearInterval(timer); timer = null; playB.textContent = "▶ Play"; };
+playB.addEventListener("click", () => { if (timer) return stop(); playB.textContent = "❚❚ Pause"; if (cur === EP.length - 1) show(0);
+  timer = setInterval(() => { if (cur === EP.length - 1) return stop(); show(cur + 1); }, 3200); });
+$("prev").addEventListener("click", () => { stop(); show(cur - 1); });
+$("next").addEventListener("click", () => { stop(); show(cur + 1); });
+prog.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { stop(); show(+b.dataset.i); } });
+let sx = null, sy = 0;
+$("ep").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+$("ep").addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { stop(); show(cur + (dx < 0 ? 1 : -1)); } }, { passive: true });
+$("episode").addEventListener("keydown", e => { if (e.key === "ArrowRight") { stop(); show(cur + 1); } if (e.key === "ArrowLeft") { stop(); show(cur - 1); } });
 show(0);
 
-// section highlight in the nav
-const navA = [...document.querySelectorAll("nav.toc a")];
-
-// side navigation (phones): dot rail + drawer, both driven by the same section list
+// navigation: top tabs (wide), dot rail + drawer (phones), all lit by the section in view
 const SECS = [["top", "Title", "#f2b33d"], ["motivation", "Motivation", "#f2b33d"], ["evaluation", "Evaluation", "#f2b33d"], ["takeaway", "Takeaway", "#f2b33d"],
   ["episode", "One real episode", "#7457d6"], ["toolbox", "ToolBox", "#3b7dd8"], ["surgwiki", "SurgWiki", "#e5603f"], ["benchmark", "Benchmarking", "#16a58a"]];
-const rail = document.getElementById("rail"), dlist = document.getElementById("dlist"), drawer = document.getElementById("drawer"), menuB = document.getElementById("menu");
+const rail = $("rail"), dlist = $("dlist"), menuB = $("menu");
 rail.innerHTML = SECS.map(([id, n]) => `<a href="#${id}" aria-label="${n}"><i></i></a>`).join("");
 dlist.innerHTML = SECS.map(([id, n, c]) => `<a href="#${id}"><i style="background:${c}"></i>${n}</a>`).join("");
-document.getElementById("links3").innerHTML = links;
 const setNav = open => { document.body.classList.toggle("nav-open", open); menuB.setAttribute("aria-expanded", open); if (open) dlist.querySelector("a")?.focus(); };
 menuB.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
-document.getElementById("scrim").addEventListener("click", () => setNav(false));
-drawer.addEventListener("click", e => { if (e.target.closest("a")) setNav(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") setNav(false); });
-const secObs = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return;
-  for (const a of [...rail.children, ...dlist.children, ...navA]) a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id); }), { rootMargin: "-45% 0px -50% 0px" });
-SECS.forEach(([id]) => { const t = document.getElementById(id); if (t) secObs.observe(t); });
-
-// reveal: each pane eases in as it arrives
+$("scrim").addEventListener("click", () => setNav(false));
+$("drawer").addEventListener("click", e => { if (e.target.closest("a")) setNav(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { setNav(false); if (lbx.classList.contains("open")) closeL(); } });
+const navA = [...document.querySelectorAll("nav.toc a"), ...rail.children, ...dlist.children];
+const secObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) navA.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+SECS.forEach(([id]) => { const t = $(id); if (t) secObs.observe(t); });
 const paneObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); paneObs.unobserve(en.target); } }), { threshold: 0.12 });
 document.querySelectorAll(".pane").forEach(p => paneObs.observe(p));
-
 }
 </script>
 </body>
