@@ -85,45 +85,50 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .budget{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;background:#fff;border-radius:12px;padding:10px 12px}
 .budget b{color:var(--bg)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:2px}
-/* evaluation overview: the paper figure's structure, rebuilt as tappable parts */
-.fig2{display:grid;grid-template-columns:minmax(0,1.05fr) 46px minmax(0,.78fr) 32px minmax(0,2.1fr);align-items:center;gap:0;background:var(--sand);border:1.5px solid #e3d6b4;border-radius:16px;padding:14px}
-.n2{font:inherit;color:inherit;text-align:left;cursor:pointer;border:0;background:none;padding:0;transition:opacity .25s,box-shadow .25s,transform .25s}
-.n2:focus-visible{outline:3px solid var(--pop)}
-.fig2.focus .n2:not(.on):not(:has(.on)){opacity:.28}
-.n2.on{box-shadow:0 0 0 3px var(--pop),0 8px 20px rgba(0,0,0,.18);transform:translateY(-1px)}
-.bench{display:grid;gap:6px;background:#fff;border-radius:12px;padding:10px 12px}
-.bench .ft{font-size:16px;color:var(--teal)}.bench>small{color:var(--muted);margin-top:-6px}
-.fam2{display:block;border-left:4px solid var(--c);padding-left:8px;font-size:13.5px;line-height:1.3}.fam2 b{display:block;font-size:14px}
-.fa{display:grid;place-items:center;align-self:center;font-size:12px;color:var(--muted);font-weight:700}
-.fa i{display:block;width:100%;height:0;border-top:2.5px solid var(--bg);position:relative}.fa i::after{content:"";position:absolute;right:-1px;top:-7px;border:5px solid transparent;border-left:8px solid var(--bg)}
-.fa.split{align-self:stretch}.fa.split i{height:52%;border:2.5px solid var(--bg);border-right:0;border-radius:8px 0 0 8px;width:60%;justify-self:end}
-.fa.split i::after{top:-8px;right:-6px}.fa.split i::before{content:"";position:absolute;right:-6px;bottom:-8px;border:5px solid transparent;border-left:8px solid var(--bg)}
-.inp{background:#fff;border-radius:12px;padding:6px;display:grid;gap:6px}.inp img{border-radius:8px}.inp .q{font-size:13px;line-height:1.3;font-style:italic;color:var(--muted);padding:0 4px 2px}
-.lanes{display:grid;gap:10px}
-.ln{border-radius:12px;padding:8px 10px;border:1.5px dashed #cdbf98}.ln.l2{border-style:solid;border-color:var(--violet);background:#f6f3fe}
-.stg{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}.l2 .stg{color:var(--violet)}
-.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.n2.dk{background:var(--bg);color:#fff;border-radius:10px;padding:7px 12px;font-weight:700}
-.n2.an{background:#fff;border:2.5px solid var(--pop);border-radius:10px;padding:5px 10px;font-weight:700;font-size:14px}
-.ar2{width:22px;height:0;border-top:2.5px solid var(--bg);position:relative}.ar2::after{content:"";position:absolute;right:-1px;top:-7px;border:5px solid transparent;border-left:8px solid var(--bg)}
-.xc{font-weight:700;color:var(--violet);font-size:18px}
-.l2 .row{flex-wrap:nowrap}.gym{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border:2px solid var(--bg);border-radius:12px;padding:6px 8px;flex:1;min-width:0}
-.gym>small{width:100%;font-weight:700;font-size:12.5px;color:var(--muted)}
-.n2.tl{display:inline-flex;align-items:center;gap:5px;border:2.5px solid var(--c);border-radius:9px;padding:3px 8px;font:700 13px var(--mono);color:var(--c)}
-.n2.tl img{width:16px}.n2.tl small{font:400 12px Carlito,Calibri,sans-serif;color:var(--muted);margin-left:2px}
-.trj{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:12.5px;background:#fff;border-radius:9px;padding:5px 8px}.trj b{font-family:var(--mono);font-size:12px}
-.finfo{margin-top:10px;min-height:3.2em;background:#fff;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45;border-left:5px solid var(--pop)}
-.finfo b{color:var(--bg)}.finfo .jump{margin-left:6px}
-.fctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fctl .zoombtn{margin-top:0}
-.walk{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--bg);color:#fff;font-weight:700;font-size:14.5px}
+/* evaluation: 1 benchmark → 2 two-stage evaluation → 3 agent harness, with one case viewer that follows every click */
+.ev{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.38fr);gap:16px;align-items:start}
+.steps3{list-style:none;margin:0;padding:0}
+.s3{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;position:relative;padding-bottom:16px}
+.s3:not(:last-child)::before{content:"";position:absolute;left:16px;top:36px;bottom:2px;border-left:3px solid #e3d6b4}
+.s3:not(:last-child)::after{content:"";position:absolute;left:11px;bottom:0;border:7px solid transparent;border-top:9px solid #e3d6b4}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;background:var(--sand2);color:var(--bg)}
+.s3:nth-child(2) .num{background:var(--pop)}.s3:nth-child(3) .num{background:var(--bg);color:var(--pop)}
+.s3t{display:block;font-size:17px;line-height:1.2;margin-top:6px}.s3b>small{display:block;color:var(--muted);font-size:13px;margin:1px 0 8px}
+.opts{display:grid;gap:6px}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op{display:block;width:100%;text-align:left;background:#fff;border:2px solid #ece3cb;border-left:5px solid var(--c);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--muted);line-height:1.3;transition:border-color .2s,box-shadow .2s,transform .2s}
+.op b{display:block;color:var(--ink);font-size:15px}
+.op:hover{transform:translateX(2px)}
+.op[aria-pressed=true]{border-color:var(--c);box-shadow:0 6px 16px rgba(0,0,0,.12);background:#fffef9}
+.op[aria-pressed=true] b::after{content:" ▸";color:var(--c)}
+.toolrow{display:flex;gap:6px;flex-wrap:wrap}
+.tl2{display:inline-flex;align-items:center;gap:5px;text-decoration:none;background:#fff;border:2.5px solid var(--c);border-radius:9px;padding:3px 9px;font:700 13px var(--mono);color:var(--c)}.tl2 img{width:16px}
+.harn{margin-top:8px;display:grid;gap:8px;animation:fade .35s ease both}.harn[hidden],.tline[hidden]{display:none}
+.harn .flow{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)}.harn .budget{margin-top:0}
+.viewer{background:#fff;border:1.5px solid #e3d6b4;border-radius:16px;padding:12px;position:sticky;top:14px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.vh{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap;margin-bottom:8px}.vh b{font-size:16px}.vh span{color:var(--muted);font-size:13px;flex:1}
+.replay{border:1.5px solid var(--violet);color:var(--violet);background:#fff;border-radius:8px;min-height:32px;padding:0 10px;font-weight:700;font-size:13.5px}
+.vb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+.vtask>small,.vans>small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.vimg{position:relative;border-radius:10px;overflow:hidden;background:#000}.vimg img{width:100%}
+.ov{position:absolute;inset:0}
+.bx{position:absolute;border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:3px;animation:popin .45s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:var(--dl,0s)}
+.bx span{position:absolute;left:-2.5px;top:-19px;background:var(--c);color:#fff;font-size:11.5px;font-weight:700;padding:0 5px;border-radius:3px;white-space:nowrap;line-height:17px}
+.bx.bl span{top:auto;bottom:-19px}.bx.br span{left:auto;right:-2.5px}.bx.in span{top:2px;left:2px}
+@keyframes popin{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+.tline{display:flex;gap:3px;margin-top:6px}.tline i{flex:1;font-style:normal;text-align:center;font-size:12px;font-weight:700;padding:3px 0;border-radius:4px;background:#ebe6fa;color:var(--violet)}
+.tline i.on{background:var(--violet);color:#fff;animation:popin .5s both .35s}
+.vq{font-size:13.5px;font-style:italic;color:#3d4a4c;margin-top:6px;line-height:1.35}
+#vans{display:grid;gap:6px;font-size:14px;line-height:1.35}
+.ai{background:#f6f8f8;border-radius:9px;padding:6px 9px;animation:fade .4s both;animation-delay:var(--dl,0s)}
+.ai .c{display:block;font:12px/1.4 var(--mono);color:var(--muted);overflow-wrap:anywhere}.ai .c b{color:var(--ink)}
+.ai.res{background:#fff;border:2.5px solid var(--pop)}.ai.note{background:none;padding:2px 0;color:var(--muted);font-size:13.5px}
+.big{display:block;font:700 21px var(--mono);margin:2px 0}
+.yes{color:var(--ok);font-weight:700}.nope{color:var(--no);font-weight:700}
+.ai img{border-radius:6px;margin-top:4px;max-width:150px}
 @container (max-width:760px){
-  .fig2{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px}
-  .fa{height:22px}.fa i{width:0;height:100%;border-top:0;border-left:2.5px solid var(--bg)}.fa i::after{right:auto;left:-6.5px;top:auto;bottom:-1px;border:5px solid transparent;border-top:8px solid var(--bg)}
-  .fa small{display:none}.fa.split{align-self:auto}.fa.split i{height:100%;width:0;border:0;border-left:2.5px solid var(--bg);border-radius:0;justify-self:center}.fa.split i::before{display:none}.fa.split i::after{top:auto;right:auto}
-  .inp{grid-template-columns:96px minmax(0,1fr);align-items:center}
-  .bench{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}.bench .ft,.bench>small{grid-column:1/-1}.fam2{font-size:12.5px}.fam2 b{font-size:13px}
-  .l2 .row{flex-wrap:wrap}.gym{flex-basis:calc(100% - 110px)}.n2.tl small{display:none}
-  .finfo{position:sticky;bottom:10px;z-index:3;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+  .ev{grid-template-columns:minmax(0,1fr)}.viewer{position:static;margin:4px 0 12px;box-shadow:none}
+  .vb{grid-template-columns:minmax(0,1fr)}.vh span{flex-basis:100%;order:3}.harn .flow{grid-template-columns:minmax(0,1fr)}
+  .harn .arw{flex-direction:row;justify-content:center;gap:20px}.harn .arw .ar{display:none}
 }
 /* takeaway */
 .gaps{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,2.6fr);gap:10px;align-items:stretch}
@@ -367,45 +372,49 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   <section class="card" id="evaluation"><div class="pane">
     <span class="tag">Evaluation</span>
     <h2 class="hl">Evaluating Generalist Agents on Surgical Tasks with an <mark>Agentic Benchmark</mark></h2>
-    <div class="fig2" id="fig2">
-      <button class="n2 bench" data-k="bench" id="fams"><b class="ft">SurgKnowBench</b><small>11 datasets · 7 procedures</small>
-        <span class="fam2" style="--c:var(--blue)"><b>Spatial</b>tool detection · triplet · localization</span>
-        <span class="fam2" style="--c:var(--violet)"><b>Temporal</b>phase · action recognition</span>
-        <span class="fam2" style="--c:var(--coral)"><b>Workflow</b>CVS · skill assessment</span></button>
-      <span class="fa" aria-hidden="true"><i></i><small>sample</small></span>
-      <button class="n2 inp" data-k="input"><img src="assets/frameA0.webp" alt="" loading="lazy"><span class="q">Q: Are the cystic duct and artery exposed enough to clip safely? Rate CVS c1–c3, 0–2 each.</span></button>
-      <span class="fa split" aria-hidden="true"><i></i></span>
-      <div class="lanes">
-        <div class="ln l1"><span class="stg">Stage I · direct inference</span>
-          <div class="row"><button class="n2 dk" data-k="s1">MLLM</button><span class="ar2" aria-hidden="true"></span><button class="n2 an" data-k="s1ans">CVS scores</button></div></div>
-        <div class="ln l2"><span class="stg">Stage II · tool-mediated agent</span>
-          <div class="row"><button class="n2 dk" data-k="agent" id="f-agent">Agent</button><span class="xc" aria-hidden="true">⇄</span>
-            <div class="n2 gym" data-k="gym" role="button" tabindex="0"><small>SurgAgentGym</small>
-              <button class="n2 tl" data-k="tool" id="f-tool" style="--c:var(--blue)"><img src="assets/ic_eye_blue.png" alt="">perceive()<small>SAM2 regions</small></button>
-              <button class="n2 tl" data-k="wiki" id="f-wiki" style="--c:var(--coral)"><img src="assets/ic_book_coral.png" alt="">retrieve()<small>SurgWiki</small></button></div>
-            <span class="ar2" aria-hidden="true"></span><button class="n2 an" data-k="s2ans">CVS scores</button></div>
-          <button class="n2 trj" data-k="traj"><span>①<b style="color:var(--blue)">perceive</b></span><span>②<b style="color:var(--blue)">perceive</b></span><span>③<b style="color:var(--coral)">textbook</b></span><span>④<b style="color:var(--coral)">guideline</b></span><span>⑤<b style="color:var(--coral)">video</b></span><span>→ <b>submit</b></span></button></div>
+    <div class="ev">
+      <ol class="steps3" id="steps3">
+        <li class="s3" id="fams"><span class="num">1</span><div class="s3b"><b class="s3t">SurgKnowBench</b><small>what we test · 7 tasks, 11 datasets, 7 procedures</small>
+          <div class="opts">
+            <button class="op" data-case="spatial" style="--c:var(--blue)"><b>Spatial</b>tool detection · localization · triplet</button>
+            <button class="op" data-case="temporal" style="--c:var(--violet)"><b>Temporal</b>phase · action recognition</button>
+            <button class="op" data-case="workflow" style="--c:var(--coral)"><b>Workflow</b>CVS · skill assessment</button>
+          </div></div></li>
+        <li class="s3"><span class="num">2</span><div class="s3b"><b class="s3t">Two-stage evaluation</b><small>how we test · on the workflow case</small>
+          <div class="opts two">
+            <button class="op" data-case="stage1" style="--c:var(--muted)"><b>Stage I</b>MLLM answers directly</button>
+            <button class="op" data-case="stage2" id="f-stage2" style="--c:var(--violet)"><b>Stage II</b>agent with tools</button>
+          </div></div></li>
+        <li class="s3"><span class="num">3</span><div class="s3b"><b class="s3t">SurgAgentGym harness</b><small>what the Stage II agent runs on</small>
+          <div class="opts">
+            <button class="op" data-case="agent" style="--c:var(--bg)"><b>Agent ⇄ environment</b>one call per turn, every step logged</button>
+            <div class="toolrow"><a class="tl2" id="f-tool" href="#toolbox" style="--c:var(--blue)"><img src="assets/ic_eye_blue.png" alt="">perceive()</a><a class="tl2" id="f-wiki" href="#surgwiki" style="--c:var(--coral)"><img src="assets/ic_book_coral.png" alt="">retrieve()</a></div>
+          </div>
+          <div class="harn" id="harn" hidden>
+            <div class="flow">
+              <div class="node a"><b>Agent</b>MLLM backbone<br><span class="mono" style="font-size:12.5px">reasoning → call</span></div>
+              <div class="arw"><span>action</span><div class="ar"></div><div class="ar bk"></div><span style="color:var(--muted);font-style:italic">observation</span></div>
+              <div class="node e"><b>Environment</b>validates the call, runs perceive / retrieve, logs the step</div>
+            </div>
+            <div class="budget"><b>Budget</b>
+              <span><code style="color:var(--blue);font-weight:700">perceive</code> <i class="dot" style="background:var(--blue)"></i><i class="dot" style="background:var(--blue)"></i> +1 multi-frame</span>
+              <span><code style="color:var(--coral);font-weight:700">retrieve</code> <i class="dot" style="background:var(--coral)"></i><i class="dot" style="background:var(--coral)"></i> per source × 4</span>
+              <span>✗ near-duplicate query (cos ≥ 0.95)</span><span>last 2 steps: <code>submit</code> only</span></div>
+          </div></div></li>
+      </ol>
+      <div class="viewer" id="viewer" aria-live="polite">
+        <div class="vh"><b id="vtitle"></b><span id="vsub"></span><button class="replay" id="replay" hidden>↻ Replay</button></div>
+        <div class="vb">
+          <div class="vtask"><small>Task</small>
+            <div class="vimg"><img id="vimg" alt=""><div class="ov" id="ov"></div></div>
+            <div class="tline" id="tline" hidden></div>
+            <p class="vq" id="vq"></p></div>
+          <div class="vans"><small>Answer</small><div id="vans"></div></div>
+        </div>
       </div>
     </div>
-    <div class="finfo" id="finfo" aria-live="polite"></div>
-    <div class="fctl"><button id="fwalk" class="walk">▶ Walk through the figure</button>
-    <button class="zoombtn" data-zoom="assets/teaser.webp" data-cap="Paper figure: two-stage evaluation">⤢ Paper figure</button></div>
-    </div><div class="pane" id="evaluation-harness"><p class="kick">Evaluation · the harness</p>
-    <p class="sub" style="margin-top:0"><span class="pill">agent</span>SurgAgent harness <span>· one action per turn, every step logged</span></p>
-    <div class="flow">
-      <div class="node a"><b>Agent</b>MLLM backbone<br><span class="mono" style="font-size:12.5px">reasoning → call</span></div>
-      <div class="arw"><span>action</span><div class="ar"></div><div class="ar bk"></div><span style="color:var(--muted);font-style:italic">observation</span></div>
-      <div class="node e"><b>Environment</b>validates the call, runs perceive / retrieve, logs the step</div>
-      <div class="arw sb"><span class="mono">submit</span><div class="ar"></div></div>
-      <div class="node r"><b>Answer</b>typed per task, scored against ground truth<br><span class="mono" style="font-size:12.5px">{"c1": 2, "c2": 1, "c3": 2}</span></div>
-    </div>
-    <div class="budget"><b>Budget per episode</b>
-      <span><code style="color:var(--blue);font-weight:700">perceive</code> <i class="dot" style="background:var(--blue)"></i><i class="dot" style="background:var(--blue)"></i> +1 for multi-frame</span>
-      <span><code style="color:var(--coral);font-weight:700">retrieve</code> <i class="dot" style="background:var(--coral)"></i><i class="dot" style="background:var(--coral)"></i> per source × 4</span>
-      <span>✗ near-duplicate query (cos ≥ 0.95)</span><span>last 2 steps: <code>submit</code> only</span></div>
-    <a class="jump" href="#episode">See the harness run one episode</a>
+    <div class="fctl"><button class="zoombtn" data-zoom="assets/teaser.webp" data-cap="Paper figure: two-stage evaluation">⤢ Paper figure</button></div>
   </div></section>
-
   <section class="card" id="takeaway"><div class="pane">
     <span class="tag">Takeaway</span>
     <h2 class="hl">Generalist agents shouldn’t only know <mark>what is lacking</mark> (knowledge gap), but also <mark>how to bridge the gap</mark> (epistemic gap).</h2>
@@ -534,33 +543,70 @@ const links = LINKS.filter(l => l.url).map(l => `<a href="${esc(l.url)}" class="
 $("links").innerHTML = links; $("links2").innerHTML = links; $("links4").innerHTML = links;
 $("upd").textContent = "Last updated " + UPDATED + ".";
 
-// Evaluation overview: tap a part, or walk through the figure
-const INFO = {
-  bench: ["SurgKnowBench", "7 tasks in 3 families, across 7 procedures from 11 public datasets (376,602 samples). The 952 episodes every model fails form SurgKnowBench-Hard, used in Stage II.", "#benchmark", "The data"],
-  input: ["One sample", "Surgical frames plus a task question with a typed answer. Here: rate the three Critical View of Safety criteria, 0–2 each.", "#episode", "This exact case"],
-  s1: ["Stage I · direct inference", "17 MLLMs answer straight from the frames. This measures what they already know: the knowledge gap.", "#stage1", "Stage I results"],
-  s1ans: ["Answer, Stage I", "Scored against the ground truth. MLLMs find instruments but miss relations and procedure, and rate CVS by shortcut.", "#stage1", "Stage I results"],
-  agent: ["Stage II · the agent", "The same MLLM, now an agent: it reasons, makes one tool call per turn, and submits a typed answer within a budget.", "#evaluation-harness", "The harness"],
-  gym: ["SurgAgentGym", "A bounded, auditable environment: it validates each call, runs the tool and logs the step, so every answer has an evidence trail.", "#evaluation-harness", "The harness"],
-  tool: ["perceive() · to see", "Returns region proposals (SAM2) on a frame, coarse or fine, so the agent can ground what it sees.", "#toolbox", "ToolBox"],
-  wiki: ["retrieve() · to search", "Searches SurgWiki: textbooks, guidelines, tutorial videos and case records, checked by surgeons.", "#surgwiki", "SurgWiki"],
-  traj: ["A real trajectory", "Two perceive calls, three retrievals, then submit: exact on CVS, where the same model without tools fails.", "#episode", "Step through it"],
-  s2ans: ["Answer, Stage II", "Tools help agents see (tool detection, action) but not judge (CVS, skill): the epistemic gap.", "#stage2", "Stage II results"],
+// Evaluation: one case viewer follows every click (task on the left, answer on the right)
+const QCVS = "“Are the cystic duct and artery exposed enough to clip safely? Rate the 3 criteria of the critical view of safety (CVS), each 0, 1 or 2.”";
+const BL = "var(--blue)", VI = "var(--violet)", CO = "var(--coral)";
+const SOM = { 1: [.4555, .3729, .5398, .6271, "#f2b33d"], 4: [.9262, 0, .0738, .25, "#e5603f"], 3: [.4543, .3646, .123, .1313, "#16a58a"], 2: [.7494, .2667, .0316, .0792, "#3b7dd8"], 5: [.8454, .4375, .0246, .0417, "#7457d6"] };
+const vt = $("vtitle"), vs = $("vsub"), vimg = $("vimg"), ov = $("ov"), vq = $("vq"), va = $("vans"), tl = $("tline"), rp = $("replay"), harn = $("harn");
+let timers = [];
+const clearT = () => { timers.forEach(clearTimeout); timers = []; };
+const box = (x, y, w, h, lab, c, cls = "", dl = 0) => `<div class="bx ${cls}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%;--c:${c};--dl:${dl}s">${lab ? `<span>${lab}</span>` : ""}</div>`;
+const item = (html, cls = "", dl = 0) => `<div class="ai ${cls}" style="--dl:${dl}s">${html}</div>`;
+const CASES = {
+  spatial: () => { vt.textContent = "Spatial · image level"; vs.textContent = "ground truth from the paper figure";
+    vimg.src = "assets/teaser_frame.webp"; vimg.alt = "Laparoscopic frame with a grasper and a clipper";
+    ov.innerHTML = box(.156, .042, .43, .272, "grasper", "#16a58a", "bl", .2) + box(.459, .45, .196, .234, "⟨clipper, clip, cystic duct⟩", "#16a58a", "bl br", .7);
+    vq.textContent = "Tool detection: which tools are visible? Tool localization: where is each? Triplet detection: which ⟨instrument, verb, target⟩ is happening?";
+    va.innerHTML = item("<b>Tools</b>: grasper, clipper", "", .1) + item("<b>Boxes</b>: one per tool, on the frame", "", .4) + item("<b>Triplet</b>: ⟨clipper, clip, cystic duct⟩", "", .8) +
+      item(`Stage I: MLLMs find instruments (best tool detection 26.1 F1) but stay under 5 F1 on triplets. <a class="jump" href="#stage1">Results</a>`, "note", 1.1); },
+  temporal: () => { vt.textContent = "Temporal · context level"; vs.textContent = "ground truth from the paper figure";
+    vimg.src = "assets/teaser_frame.webp"; vimg.alt = "Laparoscopic frame during clipping"; ov.innerHTML = "";
+    tl.hidden = false; tl.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(i => `<i class="${i === 3 ? "on" : ""}">P${i}</i>`).join("");
+    vq.textContent = "Phase recognition: which phase of the procedure is this? Action recognition: which action is under way?";
+    va.innerHTML = item("<b>Phase</b>: P3 · clipping & cutting", "", .4) +
+      item(`Stage I: phase accuracy below the majority baseline. Stage II: action recognition gains up to +27.6 F1, still below majority (30.0). <a class="jump" href="#stage2-chart">Per model</a>`, "note", .8); },
+  workflow: () => { vt.textContent = "Workflow · CVS assessment"; vs.textContent = "the case used in Stage I and II below";
+    vimg.src = "assets/framesA.webp"; vimg.alt = "Four laparoscopic frames"; ov.innerHTML = ""; vq.textContent = QCVS;
+    va.innerHTML = item("<b>Ground truth</b><span class=\"big\">{1, 0, 0}</span>c1 partly met; c2, c3 not met", "res", .2) +
+      item("Tap <b>Stage I</b> or <b>Stage II</b> to see how a model answers it.", "note", .5); },
+  stage1: () => { vt.textContent = "Stage I · direct inference"; vs.textContent = "Qwen3-VL-8B, no tools";
+    vimg.src = "assets/framesA.webp"; vimg.alt = "Four laparoscopic frames"; ov.innerHTML = ""; vq.textContent = QCVS;
+    va.innerHTML = item("No tools, no evidence: one step from frames to answer.", "note", 0) +
+      item(`<b>Answer</b><span class="big nope">{2, 2, 2}</span><span class="nope">✗</span> rates CVS as achieved`, "res", .5) +
+      item("Ground truth <b>{1, 0, 0}</b>", "", .8) +
+      item(`Across 17 MLLMs: high CVS accuracy, κ near zero, i.e. a shortcut. <a class="jump" href="#stage1">Stage I results</a>`, "note", 1.1); },
+  stage2: () => play("Stage II · agentic inference"),
+  agent: () => play("Agent ⇄ environment"),
 };
-const WALK = ["bench", "input", "s1", "s1ans", "agent", "gym", "tool", "wiki", "traj", "s2ans"];
-const fig2 = $("fig2"), finfo = $("finfo");
-const hint = `<b>Tap any part of the figure</b> to see what it does, or walk through it step by step.`;
-finfo.innerHTML = hint;
-let fk = null, wt = null;
-const focusK = k => { fk = k; fig2.classList.toggle("focus", !!k);
-  fig2.querySelectorAll(".n2").forEach(n => n.classList.toggle("on", n.dataset.k === k));
-  if (!k) { finfo.innerHTML = hint; return; }
-  const [t, d, h, l] = INFO[k]; finfo.innerHTML = `<b>${t}.</b> ${d} <a class="jump" href="${h}">${l}</a>`; finfo.classList.remove("fade"); void finfo.offsetWidth; finfo.classList.add("fade"); };
-const stopWalk = () => { clearInterval(wt); wt = null; $("fwalk").textContent = "▶ Walk through the figure"; };
-fig2.addEventListener("click", e => { const n = e.target.closest(".n2"); if (!n) return; e.stopPropagation(); stopWalk(); focusK(fk === n.dataset.k ? null : n.dataset.k); });
-fig2.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("gym")) { e.preventDefault(); e.target.click(); } });
-$("fwalk").addEventListener("click", () => { if (wt) { stopWalk(); focusK(null); return; } let i = 0; focusK(WALK[0]); $("fwalk").textContent = "❚❚ Stop";
-  wt = setInterval(() => { i++; if (i >= WALK.length) { stopWalk(); return; } focusK(WALK[i]); }, 3000); });
+function play(title) {
+  vt.textContent = title; vs.textContent = "the same model with tools, step by step"; rp.hidden = false;
+  vimg.src = "assets/frameA0.webp"; vimg.alt = "Frame 0 of the CVS case"; ov.innerHTML = ""; vq.textContent = QCVS; va.innerHTML = "";
+  const S = [
+    [() => { ov.innerHTML += [1, 4, 3].map(k => { const [x, y, w, h, c] = SOM[k]; return box(x, y, w, h, k, c, "in"); }).join("");
+      va.innerHTML += item(`<span class="c"><b style="color:#3b7dd8">① perceive</b>(frame=0, granularity="coarse")</span>3 region proposals`); }],
+    [() => { ov.innerHTML += [2, 5].map(k => { const [x, y, w, h, c] = SOM[k]; return box(x, y, w, h, k, c, "in"); }).join("");
+      va.innerHTML += item(`<span class="c"><b style="color:#3b7dd8">② perceive</b>(frame=0, granularity="fine")</span>5 region proposals`); }],
+    [() => { va.innerHTML += item(`<span class="c"><b style="color:#e5603f">③ retrieve</b>(source="textbook", …)</span>“…only the cystic duct and cystic artery…”`); }],
+    [() => { va.innerHTML += item(`<span class="c"><b style="color:#e5603f">④ retrieve</b>(source="guideline", …)</span>off target: “Should the CVS … be used to mitigate BDI?”`); }],
+    [() => { va.innerHTML += item(`<span class="c"><b style="color:#e5603f">⑤ retrieve</b>(source="tutorial_video", …)</span>“two structures … entering the gallbladder”<img src="assets/tutorial_frames.webp" alt="Tutorial video frames">`); }],
+    [() => { va.innerHTML += item(`<span class="c"><b>submit</b></span><span class="big yes">{1, 0, 0}</span><span class="yes">✓ exact</span> · ground truth {1, 0, 0} · without tools {2, 2, 2} <a class="jump" href="#episode">Step through it</a>`, "res"); }],
+  ];
+  const fast = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  S.forEach(([f], i) => timers.push(setTimeout(f, fast ? 0 : 500 + i * 1200)));
+}
+let cs = null;
+const steps3 = $("steps3"), viewer = $("viewer"), ev = viewer.parentElement;
+const place = () => { const btn = steps3.querySelector('.op[aria-pressed="true"]');
+  if (ev.clientWidth < 760 && btn) { const host = btn.closest(".s3b"); const after = harn.hidden || !host.contains(harn) ? host.querySelector(".opts") : harn; after.after(viewer); }
+  else if (viewer.parentElement !== ev) ev.append(viewer); };
+const setCase = k => { clearT(); cs = k; tl.hidden = true; rp.hidden = true; harn.hidden = k !== "agent";
+  steps3.querySelectorAll(".op").forEach(b => b.setAttribute("aria-pressed", b.dataset.case === k));
+  CASES[k](); place(); };
+steps3.addEventListener("click", e => { const b = e.target.closest(".op"); if (!b) return; setCase(b.dataset.case);
+  if (ev.clientWidth < 760) viewer.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+rp.addEventListener("click", () => setCase(cs));
+const evRO = new ResizeObserver(place); evRO.observe(ev);
+setCase("spatial");
 
 // ToolBox: when
 const bars = (id, c, rows) => $(id).innerHTML = rows.map(([l, v]) => `<div class="bar"><span>${l}</span><span class="t"><i style="width:${v}%;background:${c}"></i></span><b style="color:${c}">${v}%</b></div>`).join("");
@@ -741,7 +787,7 @@ navA.forEach(a => a.addEventListener("click", () => { backEl.hidden = true; }));
 // colour bands: translucent ribbons from a mention to its block, run in the right-hand gutter (like the printed poster)
 const main = document.querySelector("main"), NS = "http://www.w3.org/2000/svg";
 const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "bands"); svg.setAttribute("aria-hidden", "true"); main.prepend(svg);
-const BANDS = [["#f-tool", "toolbox", "#3b7dd8"], ["#f-wiki", "surgwiki", "#e5603f"], ["#fig2 .trj", "episode", "#7457d6"], ["#fams", "benchmark", "#16a58a"]];
+const BANDS = [["#f-tool", "toolbox", "#3b7dd8"], ["#f-wiki", "surgwiki", "#e5603f"], ["#f-stage2", "episode", "#7457d6"], ["#fams", "benchmark", "#16a58a"]];
 const drawBands = () => {
   const m = main.getBoundingClientRect(), cs = getComputedStyle(main), padL = parseFloat(cs.paddingLeft), padR = parseFloat(cs.paddingRight);
   const wide = getComputedStyle(main).display === "grid", gutterR = innerWidth >= 1000 && !wide;
