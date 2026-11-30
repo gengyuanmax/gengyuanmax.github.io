@@ -98,6 +98,8 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .op b{display:block;color:var(--c);font-size:18px;line-height:1.2}.op>i{display:block;font-size:13.5px;color:var(--muted);margin-bottom:4px}
 .op:hover{transform:translateY(-2px)}
 .op[aria-pressed=true]{border-color:var(--c);box-shadow:0 8px 20px rgba(0,0,0,.13)}
+.hint2{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;font-size:14.5px;color:var(--muted)}
+.hint2 span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--bg);color:#fff}
 /* tappable blocks: raised card + round ▸ badge; static boxes stay flat */
 .op,.tile,.hn[data-case]{position:relative;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.07),0 6px 14px rgba(0,0,0,.08)}
 .op::after,.tile::after,.hn[data-case]::after{content:"▸";position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1;background:var(--c,var(--bg));color:#fff;transition:transform .2s}
@@ -159,7 +161,7 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .ai img{border-radius:6px;margin-top:5px;max-width:160px}
 @container (max-width:760px){
   .opts.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.op{padding:6px 8px 8px;font-size:12.5px}.op b{font-size:15px}.op>i{font-size:12px}
-  .tiles2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tile::after,.op::after{width:17px;height:17px;font-size:10px;right:5px;top:5px}.tile{padding-right:24px!important}.op{padding-right:24px!important}.tile{grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 8px;font-size:12.5px}.tile img{grid-row:auto;width:18px}.tile code{font-size:13px}.hx{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"agent bud" "call call" "gym gym" "sub sub" "ans ans";gap:0 8px}.hx>.budget2{margin-top:0;flex-direction:column;align-items:flex-start;gap:3px;font-size:13px;padding:8px 10px}.hl2{flex-direction:row;justify-content:center;gap:18px;padding:6px 0}.hl2 i{display:none}
+  .tiles2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tile::after,.op::after{width:17px;height:17px;font-size:10px;right:5px;top:auto;bottom:5px}.tile{padding-right:24px!important}.op{padding-right:24px!important}.tile{grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 8px;font-size:12.5px}.tile img{grid-row:auto;width:18px}.tile code{font-size:13px}.hx{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"agent bud" "call call" "gym gym" "sub sub" "ans ans";gap:0 8px}.hx>.budget2{margin-top:0;flex-direction:column;align-items:flex-start;gap:3px;font-size:13px;padding:8px 10px}.hl2{flex-direction:row;justify-content:center;gap:18px;padding:6px 0}.hl2 i{display:none}
   .hl2 span:first-child::after{content:" ↓"}.hl2 span:last-child:not(:first-child)::before{content:"↑ "}
   .viewer{grid-template-columns:minmax(0,1fr)}.tag2,.bx span{font-size:10.5px}
 }
@@ -339,8 +341,9 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
 }
 @media (max-width:700px){
   :root{--f3:15.5px}
-  html{scroll-snap-type:y mandatory;scroll-padding-top:0}
-  .pane{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding-block:52px 18px}
+  html{scroll-snap-type:y proximity;scroll-padding-top:58px}
+  .pane{scroll-snap-align:start;display:flex;flex-direction:column;padding-block:18px 14px}.hero{min-height:100svh;justify-content:center;padding-top:52px}
+  main .pane:first-child{padding-top:22px}
   .wrap{padding-left:10px;padding-right:38px}main.wrap{padding-left:26px}
   .stage{margin:0;padding:4px 8px;border-radius:22px}
   .card,.module{padding-block:0}.card+.card{margin-top:8px}.module{margin:10px 0}
@@ -405,6 +408,7 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   <section class="card" id="evaluation"><div class="pane">
     <span class="tag">Evaluation</span>
     <h2 class="hl">Evaluating Generalist Agents on Surgical Tasks with an <mark>Agentic Benchmark</mark></h2>
+    <p class="hint2"><span>▸</span>Tap any card with ▸ to see it on a real case. Stage II and the harness play the agent’s episode step by step.</p>
     <ol class="steps3" id="steps3">
       <li class="s3" id="fams"><span class="num">1</span><div class="s3b"><b class="s3t">SurgKnowBench</b>
         <div class="opts three">
