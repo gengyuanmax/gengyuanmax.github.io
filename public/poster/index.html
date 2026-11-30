@@ -343,17 +343,17 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
 @media (max-width:700px){
   :root{--f3:15.5px}
   html{scroll-padding-top:58px}
-  .pane{display:flex;flex-direction:column;padding-block:18px 14px}.hero{min-height:100svh;justify-content:center;padding-top:52px}
+  .pane{display:flex;flex-direction:column;padding-block:18px 14px}.hero{padding-top:64px;padding-bottom:8px}
   main .pane:first-child{padding-top:22px}
   .wrap{padding-left:10px;padding-right:38px}main.wrap{padding-left:26px}
-  .stage{margin:0;padding:4px 8px;border-radius:22px}
+  .stage{margin:6px 0 0;padding:4px 8px;border-radius:22px}.hint{display:none!important}
   .card,.module{padding-block:0}.card+.card{margin-top:8px}.module{margin:10px 0}
   .tag{align-self:flex-start}
   .kick{display:block;margin:0 0 8px;font-weight:700;font-size:13.5px;color:var(--muted)}
   .hero{justify-content:center}.hint{display:block;color:var(--bgt);margin-top:22px;font-weight:700;font-size:14px;animation:nudge 1.8s ease-in-out infinite}
   @keyframes nudge{50%{transform:translateY(5px)}}
   .ladder{grid-template-columns:minmax(0,1fr);gap:8px}.rung{padding:10px 12px!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 10px}
-  .rung .t{grid-row:span 3;flex-direction:column;gap:0;font-size:13px}.rung .jump{grid-column:2;margin-top:0}.rung q{font-size:15.5px}
+  .rung{grid-template-columns:78px minmax(0,1fr)!important}.rung .t{grid-row:span 3;flex-direction:column;gap:0;font-size:13px;width:78px;align-items:center}.rung .jump{grid-column:2;margin-top:0}.rung q{font-size:15.5px}
   .fams{grid-template-columns:minmax(0,1fr)}.fam{padding:7px 10px;font-size:14px}.fam b{display:inline;margin-right:6px}
   .gaps{grid-template-columns:minmax(0,1fr)}.tri{transform:rotate(90deg);margin:0}.tiles{grid-template-columns:minmax(0,1fr)}
   .why{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.why>.zm{grid-column:1/-1;grid-row:1}
@@ -837,7 +837,7 @@ const drawBands = () => {
 };
 const bandRO = new ResizeObserver(drawBands); bandRO.observe(main);
 addEventListener("load", drawBands);
-const paneObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); paneObs.unobserve(en.target); } }), { threshold: 0.12 });
+const paneObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); paneObs.unobserve(en.target); } }), { threshold: 0, rootMargin: "0px 0px -8% 0px" });
 document.querySelectorAll(".pane").forEach(p => paneObs.observe(p));
 }
 </script>
