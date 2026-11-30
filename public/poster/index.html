@@ -93,21 +93,22 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;background:var(--sand2);color:var(--bg)}
 .s3:nth-child(2) .num{background:var(--pop)}.s3:nth-child(3) .num{background:var(--bg);color:var(--pop)}
 .s3t{display:block;font-size:18px;line-height:1.2;margin:6px 0 10px}.s3t .jump{font-size:14px;margin-left:8px;vertical-align:2px}
-.tile{text-decoration:none}a.tile::after{content:"↘"}
+.tile{text-decoration:none}
 .opts{display:grid;gap:8px}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .op{display:block;width:100%;text-align:left;background:#fff;border:2px solid #ece3cb;border-top:5px solid var(--c);border-radius:12px;padding:8px 12px 10px;font-size:14.5px;color:#3d4a4c;line-height:1.4;transition:border-color .2s,box-shadow .2s,transform .2s}
 .op b{display:block;color:var(--c);font-size:18px;line-height:1.2}.op>i{display:block;font-size:13.5px;color:var(--muted);margin-bottom:4px}
 .op:hover{transform:translateY(-2px)}
 .op[aria-pressed=true]{border-color:var(--c);box-shadow:0 8px 20px rgba(0,0,0,.13)}
 .hint2{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;font-size:14.5px;color:var(--muted)}
-.hint2 span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--bg);color:#fff}
+.hint2{gap:6px}.hint2 span{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--bg);background:radial-gradient(circle,var(--bg) 0 3px,transparent 3.5px)}
 /* tappable blocks: raised card + round ▸ badge; static boxes stay flat */
 .op,.tile,.hn[data-case]{position:relative;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.07),0 6px 14px rgba(0,0,0,.08)}
-.op::after,.tile::after,.hn[data-case]::after{content:"▸";position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1;background:var(--c,var(--bg));color:#fff;transition:transform .2s}
-.hn.agent::after{background:var(--pop);color:var(--bg)}.hn.ans::after{background:var(--pop);color:var(--bg)}
+.op::after,.tile::after,.hn[data-case]::after{content:"";position:absolute;right:9px;top:9px;width:14px;height:14px;border-radius:50%;border:2px solid var(--c,var(--bg));background:radial-gradient(circle,var(--c,var(--bg)) 0 3px,transparent 3.5px);opacity:.85;transition:transform .2s}
+a.tile::after{content:"↘";border:0;background:none;width:auto;height:auto;font-size:14px;font-weight:700;color:var(--c);top:6px}
+.hn.agent::after{--c:var(--pop)}.hn.ans::after{--c:var(--pop)}
 .op:hover::after,.tile:hover::after,.hn[data-case]:hover::after{transform:scale(1.15)}
 .op:active,.tile:active,.hn[data-case]:active{transform:translateY(1px) scale(.99)!important;box-shadow:0 1px 0 rgba(0,0,0,.08)}
-.op[aria-pressed=true]::after{content:"●";font-size:9px}
+.op[aria-pressed=true]::after{background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
 .op{padding-right:36px!important}.tile{padding-right:34px!important}
 .tap .op:not([aria-pressed=true]),.tap .tile{animation:tapme 1.6s ease-in-out 2}
 @keyframes tapme{0%,100%{box-shadow:0 2px 0 rgba(0,0,0,.07),0 6px 14px rgba(0,0,0,.08)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--pop)) 35%,transparent),0 6px 14px rgba(0,0,0,.08)}}
@@ -162,7 +163,7 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .ai img{border-radius:6px;margin-top:5px;max-width:160px}
 @container (max-width:760px){
   .opts.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.op{padding:6px 8px 8px;font-size:12.5px}.op b{font-size:15px}.op>i{font-size:12px}
-  .tiles2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tile::after,.op::after{width:17px;height:17px;font-size:10px;right:5px;top:auto;bottom:5px}.tile{padding-right:24px!important}.op{padding-right:24px!important}.tile{grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 8px;font-size:12.5px}.tile img{grid-row:auto;width:18px}.tile code{font-size:13px}.hx{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"agent bud" "call call" "gym gym" "sub sub" "ans ans";gap:0 8px}.hx>.budget2{margin-top:0;flex-direction:column;align-items:flex-start;gap:3px;font-size:13px;padding:8px 10px}.hl2{flex-direction:row;justify-content:center;gap:18px;padding:6px 0}.hl2 i{display:none}
+  .tiles2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.op::after{right:6px;top:auto;bottom:6px}.tile::after{right:5px}.tile{padding-right:24px!important}.op{padding-right:24px!important}.tile{grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 8px;font-size:12.5px}.tile img{grid-row:auto;width:18px}.tile code{font-size:13px}.hx{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"agent bud" "call call" "gym gym" "sub sub" "ans ans";gap:0 8px}.hx>.budget2{margin-top:0;flex-direction:column;align-items:flex-start;gap:3px;font-size:13px;padding:8px 10px}.hl2{flex-direction:row;justify-content:center;gap:18px;padding:6px 0}.hl2 i{display:none}
   .hl2 span:first-child::after{content:" ↓"}.hl2 span:last-child:not(:first-child)::before{content:"↑ "}
   .viewer{grid-template-columns:minmax(0,1fr)}.tag2,.bx span{font-size:10.5px}
 }
@@ -409,7 +410,7 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   <section class="card" id="evaluation"><div class="pane">
     <span class="tag">Evaluation</span>
     <h2 class="hl">Evaluating Generalist Agents on Surgical Tasks with an <mark>Agentic Benchmark</mark></h2>
-    <p class="hint2"><span>▸</span>Tap any card with ▸ to see it on a real case; Stage II and the harness play the agent’s episode step by step. Cards with ↘ jump to their section.</p>
+    <p class="hint2">Click <span aria-label="the ring"></span> to interact</p>
     <ol class="steps3" id="steps3">
       <li class="s3" id="fams"><span class="num">1</span><div class="s3b"><b class="s3t">SurgKnowBench <a class="jump" href="#benchmark" style="color:var(--teal)">Dataset &amp; Benchmarking</a></b>
         <div class="opts three">
