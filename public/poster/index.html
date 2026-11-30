@@ -98,6 +98,17 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .op b{display:block;color:var(--c);font-size:18px;line-height:1.2}.op>i{display:block;font-size:13.5px;color:var(--muted);margin-bottom:4px}
 .op:hover{transform:translateY(-2px)}
 .op[aria-pressed=true]{border-color:var(--c);box-shadow:0 8px 20px rgba(0,0,0,.13)}
+/* tappable blocks: raised card + round ▸ badge; static boxes stay flat */
+.op,.tile,.hn[data-case]{position:relative;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.07),0 6px 14px rgba(0,0,0,.08)}
+.op::after,.tile::after,.hn[data-case]::after{content:"▸";position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1;background:var(--c,var(--bg));color:#fff;transition:transform .2s}
+.hn.agent::after{background:var(--pop);color:var(--bg)}.hn.ans::after{background:var(--pop);color:var(--bg)}
+.op:hover::after,.tile:hover::after,.hn[data-case]:hover::after{transform:scale(1.15)}
+.op:active,.tile:active,.hn[data-case]:active{transform:translateY(1px) scale(.99)!important;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.op[aria-pressed=true]::after{content:"●";font-size:9px}
+.op{padding-right:36px!important}.tile{padding-right:34px!important}
+.tap .op:not([aria-pressed=true]),.tap .tile{animation:tapme 1.6s ease-in-out 2}
+@keyframes tapme{0%,100%{box-shadow:0 2px 0 rgba(0,0,0,.07),0 6px 14px rgba(0,0,0,.08)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--pop)) 35%,transparent),0 6px 14px rgba(0,0,0,.08)}}
+@media (prefers-reduced-motion:reduce){.tap .op,.tap .tile{animation:none}}
 /* harness: one horizontal diagram */
 .hx{display:grid;grid-template-columns:minmax(0,.9fr) 72px minmax(0,2fr) 62px minmax(0,.95fr);grid-template-areas:"agent call gym sub ans" "bud bud bud bud bud";align-items:stretch}
 .hx>.agent{grid-area:agent}.hx>.hl2:not(.one){grid-area:call}.hx>.gymb{grid-area:gym}.hx>.hl2.one{grid-area:sub}.hx>.ans{grid-area:ans}.hx>.budget2{grid-area:bud}
@@ -133,7 +144,7 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .ticker:empty{display:none}
 .tk{flex:none;background:rgba(10,30,29,.84);color:#fff;border-radius:8px;padding:6px 9px;font-size:12.5px;line-height:1.35;transition:opacity .45s,font-size .45s,padding .45s;animation:tkin .5s cubic-bezier(.2,.8,.2,1) both}
 .tk i{display:block;color:#d4e6e2}.tk code{display:block;font:11.5px/1.4 var(--mono);color:#a9c9ff;overflow-wrap:anywhere}.tk code b{color:#fff}.tk span{display:block;color:var(--pop)}
-.tk.old{opacity:.42;font-size:10.5px;padding:3px 7px}.tk.old i,.tk.old span{display:none}
+.tk.old{opacity:.5;font-size:10.5px;padding:3px 7px}.tk.old i,.tk.old span{display:none}.tk.old2{opacity:.22}.tk.gone{opacity:0;transform:translateY(-14px);transition:opacity .35s,transform .35s}
 @keyframes tkin{from{opacity:0;transform:translateY(16px)}}
 .vq{font-size:14px;font-style:italic;color:#3d4a4c;margin-top:8px;line-height:1.4}
 .replay[hidden]{display:none!important}.vans{position:relative}.replay{display:block;margin:0 0 6px auto;border:1.5px solid var(--violet);color:var(--violet);background:#fff;border-radius:8px;min-height:32px;padding:0 10px;font-weight:700;font-size:13.5px}
@@ -148,7 +159,7 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .ai img{border-radius:6px;margin-top:5px;max-width:160px}
 @container (max-width:760px){
   .opts.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.op{padding:6px 8px 8px;font-size:12.5px}.op b{font-size:15px}.op>i{font-size:12px}
-  .tiles2{grid-template-columns:minmax(0,1fr)}.hx{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"agent bud" "call call" "gym gym" "sub sub" "ans ans";gap:0 8px}.hx>.budget2{margin-top:0;flex-direction:column;align-items:flex-start;gap:3px;font-size:13px;padding:8px 10px}.hl2{flex-direction:row;justify-content:center;gap:18px;padding:6px 0}.hl2 i{display:none}
+  .tiles2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tile::after,.op::after{width:17px;height:17px;font-size:10px;right:5px;top:5px}.tile{padding-right:24px!important}.op{padding-right:24px!important}.tile{grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 8px;font-size:12.5px}.tile img{grid-row:auto;width:18px}.tile code{font-size:13px}.hx{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"agent bud" "call call" "gym gym" "sub sub" "ans ans";gap:0 8px}.hx>.budget2{margin-top:0;flex-direction:column;align-items:flex-start;gap:3px;font-size:13px;padding:8px 10px}.hl2{flex-direction:row;justify-content:center;gap:18px;padding:6px 0}.hl2 i{display:none}
   .hl2 span:first-child::after{content:" ↓"}.hl2 span:last-child:not(:first-child)::before{content:"↑ "}
   .viewer{grid-template-columns:minmax(0,1fr)}.tag2,.bx span{font-size:10.5px}
 }
@@ -591,7 +602,10 @@ function play() {
   va.innerHTML = `<div class="ai res" id="s2ans">Tool-mediated Generalist Agent → CVS scores<span class="big" style="color:#b5bfc0">…</span>Qwen3-VL-8B</div>` + item("ground truth <b>{1, 0, 0}</b>", "", .2) + verd("judg", .4);
   const live = (...ps) => { hx.querySelectorAll(".live").forEach(n => n.classList.remove("live")); ps.forEach(p => hx.querySelector(`[data-part="${p}"]`)?.classList.add("live")); };
   const regions = ks => ks.map(k => { const [x, y, w, h, c] = SOM[k]; return box(x, y, w, h, k, c, "in"); }).join("");
-  const say = (th, call, obs) => { [...tk.children].forEach(n => n.classList.add("old")); tk.insertAdjacentHTML("beforeend", `<div class="tk">${th ? `<i>“${th}”</i>` : ""}${call ? `<code>${call}</code>` : ""}${obs ? `<span>${obs}</span>` : ""}</div>`); };
+  const say = (th, call, obs) => { const kids = [...tk.children].filter(n => !n.classList.contains("gone"));
+    kids.forEach((n, i) => { const age = kids.length - i; n.classList.add("old"); n.classList.toggle("old2", age === 2);
+      if (age >= 3) { n.classList.add("gone"); setTimeout(() => n.remove(), 380); } });
+    tk.insertAdjacentHTML("beforeend", `<div class="tk">${th ? `<i>“${th}”</i>` : ""}${call ? `<code>${call}</code>` : ""}${obs ? `<span>${obs}</span>` : ""}</div>`); };
   const S = [
     () => { live("agent"); say("I don't have specialized surgical knowledge … I must use the available tools to gather evidence."); },
     () => { live("tool"); ov.innerHTML += regions([1, 4, 3]); say("…‘coarse’ granularity to get a broad overview first.", `<b>perceive</b>(frame=0, granularity="coarse")`, "3 region proposals on frame 0"); },
@@ -613,7 +627,8 @@ const setCase = (k, src) => { clearT(); cs = k; tl.hidden = true; rp.hidden = tr
   const at = steps3.querySelector(`.op[data-case="${k}"]`).closest(".s3b");
   at.append(viewer); viewer.style.animation = "none"; void viewer.offsetWidth; viewer.style.animation = "";
   CASES[k](); };
-steps3.addEventListener("click", e => { const b = e.target.closest("[data-case]"); if (!b) return; setCase(b.dataset.case, b);
+const tapObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { steps3.classList.add("tap"); tapObs.disconnect(); } }), { threshold: .4 }); tapObs.observe(steps3);
+steps3.addEventListener("click", e => { const b = e.target.closest("[data-case]"); if (!b) return; steps3.classList.remove("tap"); setCase(b.dataset.case, b);
   setTimeout(() => viewer.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60); });
 rp.addEventListener("click", () => setCase(cs));
 setCase("spatial");
