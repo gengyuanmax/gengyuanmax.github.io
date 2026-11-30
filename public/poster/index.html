@@ -158,6 +158,48 @@ mark{background:var(--hi);color:inherit;padding:0 .12em;border-radius:3px}
 .result{font-family:var(--mono);font-size:15px;line-height:1.7}
 .result .y{color:var(--ok);font-weight:700}.result .x{color:var(--no);font-weight:700}
 .fade{animation:fade .45s ease both}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---- one screen per pane on phones; reveal motion; side navigation ---- */
+.kick,.hint{display:none}
+.rail,.menu,.drawer,.scrim{display:none}
+.js .pane>*{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .pane:not(.in)>*{opacity:0;transform:translateY(34px) scale(.975)}
+.js .pane>:nth-child(2){transition-delay:.06s}.js .pane>:nth-child(3){transition-delay:.12s}.js .pane>:nth-child(n+4){transition-delay:.18s}
+@media (max-width:700px){
+  html{scroll-snap-type:y mandatory;scroll-padding-top:0}
+  .pane{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding-block:54px 22px}
+  .wrap{padding-left:12px;padding-right:40px}
+  .how>.pane{padding:54px 12px 22px;background:#fff;border-radius:12px;margin-block:8px}
+  .block.pane{padding:54px 14px 22px}
+  .verd.pane{padding:54px 14px 22px}
+  .kick{display:block;margin:0 0 10px;font-weight:700;font-size:15px;color:var(--muted)}
+  .hero{justify-content:center}.hint{display:block;color:var(--bgt);margin-top:26px;font-weight:700;animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateY(6px)}}
+  nav.toc{display:none}
+  .stage{margin:0;padding:6px 10px;border-radius:24px}.stage::before{display:none}
+  .card{padding:0 14px}.card+.card{margin-top:12px}.module{margin:16px 0;padding:0 14px}
+  .sticker{top:0;margin:0 0 14px;align-self:flex-start}
+  .hl{font-size:24px}
+  .rung{padding:12px 14px;gap:6px}.rung q{font-size:18px}.rung .n{font-size:34px}.ladder{gap:10px}
+  .teaser{max-height:38svh;object-fit:contain}
+  .ep{gap:6px;margin-top:6px}.lane{padding:10px;gap:6px}.lane h3{font-size:16px}.obs{padding:8px 10px;font-size:15px}.obs img{max-height:19svh;width:auto;margin-inline:auto}.thought{padding:8px 10px;font-size:15px}.act{font-size:12.5px;padding:8px 10px}
+  #episode .lead{font-size:14px;margin-bottom:4px}#episode h2{font-size:22px}.mid{padding:2px 0;gap:18px}.ctrl{margin-top:8px;gap:6px}.steps button{min-width:38px;height:38px;min-height:38px}
+  .procs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.procs img{aspect-ratio:4/3}.procs figcaption{font-size:13px;padding:4px 6px}.procs figcaption b{font-size:13px}.stats{margin:10px 0 0}.stats b{font-size:24px}
+  .rail{display:flex;position:fixed;right:4px;top:50%;transform:translateY(-50%);z-index:8;flex-direction:column;gap:2px;padding:6px 2px;border-radius:999px;background:rgba(15,43,42,.55);backdrop-filter:blur(8px)}
+  .rail a{display:grid;place-items:center;width:30px;height:30px}
+  .rail a i{width:8px;height:8px;border-radius:50%;background:#a9c7c2;opacity:.55;transition:all .25s}
+  .rail a.on i{opacity:1;background:var(--pop);height:20px;border-radius:5px}
+  .menu{display:grid;place-items:center;position:fixed;top:10px;right:8px;z-index:9;width:44px;height:44px;border-radius:14px;border:0;background:rgba(15,43,42,.78);color:#fff;font-size:22px;backdrop-filter:blur(8px)}
+  .scrim{display:block;position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+  .drawer{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;right:0;z-index:11;width:min(78vw,300px);padding:22px 18px;gap:4px;background:var(--bg);border-left:1px solid #24504c;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.7,.2,1);overflow-y:auto}
+  .drawer b{color:var(--bgt);font-size:14px;margin:0 0 10px}
+  .drawer a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+  .drawer a i{width:12px;height:12px;border-radius:4px;flex:none}
+  .drawer a.on{background:#163b39}
+  .drawer .links{margin-top:auto}.drawer .links a{color:var(--bg);font-size:16px}.drawer .links a.soft{color:#fff}
+  body.nav-open .drawer{transform:none}body.nav-open .scrim{opacity:1;pointer-events:auto}
+}
+@media (prefers-reduced-motion:reduce){.js .pane>*{transition:none}.js .pane:not(.in)>*{opacity:1;transform:none}.hint{animation:none}html{scroll-snap-type:none}}
 footer{padding:30px 0 60px;color:var(--bgt);font-size:14px}
 footer p{max-width:80ch}
 @media (prefers-reduced-motion:reduce){.fade{animation:none}html{scroll-behavior:auto}}
@@ -169,9 +211,10 @@ footer p{max-width:80ch}
   .ep{grid-template-columns:minmax(0,1fr)}.mid{flex-direction:row;justify-content:center;padding:8px 0}.lane{min-height:0}
   .lbr{grid-template-columns:minmax(0,9.5em) minmax(0,1fr);font-size:14px}.tabs{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header class="wrap">
+<header class="wrap pane hero" id="top">
   <div class="logos" aria-label="Venue and institutions">
     <img class="neurips" src="assets/logo_neurips.png" alt="NeurIPS">
     <img src="assets/logo_lmu.png" alt="LMU Munich"><img src="assets/logo_tum.png" alt="TU Munich"><img src="assets/logo_mcml.png" alt="MCML" style="height:18px">
@@ -181,14 +224,19 @@ footer p{max-width:80ch}
   <p class="authors">Gengyuan Zhang<sup>1 2</sup> · Xiao Han<sup>1</sup> · Shijie Zhou<sup>3</sup> · Abdullah Koukash<sup>1</sup> · Jingpei Wu<sup>1 7</sup> · Jindong Gu<sup>4</sup> · Yuqicheng Zhu<sup>6</sup> · Nassir Navab<sup>2 3</sup> · Ghazal Ghazaei<sup>5</sup> · Volker Tresp<sup>1 2</sup></p>
   <p class="affil"><sup>1</sup>LMU Munich &nbsp; <sup>2</sup>MCML &nbsp; <sup>3</sup>TU Munich &nbsp; <sup>4</sup>University of Oxford &nbsp; <sup>5</sup>ZEISS &nbsp; <sup>6</sup>University of Stuttgart &nbsp; <sup>7</sup>relAI</p>
   <div class="links" id="links"></div>
+  <p class="hint" aria-hidden="true">Swipe up ↓</p>
 </header>
 <nav class="toc" aria-label="Sections"><div class="wrap">
   <a href="#motivation">Motivation</a><a href="#evaluation">Evaluation</a><a href="#episode">Episode</a><a href="#takeaway">Takeaway</a><a href="#toolbox">ToolBox</a><a href="#surgwiki">SurgWiki</a><a href="#benchmark">Benchmarking</a>
 </div></nav>
 
+<button class="menu" id="menu" aria-label="Open section menu" aria-expanded="false" aria-controls="drawer">☰</button>
+<nav class="rail" id="rail" aria-label="Sections"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Section menu"><b>Sections</b><div id="dlist"></div><div class="links" id="links3"></div></aside>
 <main class="wrap">
 <div class="stage">
-  <section class="card" id="motivation">
+  <section class="card" id="motivation"><div class="pane">
     <span class="sticker">Motivation</span>
     <h2 class="hl">Generalist agents can prove the Riemann hypothesis (soon). But can they <mark>understand expert surgical tasks</mark> in the real world?</h2>
     <div class="ladder">
@@ -196,9 +244,9 @@ footer p{max-width:80ch}
       <div class="rung"><div class="top"><span class="lvl"><i class="on" style="height:9px"></i><i class="on" style="height:15px"></i><i style="height:21px"></i></span><span class="n">2</span>Solve</div><q>Do MLLM agents know how to solve it?</q><span class="gap">epistemic gap</span></div>
       <div class="rung"><div class="top"><span class="lvl"><i class="on" style="height:9px"></i><i class="on" style="height:15px"></i><i class="on" style="height:21px"></i></span><span class="n">3</span>Evolve</div><q>Can MLLM agents improve themselves to solve it?</q><span class="gap">work in progress</span></div>
     </div>
-  </section>
+  </div></section>
 
-  <section class="card" id="evaluation">
+  <section class="card" id="evaluation"><div class="pane">
     <span class="sticker">Evaluation</span>
     <h2 class="hl">Evaluating Generalist Agents on Surgical Tasks with an <mark>Agentic Benchmark</mark></h2>
     <div class="env">
@@ -209,6 +257,7 @@ footer p{max-width:80ch}
       </div>
       <img class="teaser" src="assets/teaser.webp" alt="Two-stage evaluation. SurgKnowBench covers spatial, temporal and workflow tasks across seven procedures. Stage I asks an MLLM directly; Stage II gives a tool-mediated generalist agent perceive and retrieve calls inside SurgAgentGym." loading="lazy">
     </div>
+    </div><div class="pane"><p class="kick">Evaluation · the harness</p>
     <div class="harness">
       <div><span class="pill">agent</span><b style="font-size:20px">SurgAgent harness</b></div>
       <div class="flow">
@@ -223,9 +272,9 @@ footer p{max-width:80ch}
           <div>✗ near-duplicate query rejected (cos ≥ 0.95)</div><div>last 2 steps: <code>submit</code> only</div></div>
       </div>
     </div>
-  </section>
+  </div></section>
 
-  <section class="card" id="takeaway">
+  <section class="card" id="takeaway"><div class="pane">
     <span class="sticker">Takeaway</span>
     <h2 class="hl">Generalist agents shouldn’t only know <mark>what is lacking</mark> (knowledge gap), but also <mark>how to bridge the gap</mark> (epistemic gap).</h2>
     <div class="gaps">
@@ -234,10 +283,10 @@ footer p{max-width:80ch}
       <div class="eg"><div class="gt"><span class="badge">2</span>Epistemic gap <span style="font-weight:400;font-style:italic;font-size:16px;color:var(--bgt);margin-left:10px">how to bridge it</span></div>
         <div class="tiles"><div><b>Ask</b>query the right source, e.g. a visual case, not a textbook “golden answer”</div><div><b>Doubt</b>withstand noisy evidence that overrides correct perception</div><div><b>Ground</b>use the evidence it retrieved instead of ignoring it</div></div></div>
     </div>
-  </section>
+  </div></section>
 </div>
 
-<section class="module" id="episode" style="border-color:var(--violet)">
+<section class="module" id="episode" style="border-color:var(--violet)"><div class="pane">
   <span class="sticker" style="background:var(--violet);transform:rotate(3deg)">SurgAgentGym</span>
   <h2>One real episode: agent ↔ environment</h2>
   <p class="lead">Qwen3-VL-8B · Critical View of Safety assessment · Cholec80 video59, 327–342 s. Reasoning is quoted from the episode log, shortened with “…”.</p>
@@ -252,64 +301,67 @@ footer p{max-width:80ch}
     <button id="next" aria-label="Next step">→</button>
     <button id="play" class="play">▶ Play episode</button>
   </div>
-</section>
+</div></section>
 
 <div class="grid2">
-<section class="module" id="toolbox" style="border-color:var(--blue)">
+<section class="module" id="toolbox" style="border-color:var(--blue)"><div class="pane">
   <span class="sticker" style="background:var(--blue)">ToolBox</span>
-  <h2>Agentic tool calling for surgical understanding</h2>
+  <h2>How do humans solve tasks that need unfamiliar expertise?</h2>
+  <p class="lead">They look closer, and they look things up. Agentic tool calling gives an MLLM the same two moves for surgical understanding.</p>
   <div class="block"><h3><span>Why</span>Some answers need a location, others need knowledge</h3>
     <div class="why">
       <div class="bub" style="border-color:var(--blue)"><img src="assets/ic_eye_blue.png" alt="">Where exactly is it?<code style="color:var(--blue)">perceive()</code></div>
       <img src="assets/frameA0.webp" alt="Laparoscopic frame, Cholec80 video59" style="border-radius:8px" loading="lazy">
       <div class="bub" style="border-color:var(--coral)"><img src="assets/ic_book_coral.png" alt="">What should it look like?<code style="color:var(--coral)">retrieve()</code></div>
-    </div></div>
+    </div></div></div>
   <div class="block"><h3><span>How</span>The agent writes a call; the environment returns an observation</h3>
     <div class="how">
-      <div><div class="call" style="border-color:var(--blue)"><b style="color:var(--blue)">perceive</b>(
+      <div class="pane"><p class="kick">ToolBox · How: the agent writes a call, the environment returns an observation</p><div class="call" style="border-color:var(--blue)"><b style="color:var(--blue)">perceive</b>(
   <span class="k">frame=</span>0,
   <span class="k">granularity=</span>"coarse")</div>
         <figure><img src="assets/somA_coarse.webp" alt="3 region proposals on frame 0" loading="lazy"><figcaption>Returns <b>3 region proposals</b> on frame 0</figcaption></figure>
         <figure><img src="assets/somA_fine.webp" alt="5 region proposals on frame 0" loading="lazy"><figcaption>Called again with granularity="fine": <b>5 proposals</b></figcaption></figure></div>
-      <div><div class="call" style="border-color:var(--coral)"><b style="color:var(--coral)">retrieve</b>(
+      <div class="pane"><p class="kick">ToolBox · How, continued: looking things up</p><div class="call" style="border-color:var(--coral)"><b style="color:var(--coral)">retrieve</b>(
   <span class="k">source=</span>"tutorial_video",
   <span class="k">query=</span>"What does a properly achieved
     Critical View of Safety look like?")</div>
         <figure><img src="assets/tutorial_frames.webp" alt="Four frames from a tutorial video" loading="lazy"><figcaption>Returns 4 frames from a tutorial video with its narration: <i>“two structures … entering the gallbladder”</i></figcaption></figure></div>
     </div></div>
-  <div class="block"><h3><span>When</span>Agents call each tool where the task needs it</h3>
+  <div class="block pane"><h3><span>When</span>Agents call each tool where the task needs it</h3>
     <div class="grid2" style="gap:0 20px">
       <div><p class="note">Share of episodes that call perceive()</p><div class="bars" id="b1"></div></div>
       <div><p class="note">Share of calls / of retrievals by source</p><div class="bars" id="b2"></div></div>
     </div></div>
 </section>
 
-<section class="module" id="surgwiki" style="border-color:var(--coral)">
+<section class="module" id="surgwiki" style="border-color:var(--coral)"><div class="pane">
   <span class="sticker" style="background:var(--coral);transform:rotate(3deg)">SurgWiki</span>
-  <h2>A regulated, <span style="color:var(--coral)">multimodal</span> surgical knowledge base</h2>
-  <p><b>Built from what a resident studies:</b> textbooks, guidelines, tutorial videos and case records, checked by 3 surgeons.</p>
+  <h2>How do resident surgeons acquire surgical competence?</h2>
+  <p class="lead">From textbooks, guidelines, tutorial videos and case records. SurgWiki is a regulated, <b style="color:var(--coral)">multimodal</b> surgical knowledge base built from the same sources, checked by 3 surgeons.</p>
   <img src="assets/surgwiki_composition.webp" alt="SurgWiki composition: 74,315 chunks; surgical textbooks 46.0%, clinical guidelines 4.7%, tutorial videos 48.4%, case records 0.9%" style="background:#fff;border-radius:12px;padding:8px" loading="lazy">
+  </div><div class="pane"><p class="kick">SurgWiki · how it is built</p>
   <img src="assets/surgwiki_pipeline.webp" alt="SurgWiki pipeline: collect, parse and link, chunk and filter, encode and index offline; hybrid retrieval with reranking and citation online" style="background:#fff;border-radius:12px;padding:8px;margin-top:14px" loading="lazy">
-</section>
+</div></section>
 </div>
 
 <section class="module" id="benchmark" style="border-color:var(--teal)">
-  <span class="sticker" style="background:var(--teal)">Dataset &amp; Benchmarking</span>
-  <h2><span style="color:var(--teal)">SurgKnowBench</span>: 11 datasets, 17 models</h2>
   <div class="grid2">
-    <div>
+    <div class="pane">
+      <span class="sticker" style="background:var(--teal)">Dataset &amp; Benchmarking</span>
+  <h2><span style="color:var(--teal)">SurgKnowBench</span>: 11 datasets, 17 models</h2>
       <p class="note">Test data: 11 datasets, 7 procedures · samples per procedure</p>
       <div class="procs" id="procs"></div>
       <div class="stats"><div><b>376,602</b>samples</div><div><b>952</b>hard episodes every model fails</div><div><b>7</b>tasks · 3 families</div></div>
     </div>
-    <div>
+    <div class="pane sub">
       <p class="note">Stage I leaderboard · mean rank over 7 tasks, lower is better</p>
       <div class="chips" id="chips" role="group" aria-label="Filter models"></div>
       <div class="lb" id="lb"></div>
     </div>
   </div>
-  <div class="verd" style="background:#e2f3ef"><h3><span style="color:var(--teal);margin-right:8px">Stage I</span>MLLMs see objects, not surgery</h3><div class="v3" id="s1"></div></div>
-  <div class="verd" style="background:#efebfc"><h3><span style="color:var(--violet);margin-right:8px">Stage II</span>Tools help agents see, not judge</h3><div class="v3" id="s2"></div>
+  
+  <div class="verd pane" style="background:#e2f3ef"><h3><span style="color:var(--teal);margin-right:8px">Stage I</span>MLLMs see objects, not surgery</h3><div class="v3" id="s1"></div></div>
+  <div class="verd pane" style="background:#efebfc"><h3><span style="color:var(--violet);margin-right:8px">Stage II</span>Tools help agents see, not judge</h3><div class="v3" id="s2"></div>
     <p class="note" style="margin-top:14px">Change from Stage I (direct answer) to Stage II (agent with tools), per model and task. F1, F1@0.5 and accuracy in points; κ × 100. “—” = not reported.</p>
     <div class="hm"><table id="hm"></table></div></div>
 </section>
@@ -423,8 +475,27 @@ show(0);
 
 // section highlight in the nav
 const navA = [...document.querySelectorAll("nav.toc a")];
-const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) navA.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
-navA.forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t) io.observe(t); });
+
+// side navigation (phones): dot rail + drawer, both driven by the same section list
+const SECS = [["top", "Title", "#f2b33d"], ["motivation", "Motivation", "#f2b33d"], ["evaluation", "Evaluation", "#f2b33d"], ["takeaway", "Takeaway", "#f2b33d"],
+  ["episode", "One real episode", "#7457d6"], ["toolbox", "ToolBox", "#3b7dd8"], ["surgwiki", "SurgWiki", "#e5603f"], ["benchmark", "Benchmarking", "#16a58a"]];
+const rail = document.getElementById("rail"), dlist = document.getElementById("dlist"), drawer = document.getElementById("drawer"), menuB = document.getElementById("menu");
+rail.innerHTML = SECS.map(([id, n]) => `<a href="#${id}" aria-label="${n}"><i></i></a>`).join("");
+dlist.innerHTML = SECS.map(([id, n, c]) => `<a href="#${id}"><i style="background:${c}"></i>${n}</a>`).join("");
+document.getElementById("links3").innerHTML = links;
+const setNav = open => { document.body.classList.toggle("nav-open", open); menuB.setAttribute("aria-expanded", open); if (open) dlist.querySelector("a")?.focus(); };
+menuB.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
+document.getElementById("scrim").addEventListener("click", () => setNav(false));
+drawer.addEventListener("click", e => { if (e.target.closest("a")) setNav(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setNav(false); });
+const secObs = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return;
+  for (const a of [...rail.children, ...dlist.children, ...navA]) a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id); }), { rootMargin: "-45% 0px -50% 0px" });
+SECS.forEach(([id]) => { const t = document.getElementById(id); if (t) secObs.observe(t); });
+
+// reveal: each pane eases in as it arrives
+const paneObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); paneObs.unobserve(en.target); } }), { threshold: 0.12 });
+document.querySelectorAll(".pane").forEach(p => paneObs.observe(p));
+
 }
 </script>
 </body>
