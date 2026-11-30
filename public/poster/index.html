@@ -92,7 +92,8 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .s3:not(:last-child)::after{content:"";position:absolute;left:11px;bottom:0;border:7px solid transparent;border-top:9px solid #e3d6b4}
 .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;background:var(--sand2);color:var(--bg)}
 .s3:nth-child(2) .num{background:var(--pop)}.s3:nth-child(3) .num{background:var(--bg);color:var(--pop)}
-.s3t{display:block;font-size:18px;line-height:1.2;margin:6px 0 10px}
+.s3t{display:block;font-size:18px;line-height:1.2;margin:6px 0 10px}.s3t .jump{font-size:14px;margin-left:8px;vertical-align:2px}
+.tile{text-decoration:none}a.tile::after{content:"↘"}
 .opts{display:grid;gap:8px}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .op{display:block;width:100%;text-align:left;background:#fff;border:2px solid #ece3cb;border-top:5px solid var(--c);border-radius:12px;padding:8px 12px 10px;font-size:14.5px;color:#3d4a4c;line-height:1.4;transition:border-color .2s,box-shadow .2s,transform .2s}
 .op b{display:block;color:var(--c);font-size:18px;line-height:1.2}.op>i{display:block;font-size:13.5px;color:var(--muted);margin-bottom:4px}
@@ -408,9 +409,9 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
   <section class="card" id="evaluation"><div class="pane">
     <span class="tag">Evaluation</span>
     <h2 class="hl">Evaluating Generalist Agents on Surgical Tasks with an <mark>Agentic Benchmark</mark></h2>
-    <p class="hint2"><span>▸</span>Tap any card with ▸ to see it on a real case. Stage II and the harness play the agent’s episode step by step.</p>
+    <p class="hint2"><span>▸</span>Tap any card with ▸ to see it on a real case; Stage II and the harness play the agent’s episode step by step. Cards with ↘ jump to their section.</p>
     <ol class="steps3" id="steps3">
-      <li class="s3" id="fams"><span class="num">1</span><div class="s3b"><b class="s3t">SurgKnowBench</b>
+      <li class="s3" id="fams"><span class="num">1</span><div class="s3b"><b class="s3t">SurgKnowBench <a class="jump" href="#benchmark" style="color:var(--teal)">Dataset &amp; Benchmarking</a></b>
         <div class="opts three">
           <button class="op" data-case="spatial" style="--c:var(--blue)"><b>Spatial</b><i>image-level</i>Tool detection<br>Tool localization<br>Triplet detection</button>
           <button class="op" data-case="temporal" style="--c:var(--violet)"><b>Temporal</b><i>context-level</i>Phase recognition<br>Action recognition</button>
@@ -421,14 +422,14 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
           <button class="op" data-case="stage1" style="--c:#8a9496"><b>Stage I</b><i>direct inference</i>MLLM → CVS scores</button>
           <button class="op" data-case="stage2" id="f-stage2" style="--c:var(--violet)"><b>Stage II</b><i>agentic inference</i>Tool-mediated Generalist Agent → CVS scores</button>
         </div></div></li>
-      <li class="s3"><span class="num">3</span><div class="s3b"><b class="s3t">SurgAgent harness</b>
+      <li class="s3"><span class="num">3</span><div class="s3b"><b class="s3t" id="f-harness">SurgAgent harness <a class="jump" href="#episode" style="color:var(--violet)">One real episode</a></b>
         <div class="hx" id="hx">
           <button class="hn agent" data-case="agent" data-part="agent"><b>Agent</b>MLLM backbone<span class="mono">reasoning → call</span></button>
           <div class="hl2" aria-hidden="true"><span>call</span><i></i><i class="bk"></i><span>observation</span></div>
           <div class="hn gymb" data-part="gym"><b>SurgAgentGym</b><span class="envl">validate call · run perceive / retrieve · log the step</span>
             <div class="tiles2">
-              <button class="tile" id="f-tool" data-case="agent" data-part="tool" style="--c:var(--blue)"><img src="assets/ic_eye_blue.png" alt=""><code>perceive</code>SAM 2 region proposals</button>
-              <button class="tile" id="f-wiki" data-case="agent" data-part="wiki" style="--c:var(--coral)"><img src="assets/ic_book_coral.png" alt=""><code>retrieve</code>SurgWiki knowledge base</button>
+              <a class="tile" id="f-tool" href="#toolbox" data-jump data-part="tool" style="--c:var(--blue)"><img src="assets/ic_eye_blue.png" alt=""><code>perceive</code>SAM 2 region proposals</a>
+              <a class="tile" id="f-wiki" href="#surgwiki" data-jump data-part="wiki" style="--c:var(--coral)"><img src="assets/ic_book_coral.png" alt=""><code>retrieve</code>SurgWiki knowledge base</a>
             </div></div>
           <div class="hl2 one" aria-hidden="true"><span class="mono">submit</span><i></i></div>
 <div class="budget2" data-part="budget"><b>Budget per episode</b>
@@ -805,7 +806,7 @@ watch.forEach(id => { const t = $(id); if (t) secObs.observe(t); });
 const backEl = $("back"), backB = $("backb");
 let backY = null;
 const nameOf = el => { const sec = el.closest("section, header"); const hit = SECS.find(([id]) => sec && sec.id === id); return hit ? hit[1] : "where you were"; };
-document.addEventListener("click", e => { const a = e.target.closest("a.jump"); if (!a) return; const id = a.getAttribute("href").slice(1), t = $(id); if (!t) return;
+document.addEventListener("click", e => { const a = e.target.closest("a.jump, a[data-jump]"); if (!a) return; const id = a.getAttribute("href").slice(1), t = $(id); if (!t) return;
   e.preventDefault(); backY = scrollY; backB.textContent = "↩ Back to " + nameOf(a); backEl.hidden = false;
   t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   if (a.dataset.step) { stop(); show(+a.dataset.step); } });
@@ -816,7 +817,7 @@ navA.forEach(a => a.addEventListener("click", () => { backEl.hidden = true; }));
 // colour bands: translucent ribbons from a mention to its block, run in the right-hand gutter (like the printed poster)
 const main = document.querySelector("main"), NS = "http://www.w3.org/2000/svg";
 const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "bands"); svg.setAttribute("aria-hidden", "true"); main.prepend(svg);
-const BANDS = [["#f-tool", "toolbox", "#3b7dd8"], ["#f-wiki", "surgwiki", "#e5603f"], ["#f-stage2", "episode", "#7457d6"], ["#fams", "benchmark", "#16a58a"]];
+const BANDS = [["#f-tool", "toolbox", "#3b7dd8"], ["#f-wiki", "surgwiki", "#e5603f"], ["#f-harness", "episode", "#7457d6"], ["#fams .s3t", "benchmark", "#16a58a"]];
 const drawBands = () => {
   const m = main.getBoundingClientRect(), cs = getComputedStyle(main), padL = parseFloat(cs.paddingLeft), padR = parseFloat(cs.paddingRight);
   const wide = getComputedStyle(main).display === "grid", gutterR = innerWidth >= 1000 && !wide;
