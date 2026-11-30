@@ -99,7 +99,8 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .op:hover{transform:translateY(-2px)}
 .op[aria-pressed=true]{border-color:var(--c);box-shadow:0 8px 20px rgba(0,0,0,.13)}
 /* harness: one horizontal diagram */
-.hx{display:grid;grid-template-columns:minmax(0,.9fr) 72px minmax(0,2fr) 62px minmax(0,.95fr);align-items:stretch}
+.hx{display:grid;grid-template-columns:minmax(0,.9fr) 72px minmax(0,2fr) 62px minmax(0,.95fr);grid-template-areas:"agent call gym sub ans" "bud bud bud bud bud";align-items:stretch}
+.hx>.agent{grid-area:agent}.hx>.hl2:not(.one){grid-area:call}.hx>.gymb{grid-area:gym}.hx>.hl2.one{grid-area:sub}.hx>.ans{grid-area:ans}.hx>.budget2{grid-area:bud}
 .hn{font:inherit;color:var(--ink);text-align:left;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;transition:box-shadow .25s,transform .25s}
 .hn b{display:block;font-size:17px}.hn .mono{display:block;font-size:12.5px;margin-top:2px}
 .hn.agent{background:var(--bg);color:#fff;border:0}
@@ -128,6 +129,12 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .tline{display:flex;gap:3px;margin-top:6px}.tline i{flex:1;font-style:normal;text-align:center;font-size:12px;font-weight:700;padding:3px 0;border-radius:4px;background:#ebe6fa;color:var(--violet)}
 .tline i.on{background:var(--violet);color:#fff;animation:popin .5s both .35s}
 .harn[hidden],.tline[hidden]{display:none}
+.ticker{position:absolute;left:8px;top:8px;width:min(64%,340px);max-height:62%;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%)}
+.ticker:empty{display:none}
+.tk{flex:none;background:rgba(10,30,29,.84);color:#fff;border-radius:8px;padding:6px 9px;font-size:12.5px;line-height:1.35;transition:opacity .45s,font-size .45s,padding .45s;animation:tkin .5s cubic-bezier(.2,.8,.2,1) both}
+.tk i{display:block;color:#d4e6e2}.tk code{display:block;font:11.5px/1.4 var(--mono);color:#a9c9ff;overflow-wrap:anywhere}.tk code b{color:#fff}.tk span{display:block;color:var(--pop)}
+.tk.old{opacity:.42;font-size:10.5px;padding:3px 7px}.tk.old i,.tk.old span{display:none}
+@keyframes tkin{from{opacity:0;transform:translateY(16px)}}
 .vq{font-size:14px;font-style:italic;color:#3d4a4c;margin-top:8px;line-height:1.4}
 .replay[hidden]{display:none!important}.vans{position:relative}.replay{display:block;margin:0 0 6px auto;border:1.5px solid var(--violet);color:var(--violet);background:#fff;border-radius:8px;min-height:32px;padding:0 10px;font-weight:700;font-size:13.5px}
 #vans{display:grid;gap:6px;font-size:14px;line-height:1.4}
@@ -141,7 +148,7 @@ h1{font-size:var(--f1);font-weight:700}h1 em{font-style:normal;color:var(--pop)}
 .ai img{border-radius:6px;margin-top:5px;max-width:160px}
 @container (max-width:760px){
   .opts.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.op{padding:6px 8px 8px;font-size:12.5px}.op b{font-size:15px}.op>i{font-size:12px}
-  .hx{grid-template-columns:minmax(0,1fr)}.hl2{flex-direction:row;justify-content:center;gap:18px;padding:6px 0}.hl2 i{display:none}
+  .tiles2{grid-template-columns:minmax(0,1fr)}.hx{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"agent bud" "call call" "gym gym" "sub sub" "ans ans";gap:0 8px}.hx>.budget2{margin-top:0;flex-direction:column;align-items:flex-start;gap:3px;font-size:13px;padding:8px 10px}.hl2{flex-direction:row;justify-content:center;gap:18px;padding:6px 0}.hl2 i{display:none}
   .hl2 span:first-child::after{content:" ↓"}.hl2 span:last-child:not(:first-child)::before{content:"↑ "}
   .viewer{grid-template-columns:minmax(0,1fr)}.tag2,.bx span{font-size:10.5px}
 }
@@ -409,17 +416,18 @@ footer{padding:24px 0 50px;color:var(--bgt);font-size:var(--f4)}footer p{max-wid
               <button class="tile" id="f-wiki" data-case="agent" data-part="wiki" style="--c:var(--coral)"><img src="assets/ic_book_coral.png" alt=""><code>retrieve</code>SurgWiki knowledge base</button>
             </div></div>
           <div class="hl2 one" aria-hidden="true"><span class="mono">submit</span><i></i></div>
-          <button class="hn ans" data-case="agent" data-part="ans"><b>Answer</b>typed per task<span class="mono">{"c1": 2, "c2": 1, "c3": 2}</span>scored against ground truth</button>
-        </div>
-        <div class="budget2"><b>Budget per episode</b>
+<div class="budget2" data-part="budget"><b>Budget per episode</b>
           <span><code style="color:var(--blue)">perceive</code> <i class="dot" style="background:var(--blue)"></i><i class="dot" style="background:var(--blue)"></i> +1 for multi-frame</span>
           <span><code style="color:var(--coral)">retrieve</code> <i class="dot" style="background:var(--coral)"></i><i class="dot" style="background:var(--coral)"></i> per source × 4 sources</span>
           <span>✗ near-duplicate query rejected (cos ≥ 0.95)</span>
           <span>last 2 steps: <code>submit</code> only</span></div>
+          <button class="hn ans" data-case="agent" data-part="ans"><b>Answer</b>typed per task<span class="mono">{"c1": 2, "c2": 1, "c3": 2}</span>scored against ground truth</button>
+        </div>
+
       </div></li>
     </ol>
     <div class="viewer" id="viewer" aria-live="polite">
-      <div class="vtask"><div class="vimg"><img id="vimg" alt=""><div class="ov" id="ov"></div></div><div class="tline" id="tline" hidden></div><p class="vq" id="vq"></p></div>
+      <div class="vtask"><div class="vimg"><img id="vimg" alt=""><div class="ov" id="ov"></div><div class="ticker" id="ticker" aria-live="polite"></div></div><div class="tline" id="tline" hidden></div><p class="vq" id="vq"></p></div>
       <div class="vans"><button class="replay" id="replay" hidden>↻ Replay</button><div id="vans"></div></div>
     </div>
     <div class="fctl"><button class="zoombtn" data-zoom="assets/teaser.webp" data-cap="Paper figure: two-stage evaluation">⤢ Paper figure</button></div>
@@ -578,27 +586,31 @@ const CASES = {
   stage2: () => play(), agent: () => play(),
 };
 function play() {
-  rp.hidden = false; vimg.src = "assets/frameA0.webp"; vimg.alt = "Frame 0, Cholec80 video59"; vq.textContent = QCVS; ov.innerHTML = ""; va.innerHTML = "";
+  rp.hidden = false; vimg.src = "assets/frameA0.webp"; vimg.alt = "Frame 0, Cholec80 video59"; vq.textContent = QCVS; ov.innerHTML = "";
+  const tk = $("ticker"); tk.innerHTML = "";
+  va.innerHTML = `<div class="ai res" id="s2ans">Tool-mediated Generalist Agent → CVS scores<span class="big" style="color:#b5bfc0">…</span>Qwen3-VL-8B</div>` + item("ground truth <b>{1, 0, 0}</b>", "", .2) + verd("judg", .4);
   const live = (...ps) => { hx.querySelectorAll(".live").forEach(n => n.classList.remove("live")); ps.forEach(p => hx.querySelector(`[data-part="${p}"]`)?.classList.add("live")); };
   const regions = ks => ks.map(k => { const [x, y, w, h, c] = SOM[k]; return box(x, y, w, h, k, c, "in"); }).join("");
+  const say = (th, call, obs) => { [...tk.children].forEach(n => n.classList.add("old")); tk.insertAdjacentHTML("beforeend", `<div class="tk">${th ? `<i>“${th}”</i>` : ""}${call ? `<code>${call}</code>` : ""}${obs ? `<span>${obs}</span>` : ""}</div>`); };
   const S = [
-    () => { live("agent"); },
-    () => { live("tool"); ov.innerHTML += regions([1, 4, 3]); va.innerHTML += item(`<span class="c"><b style="color:#3b7dd8">① perceive</b>(frame=0, granularity="coarse")</span>3 region proposals on frame 0`); },
-    () => { live("tool"); ov.innerHTML += regions([2, 5]); va.innerHTML += item(`<span class="c"><b style="color:#3b7dd8">② perceive</b>(frame=0, granularity="fine")</span>5 region proposals on frame 0`); },
-    () => { live("wiki"); va.innerHTML += item(`<span class="c"><b style="color:#e5603f">③ retrieve</b>(source="textbook", query="Define the structures for CVS c1, c2, c3 …")</span>“…revealing only the cystic duct and cystic artery for ligation.”`); },
-    () => { live("wiki"); va.innerHTML += item(`<span class="c"><b style="color:#e5603f">④ retrieve</b>(source="guideline", query="Specific criteria for c2 and c3 in CVS …")</span>“Should the CVS … be used to mitigate the risk of BDI …?”`); },
-    () => { live("wiki"); va.innerHTML += item(`<span class="c"><b style="color:#e5603f">⑤ retrieve</b>(source="tutorial_video", query="What does a properly achieved CVS look like? …")</span>4 frames + narration: “two structures … entering the gallbladder”<img src="assets/tutorial_frames.webp" alt="Tutorial video frames">`); },
-    () => { live("ans"); va.innerHTML += item(`ground truth {1, 0, 0}<br><span class="yes">✓ agent</span> {1, 0, 0} exact<br><span class="nope">✗ same model, no tools</span> {2, 2, 2}`, "res"); },
+    () => { live("agent"); say("I don't have specialized surgical knowledge … I must use the available tools to gather evidence."); },
+    () => { live("tool"); ov.innerHTML += regions([1, 4, 3]); say("…‘coarse’ granularity to get a broad overview first.", `<b>perceive</b>(frame=0, granularity="coarse")`, "3 region proposals on frame 0"); },
+    () => { live("tool"); ov.innerHTML += regions([2, 5]); say("…perceive again with ‘fine’ granularity.", `<b>perceive</b>(frame=0, granularity="fine")`, "5 region proposals on frame 0"); },
+    () => { live("wiki"); say("…consult a surgical textbook.", `<b>retrieve</b>(source="textbook", …)`, "“…revealing only the cystic duct and cystic artery for ligation.”"); },
+    () => { live("wiki"); say("…get the specific criteria from a clinical guideline.", `<b>retrieve</b>(source="guideline", …)`, "“Should the CVS … be used to mitigate the risk of BDI …?”"); },
+    () => { live("wiki"); say("…get a visual example of a properly achieved CVS.", `<b>retrieve</b>(source="tutorial_video", …)`, "“two structures … entering the gallbladder”"); },
+    () => { live("ans"); say("…if visibility is insufficient, I should use the lower score.", `<b>submit</b>(answer={"c1": 1, "c2": 0, "c3": 0})`);
+      const a = $("s2ans"); if (a) a.innerHTML = `Tool-mediated Generalist Agent → CVS scores<span class="big yes">{1, 0, 0}</span><span class="yes">✓ exact</span> Qwen3-VL-8B`; },
     () => { live(); },
   ];
   const fast = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  S.forEach((f, i) => timers.push(setTimeout(f, fast ? 0 : 300 + i * 1150)));
+  S.forEach((f, i) => timers.push(setTimeout(f, fast ? 0 : 250 + i * 1500)));
 }
 let cs = null;
-const setCase = (k, src) => { clearT(); cs = k; tl.hidden = true; rp.hidden = true; ov.innerHTML = ""; vq.textContent = "";
+const setCase = (k, src) => { clearT(); cs = k; tl.hidden = true; rp.hidden = true; ov.innerHTML = ""; vq.textContent = ""; $("ticker").innerHTML = "";
+  if (k === "agent") k = "stage2";
   steps3.querySelectorAll(".op").forEach(b => b.setAttribute("aria-pressed", b.dataset.case === k));
-  const host = (src || steps3.querySelector(`[data-case="${k}"]`)).closest(".s3b");
-  const at = k === "stage2" ? steps3.querySelector(".s3:last-child .s3b") : host;
+  const at = steps3.querySelector(`.op[data-case="${k}"]`).closest(".s3b");
   at.append(viewer); viewer.style.animation = "none"; void viewer.offsetWidth; viewer.style.animation = "";
   CASES[k](); };
 steps3.addEventListener("click", e => { const b = e.target.closest("[data-case]"); if (!b) return; setCase(b.dataset.case, b);
