@@ -184,3 +184,23 @@
 #personal-site .he-home[data-home-layout] .he-landscape>img.he-landscape-pass{position:absolute;inset:0;width:100%;height:100%;}
 @media(prefers-reduced-motion:reduce){#personal-site .he-home[data-home-layout] .he-landscape>img{clip-path:none!important;}}
 @media print{#personal-site .he-home[data-home-layout] .he-landscape>img{clip-path:none!important;}}
+
+/* ---------- Hierarchy (user, 2026-12-07: "flat" — nav vs content, uniform spacing, uniform type) ----------
+   Layout only. Four type tiers instead of one: name (72) > section titles (40) > item names
+   (28/24) > body (15–18). Space grows with the tier it separates: nav → name 80px, between
+   sections 144px, inside a section 24–40px. The three directions step down one baseline row
+   each (on the grid, like the Poster stair) so the row does not read as a flat table. */
+@container(min-width:721px){
+ #personal-site[data-reading="compact"] .he-home[data-home-layout]{padding-top:56px;}
+ #personal-site[data-reading="compact"] .he-home[data-home-layout]>:is(.he-home-research,.he-selected,.he-news){margin-top:144px;}
+ #personal-site[data-reading="compact"] .he-home[data-home-layout] :is(.he-brand h2,.he-selected-title,.he-news>h2){font-size:40px;line-height:1.05;letter-spacing:-.035em;}
+ #personal-site[data-reading="compact"] .he-home[data-home-layout] :is(.he-brand,.he-selected-title,.he-news>h2)::before{margin-bottom:16px;}
+ #personal-site[data-reading="compact"] .he-home[data-home-layout] .he-direction-summaries{padding-top:64px;}
+ #personal-site[data-reading="compact"] .he-home[data-home-layout] .he-direction-summaries a{font-size:28px;}
+ #personal-site[data-reading="compact"] .he-home[data-home-layout] .he-direction-summaries li:nth-child(2){margin-top:40px;}
+ #personal-site[data-reading="compact"] .he-home[data-home-layout] .he-direction-summaries li:nth-child(3){margin-top:80px;}
+ #personal-site[data-reading="compact"] .he-home[data-home-layout] .he-selected-list,
+ #personal-site[data-reading="compact"] .he-home[data-home-layout] .he-news-scroll{margin-top:64px;}
+ #personal-site[data-reading="compact"] .he-home[data-home-layout] .he-selected-list{row-gap:40px;}
+ #personal-site[data-reading="compact"] .he-home[data-home-layout] .he-selected-list h3{font-size:24px;}
+}

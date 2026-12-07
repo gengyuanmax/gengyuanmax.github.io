@@ -152,3 +152,12 @@
 @container(min-width:721px){
  #personal-site[data-reading="compact"] .he-research-chapter>.he-chapter-summary{grid-column:1/9;font-size:var(--body-size);}
 }
+
+/* Navigation as its own, quieter tier (user, 2026-12-07: the top menu and the content did
+   not separate). In Compact the nav labels were 25px bold, larger than the page's section
+   titles; now they are clearly chrome — smaller, one weight lighter, a shorter bar — and
+   the content's own titles carry the hierarchy. */
+@container(min-width:721px){
+ #personal-site[data-reading="compact"] .he-nav a{min-height:64px;gap:4px;padding:8px 0 16px;}
+ #personal-site[data-reading="compact"] .he-nav-label{font-size:18px;font-weight:650;letter-spacing:-.015em;}
+}
