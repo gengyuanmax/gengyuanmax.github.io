@@ -44,6 +44,11 @@ GENERATORS = {
         'inputs': ['design/paper/vintage.py'],
         'outputs': ['public/images/paper-vintage.webp'],
     },
+    'paper-emboss': {
+        'group': 'paper', 'run': ['design/paper/emboss.py'],
+        'inputs': ['design/paper/emboss.py', 'design/paper/sources/BricolageGrotesque-750-opsz96.ttf'],
+        'outputs': [f'public/images/emboss-{n}.webp' for n in ('venn', '01', '02', '03', 'seal')],
+    },
     'home-landscape': {
         'group': 'landscape', 'run': ['design/photo/home_landscape_4c.py'],
         'inputs': ['design/photo/home_landscape_4c.py', 'src/config/home-landscape.ts', 'src/config/design.json',

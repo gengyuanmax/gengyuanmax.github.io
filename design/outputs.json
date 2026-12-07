@@ -67,6 +67,19 @@
    "src/design/assets/mark-vitagent.ts": "b2fa23df75d75c62675fb3654f28a1e2c34a514e45e70fbe2f95aba23e0aba8d"
   }
  },
+ "paper-emboss": {
+  "inputs": {
+   "design/paper/emboss.py": "211e36136463d7af62b8c808084bea946285b7097471224d966af310f77b99bd",
+   "design/paper/sources/BricolageGrotesque-750-opsz96.ttf": "7294b0115d86d9d63c64cc4217b1c80749537ff889d981a9543f409ca67e36da"
+  },
+  "outputs": {
+   "public/images/emboss-01.webp": "e3125526b7dfea2847a1995219aa09801552e6ea4b1fd5fafd6ccb424683b931",
+   "public/images/emboss-02.webp": "94d454a300cf7cce8f5340b27697ade4124c098816bcec5acf0d30c80754f4d7",
+   "public/images/emboss-03.webp": "cf90db7d7ac0a31ac0608e0ae001d557fe89c91669cc18647791bf2e7e34f36f",
+   "public/images/emboss-seal.webp": "15f03166400c5154d4465982cebbff56e1deec958e36ea37c0945ed8b6750e52",
+   "public/images/emboss-venn.webp": "7b815973ff945305dc2886332caac5d35cc8538e65a2d4902e04619a9158f2e2"
+  }
+ },
  "paper-vintage": {
   "inputs": {
    "design/paper/vintage.py": "a5a665c8c9fff87157c145cf235cb87ffee07995c04d61a27d82e0bbddabb7e3"

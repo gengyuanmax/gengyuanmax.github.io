@@ -4,9 +4,17 @@ import InkText from './InkText.astro';
 import {navigation} from '../data/content';
 import {design} from '../config/design';
 import {resolve,styleText} from '../design/settings';
+import {screen} from '../design/screen';
+// Masthead band (user, 2026-12-07): the navigation sits on a light fine-screen blue ground,
+// the same lattice as the News band (HomeDivider), so the head of the sheet reads as its own tier.
+const bandSettings=resolve(design,'home').values;
+const band=screen('fine','b',bandSettings);
+const bandCoverage=.13;
+const bandRadius=band.pitch*Math.sqrt(bandCoverage/Math.PI),bandSize=band.pitch*Math.sqrt(bandCoverage);
 
 ---
 <header class="he-nav-shell">
+  <span class="he-masthead-band" aria-hidden="true"><svg width="100%" height="100%" focusable="false"><defs><pattern id="masthead-screen" width={band.pitch} height={band.pitch} patternUnits="userSpaceOnUse" patternTransform={`rotate(${band.angle})`}>{band.shape==='square'?<rect x={(band.pitch-bandSize)/2} y={(band.pitch-bandSize)/2} width={bandSize} height={bandSize} fill="var(--blue-ink)"/>:<circle cx={band.pitch/2} cy={band.pitch/2} r={bandRadius} fill="var(--blue-ink)"/>}</pattern></defs><rect width="100%" height="100%" fill="url(#masthead-screen)"/></svg></span>
   <nav class="he-nav" data-moving-group="main" aria-label="主导航">{navigation.map((item,i)=>{
    const id=`nav-${item.id}`;
    return <a href={`#${item.id}`} data-area-link={item.id} data-label={item.label} aria-controls={item.id} data-style-element={id} data-style-area-owner={item.id} style={styleText(resolve(design,item.id,id).values,design)}>

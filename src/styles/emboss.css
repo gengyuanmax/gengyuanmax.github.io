@@ -1,0 +1,50 @@
+/* Depth for Home (user, 2026-12-07: "the page is flat"). Three tiers instead of one plane:
+   1. Masthead: the navigation stands on a light fine-screen blue band (Navigation.astro),
+      a separate tier from the sheet below; the current page's vermilion bar sits on its edge.
+   2. Paper relief: blind embossing (design/paper/emboss.py) — no ink, only the stock pressed
+      up or in. A seal beside the name, the three research circles behind the directions,
+      large debossed section numerals behind the Compact labels.
+   3. Ink: everything printed, unchanged.
+   Emboss tiles are paper, not printed elements: print-rules.ts skips them, and the page's
+   single grain layer lies over them. Decorative only (aria-hidden, no pointer events). */
+
+/* ---------- 1. Masthead band ---------- */
+#personal-site .he-nav-shell{--masthead-apron:16px;padding-bottom:var(--masthead-apron);}
+#personal-site .he-masthead-band{position:absolute;z-index:-1;inset:0 0 var(--masthead-apron) 0;pointer-events:none;display:block;}
+#personal-site .he-masthead-band>svg{display:block;}
+/* Band edge = the tab rail: the current page's bar sits on it. */
+#personal-site .he-nav a::after{bottom:0;}
+/* The sheet starts a clear step below the band. */
+#personal-site .he-home[data-home-layout]{margin-top:48px;}
+@container(max-width:720px){#personal-site .he-home[data-home-layout]{margin-top:32px;}}
+
+/* ---------- 2. Blind emboss ---------- */
+#personal-site .he-emboss{position:absolute;z-index:-1;pointer-events:none;display:block;background:no-repeat center/contain;}
+#personal-site .he-home[data-home-layout] :is(.he-home-profile,.he-home-research,.he-selected,.he-news){isolation:isolate;position:relative;}
+#personal-site .he-emboss-seal{background-image:url("/images/emboss-seal.webp");width:200px;height:200px;}
+#personal-site .he-emboss-venn{background-image:url("/images/emboss-venn.webp");aspect-ratio:760/420;}
+#personal-site .he-emboss-num{height:152px;aspect-ratio:314/255;display:none;}
+#personal-site .he-emboss-num[data-n="01"]{background-image:url("/images/emboss-01.webp");}
+#personal-site .he-emboss-num[data-n="02"]{background-image:url("/images/emboss-02.webp");aspect-ratio:389/255;}
+#personal-site .he-emboss-num[data-n="03"]{background-image:url("/images/emboss-03.webp");aspect-ratio:393/255;}
+
+/* Poster: the seal in the open paper right of the name, the circles behind the directions' stair. */
+@container(min-width:721px){
+ #personal-site[data-reading="poster"] .he-emboss-seal{left:calc(100% - 24px);top:8px;width:216px;height:216px;}
+ #personal-site[data-reading="poster"] .he-emboss-venn{left:44%;top:72px;width:min(520px,56%);}
+}
+/* Compact: the seal beside the name; one large debossed numeral under each section label. */
+@container(min-width:721px){
+ #personal-site[data-reading="compact"] .he-emboss-seal{left:calc(var(--step) * 4.5);top:-12px;width:184px;height:184px;}
+ #personal-site[data-reading="compact"] .he-emboss-venn{display:none;}
+ #personal-site[data-reading="compact"] .he-emboss-num{display:block;left:-16px;top:88px;height:168px;}
+ #personal-site[data-reading="compact"] .he-home[data-home-layout]>:is(.he-home-research,.he-selected,.he-news){margin-top:136px;}
+ /* The section label gets a little more room below its numeral tier. */
+ #personal-site[data-reading="compact"] .he-home[data-home-layout]>.he-home-research{margin-top:120px;}
+}
+/* Phones: the name fills the width, so no seal; the circles behind the stepped directions. */
+@container(max-width:720px){
+ #personal-site .he-emboss-seal{display:none;}
+ #personal-site .he-emboss-venn{left:20%;top:56px;width:110%;}
+}
+@media print{#personal-site .he-emboss,#personal-site .he-masthead-band{display:none;}}

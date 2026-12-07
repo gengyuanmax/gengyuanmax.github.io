@@ -14,7 +14,7 @@ if(root){
  let config:DesignConfig=design,timer=0;
  // Scrollable content owns its printed borders, so they move and clip with it.
  const hostSelector='.he-page,.he-nav-shell,.he-colophon,.he-news-scroll > ol';
- const skip=(el:Element)=>!!el.closest('.he-sheet-old,.he-sheet-marks,.he-contact-icon,.he-ink-group-output,.em-ink,.he-grid-guides,.he-guide,.he-rule-layer,select,input,textarea,.he-reading-route,.he-timeline-guides,.he-chapter-indicator,.he-mode-indicator,[data-style-element="grid"]');
+ const skip=(el:Element)=>!!el.closest('.he-sheet-old,.he-sheet-marks,.he-contact-icon,.he-ink-group-output,.he-emboss,.em-ink,.he-grid-guides,.he-guide,.he-rule-layer,select,input,textarea,.he-reading-route,.he-timeline-guides,.he-chapter-indicator,.he-mode-indicator,[data-style-element="grid"]');
  // Paper is not ink. The paper colour is read from the live token, never hard-coded: when the
  // paper changed (2026-10-27) a literal old value made every paper-backed page and the nav
  // count as solid ink blocks, and printing those page-sized masks froze the page for seconds.
